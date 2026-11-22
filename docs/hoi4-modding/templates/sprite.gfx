@@ -1,0 +1,11 @@
+# 路径：interface/zzz_mymod.gfx
+spriteTypes = {
+	spriteType = {
+		name = "GFX_portrait_ZZZ_leader"
+		texturefile = "gfx/leaders/ZZZ/leader.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_generic_industry"
+		texturefile = "gfx/interface/decisions/generic_industry.dds"
+	}
+}

@@ -1,6 +1,6 @@
 schema_version: 1
 project: 1947-Victory-Day（HOI4 mod 仓库现状评估）
-stage: S3
+stage: S4
 
 constraints:
   - id: C1
@@ -14,9 +14,11 @@ constraints:
       产出物：仓库根 现状评估.md（S1 评估正文）与 架构梳理.md（S2 逐目录来源梳理）；
       assessment/verify.py（头条指标校验）、assessment/classify.py（逐文件来源分类）；
       架构梳理-文件分类.tsv（11696 行逐文件结论）；tools/modkit.py、MODKIT.md、
-      modkit.conf.json、modkit/pending.tsv、modkit/allow-same.tsv；constraints/constraints.yaml
-      及其生成的 CONSTRAINTS.md 与 constraints.html；stages/S1.md、S2.md、S3.md。全部只放在
-      本地分支 assessment/S1，main 保持在 99519cf 不动。
+      modkit.conf.json、modkit/pending.tsv、modkit/allow-same.tsv；docs/hoi4-modding/ 下的
+      开发手册（README、语法、接口、字段、配方、排错、API 索引、schema.json、templates/、data/）
+      与 tools/extract-schema.py；constraints/constraints.yaml 及其生成的 CONSTRAINTS.md 与
+      constraints.html；stages/S1.md 至 S4.md。全部只放在本地分支 assessment/S1，
+      main 保持在 99519cf 不动。
   - id: C3
     text: >-
       验收标准：assessment/verify.py 退出码 0 并打印文件数、提交数、与原版逐字节相同文件数、
@@ -92,15 +94,31 @@ artifacts:
   - id: ART12
     path: stages/S3.md
     form: 阶段收尾文档
+  - id: ART13
+    path: docs/hoi4-modding/
+    form: mod 开发手册（8 份文档 + schema.json + api-index.md）
+  - id: ART14
+    path: docs/hoi4-modding/templates/
+    form: 17 个可直接复制的模板文件
+  - id: ART15
+    path: tools/extract-schema.py
+    form: 从原版重新抽取接口与字段的只读脚本
+  - id: ART16
+    path: docs/hoi4-modding/data/
+    form: 抽取产物（inventory/fields/enums）
+  - id: ART17
+    path: stages/S4.md
+    form: 阶段收尾文档
 
 acceptance:
-  entry: python3 tools/modkit.py status
+  entry: python3 tools/extract-schema.py
   checks:
     - id: A1
       from: C3
       check: >-
-        modkit status 退出码为 0，打印同原版/已改/改名/新增四项计数与逐目录表；
-        modkit check --staged 对未标记的同原版暂存文件返回 1，mark 之后返回 0。
+        extract-schema.py 退出码为 0，重写 docs/hoi4-modding/data 下三份表；
+        手册中引用的计数（意识形态 4、州类别 13、资源 7、建筑 52、on_action 108、标签 427）
+        与 enums.md 一致；schema.json 可被 json.load 解析。
     - id: A2
       from: C2
       check: 现状评估.md 中出现的头条数字与 verify.py 输出逐项一致。

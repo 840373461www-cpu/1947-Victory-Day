@@ -1,0 +1,31 @@
+# 路径：history/countries/ZZZ - Testland.txt
+# 这是效果文件：开局按顺序执行。
+capital = 455
+
+set_technology = {
+	infantry_weapons = 1
+	tech_recon = 1
+}
+
+set_politics = {
+	ruling_party = neutrality
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	neutrality = 70
+	democratic = 20
+	communism = 5
+	fascism = 5
+}
+
+set_stability = 0.5
+set_war_support = 0.5
+set_research_slots = 2
+set_convoys = 10
+
+recruit_character = ZZZ_leader
+add_ideas = { ZZZ_start_idea }
+
+oob = "ZZZ_1936"

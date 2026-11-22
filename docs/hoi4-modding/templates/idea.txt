@@ -1,0 +1,22 @@
+# 路径：common/ideas/ZZZ.txt
+ideas = {
+	country = {
+		ZZZ_start_idea = {
+			picture = GFX_idea_generic_political
+			removal_cost = -1
+			allowed = { original_tag = ZZZ }
+			modifier = {
+				stability_factor = 0.05
+			}
+		}
+
+		ZZZ_industry_idea = {
+			picture = GFX_idea_generic_industry
+			removal_cost = -1
+			allowed = { original_tag = ZZZ }
+			modifier = {
+				industrial_capacity_factory = 0.05
+			}
+		}
+	}
+}

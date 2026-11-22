@@ -1,0 +1,41 @@
+# 路径：common/national_focus/ZZZ.txt
+focus_tree = {
+	id = zzz_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = ZZZ
+		}
+	}
+
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = { x = 100 y = 800 }
+
+	focus = {
+		id = ZZZ_start
+		icon = GFX_focus_generic_industry
+		x = 0
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = ZZZ_second
+		icon = GFX_focus_generic_industry
+		x = 0
+		y = 1
+		cost = 5
+		prerequisite = { focus = ZZZ_start }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = ZZZ_industry_idea
+		}
+	}
+}

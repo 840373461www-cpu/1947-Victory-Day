@@ -1,0 +1,27 @@
+# 路径：history/states/1000-Testland.txt
+state = {
+	id = 1000
+	name = "STATE_1000"
+	manpower = 200000
+	state_category = town
+
+	resources = {
+		steel = 4
+	}
+
+	provinces = { 1896 2071 }
+
+	local_supplies = 4.0
+
+	history = {
+		owner = ZZZ
+		add_core_of = ZZZ
+		buildings = {
+			infrastructure = 2
+			arms_factory = 1
+		}
+		victory_points = {
+			1896 5
+		}
+	}
+}
