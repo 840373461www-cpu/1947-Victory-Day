@@ -1,6 +1,6 @@
 schema_version: 1
 project: 1947-Victory-Day（HOI4 mod 仓库现状评估）
-stage: S1
+stage: S2
 
 constraints:
   - id: C1
@@ -11,10 +11,11 @@ constraints:
       启动或安装游戏、清理 git 历史、压缩仓库体积、推送、建 PR、改远程。
   - id: C2
     text: >-
-      产出物：仓库根 现状评估.md（评估正文，每个结论带文件路径或命令证据）；
-      assessment/verify.py（可复跑的只读校验脚本，输出全部头条指标）；constraints/constraints.yaml
-      及其生成的 CONSTRAINTS.md 与 constraints.html；stages/S1.md。全部只放在
-      本地分支 assessment/S1，main 保持在 99519cf 不动。
+      产出物：仓库根 现状评估.md（S1 评估正文）与 架构梳理.md（S2 逐目录来源梳理）；
+      assessment/verify.py（头条指标校验）、assessment/classify.py（逐文件来源分类）；
+      架构梳理-文件分类.tsv（11696 行逐文件结论）；constraints/constraints.yaml 及其生成的
+      CONSTRAINTS.md 与 constraints.html；stages/S1.md、stages/S2.md。全部只放在本地分支
+      assessment/S1，main 保持在 99519cf 不动。
   - id: C3
     text: >-
       验收标准：assessment/verify.py 退出码 0 并打印文件数、提交数、与原版逐字节相同文件数、
@@ -66,13 +67,25 @@ artifacts:
   - id: ART4
     path: stages/S1.md
     form: 阶段收尾文档
+  - id: ART5
+    path: 架构梳理.md
+    form: Markdown 架构与来源梳理（含完整目录树）
+  - id: ART6
+    path: assessment/classify.py
+    form: 逐文件来源分类脚本
+  - id: ART7
+    path: 架构梳理-文件分类.tsv
+    form: 逐文件分类表（path/bytes/class/source/similarity/dup_group）
+  - id: ART8
+    path: stages/S2.md
+    form: 阶段收尾文档
 
 acceptance:
-  entry: python3 assessment/verify.py --vanilla "/mnt/nvme_data/GAME/Hearts of Iron IV"
+  entry: python3 assessment/classify.py
   checks:
     - id: A1
       from: C3
-      check: verify.py 退出码为 0，且打印 8 类指标，无 traceback。
+      check: classify.py 退出码为 0，重写 架构梳理-文件分类.tsv，且打印分类合计与目录数，无 traceback。
     - id: A2
       from: C2
       check: 现状评估.md 中出现的头条数字与 verify.py 输出逐项一致。
