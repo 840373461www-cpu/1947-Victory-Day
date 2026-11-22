@@ -1,0 +1,30 @@
+{
+  "vanilla": "/mnt/nvme_data/GAME/Hearts of Iron IV",
+  "cache_dir": ".modkit",
+  "export_exclude_dirs": [
+    ".git",
+    ".modkit",
+    "dist",
+    "tools",
+    "modkit",
+    "stages",
+    "constraints",
+    "assessment"
+  ],
+  "export_exclude_files": [
+    "现状评估.md",
+    "架构梳理.md",
+    "架构梳理-文件分类.tsv",
+    "上传.bat",
+    "下载.bat",
+    ".gitignore",
+    "constraints.html",
+    "MODKIT.md",
+    "modkit.conf.json"
+  ],
+  "export_include_files": [
+    "descriptor.mod",
+    "thumbnail.png"
+  ],
+  "strip_descriptor_path": true
+}

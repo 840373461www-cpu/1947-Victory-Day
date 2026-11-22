@@ -1,6 +1,6 @@
 schema_version: 1
 project: 1947-Victory-Day（HOI4 mod 仓库现状评估）
-stage: S2
+stage: S3
 
 constraints:
   - id: C1
@@ -13,9 +13,10 @@ constraints:
     text: >-
       产出物：仓库根 现状评估.md（S1 评估正文）与 架构梳理.md（S2 逐目录来源梳理）；
       assessment/verify.py（头条指标校验）、assessment/classify.py（逐文件来源分类）；
-      架构梳理-文件分类.tsv（11696 行逐文件结论）；constraints/constraints.yaml 及其生成的
-      CONSTRAINTS.md 与 constraints.html；stages/S1.md、stages/S2.md。全部只放在本地分支
-      assessment/S1，main 保持在 99519cf 不动。
+      架构梳理-文件分类.tsv（11696 行逐文件结论）；tools/modkit.py、MODKIT.md、
+      modkit.conf.json、modkit/pending.tsv、modkit/allow-same.tsv；constraints/constraints.yaml
+      及其生成的 CONSTRAINTS.md 与 constraints.html；stages/S1.md、S2.md、S3.md。全部只放在
+      本地分支 assessment/S1，main 保持在 99519cf 不动。
   - id: C3
     text: >-
       验收标准：assessment/verify.py 退出码 0 并打印文件数、提交数、与原版逐字节相同文件数、
@@ -79,13 +80,27 @@ artifacts:
   - id: ART8
     path: stages/S2.md
     form: 阶段收尾文档
+  - id: ART9
+    path: tools/modkit.py
+    form: 差异开发 CLI（index/status/mark/export/prune/check/hook）
+  - id: ART10
+    path: MODKIT.md
+    form: 使用说明与工作流
+  - id: ART11
+    path: modkit/pending.tsv
+    form: 待改标记清单（与 allow-same.tsv 同目录）
+  - id: ART12
+    path: stages/S3.md
+    form: 阶段收尾文档
 
 acceptance:
-  entry: python3 assessment/classify.py
+  entry: python3 tools/modkit.py status
   checks:
     - id: A1
       from: C3
-      check: classify.py 退出码为 0，重写 架构梳理-文件分类.tsv，且打印分类合计与目录数，无 traceback。
+      check: >-
+        modkit status 退出码为 0，打印同原版/已改/改名/新增四项计数与逐目录表；
+        modkit check --staged 对未标记的同原版暂存文件返回 1，mark 之后返回 0。
     - id: A2
       from: C2
       check: 现状评估.md 中出现的头条数字与 verify.py 输出逐项一致。

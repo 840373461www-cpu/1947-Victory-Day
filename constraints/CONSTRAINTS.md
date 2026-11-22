@@ -2,14 +2,14 @@
 
 项目：1947-Victory-Day（HOI4 mod 仓库现状评估）
 
-阶段：S2
+阶段：S3
 
 ## 约束
 
 | 编号 | 约束 |
 |---|---|
 | C1 | 范围：把 https://github.com/840373461www-cpu/1947-Victory-Day 克隆到 /home/c6h4o2/dev/1947-Victory-Day，对该仓库现状做只读评估（结构、内容规模、可玩性缺陷、 工程流程、风险），并把评估产物提交在本地分支 assessment/S1 上。不做：修改任何 mod 内容文件、 启动或安装游戏、清理 git 历史、压缩仓库体积、推送、建 PR、改远程。 |
-| C2 | 产出物：仓库根 现状评估.md（S1 评估正文）与 架构梳理.md（S2 逐目录来源梳理）； assessment/verify.py（头条指标校验）、assessment/classify.py（逐文件来源分类）； 架构梳理-文件分类.tsv（11696 行逐文件结论）；constraints/constraints.yaml 及其生成的 CONSTRAINTS.md 与 constraints.html；stages/S1.md、stages/S2.md。全部只放在本地分支 assessment/S1，main 保持在 99519cf 不动。 |
+| C2 | 产出物：仓库根 现状评估.md（S1 评估正文）与 架构梳理.md（S2 逐目录来源梳理）； assessment/verify.py（头条指标校验）、assessment/classify.py（逐文件来源分类）； 架构梳理-文件分类.tsv（11696 行逐文件结论）；tools/modkit.py、MODKIT.md、 modkit.conf.json、modkit/pending.tsv、modkit/allow-same.tsv；constraints/constraints.yaml 及其生成的 CONSTRAINTS.md 与 constraints.html；stages/S1.md、S2.md、S3.md。全部只放在 本地分支 assessment/S1，main 保持在 99519cf 不动。 |
 | C3 | 验收标准：assessment/verify.py 退出码 0 并打印文件数、提交数、与原版逐字节相同文件数、 事件引用缺口数、CPS 注册缺口、括号失衡文件、中英文文本键数、重复省份数； 这些数字与 现状评估.md 正文一致；正文中每条缺陷都写明仓库内路径与判定方法； 阶段结束时 git status 干净，main == 99519cf。 |
 | C4 | 允许执行的命令：git clone/status/log/diff/show/ls-files/branch/checkout/add/commit； python3 只读分析脚本；grep/rg、wc、du、file、od、md5sum、ls、tree；只读读取 /mnt/nvme_data/GAME/Hearts of Iron IV 下的原版文件作为比对基线； render-constraints.mjs 与 stage-close.sh。 |
 | C5 | 禁止的操作：push、改 remote、改写已推送历史、force、删分支或 tag；编辑、删除、重命名 被评估仓库里的任何 mod 内容文件；写入或修改 /mnt/nvme_data/GAME 下任何文件；启动游戏或 Steam；pkill/killall 按名字杀进程；回显密钥；下载或安装第三方校验工具。 |
@@ -44,14 +44,18 @@
 | ART6 | assessment/classify.py | 逐文件来源分类脚本 |
 | ART7 | 架构梳理-文件分类.tsv | 逐文件分类表（path/bytes/class/source/similarity/dup_group） |
 | ART8 | stages/S2.md | 阶段收尾文档 |
+| ART9 | tools/modkit.py | 差异开发 CLI（index/status/mark/export/prune/check/hook） |
+| ART10 | MODKIT.md | 使用说明与工作流 |
+| ART11 | modkit/pending.tsv | 待改标记清单（与 allow-same.tsv 同目录） |
+| ART12 | stages/S3.md | 阶段收尾文档 |
 
 ## 验收
 
-入口：python3 assessment/classify.py
+入口：python3 tools/modkit.py status
 
 | 检查项 | 来源 | 判定 |
 |---|---|---|
-| A1 | C3 | classify.py 退出码为 0，重写 架构梳理-文件分类.tsv，且打印分类合计与目录数，无 traceback。 |
+| A1 | C3 | modkit status 退出码为 0，打印同原版/已改/改名/新增四项计数与逐目录表； modkit check --staged 对未标记的同原版暂存文件返回 1，mark 之后返回 0。 |
 | A2 | C2 | 现状评估.md 中出现的头条数字与 verify.py 输出逐项一致。 |
 | A3 | C3 | 正文每条缺陷都给出仓库内路径与判定方式，可被独立复核。 |
 | A4 | C5 | git log main 仍为 99519cf，且被评估的 mod 文件无任何改动（git diff 99519cf --stat 为空）。 |
