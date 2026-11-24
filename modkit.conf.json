@@ -1,5 +1,5 @@
 {
-  "vanilla": "/mnt/nvme_data/GAME/Hearts of Iron IV",
+  "vanilla": "/mnt/windows_e/Hearts of Iron IV",
   "cache_dir": ".modkit",
   "export_exclude_dirs": [
     ".git",
@@ -9,6 +9,7 @@
     "modkit",
     "stages",
     "constraints",
+    "docs",
     "assessment"
   ],
   "export_exclude_files": [

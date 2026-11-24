@@ -2,7 +2,7 @@
 
 项目：1947-Victory-Day（HOI4 mod 仓库现状评估）
 
-阶段：S4
+阶段：S5
 
 ## 约束
 
@@ -53,14 +53,19 @@
 | ART15 | tools/extract-schema.py | 从原版重新抽取接口与字段的只读脚本 |
 | ART16 | docs/hoi4-modding/data/ | 抽取产物（inventory/fields/enums） |
 | ART17 | stages/S4.md | 阶段收尾文档 |
+| ART18 | 现状评估.md | 1.19.2 基线评估（含与 1.17 结论的更正表） |
+| ART19 | 架构梳理.md | 1.19.2 基线逐目录来源梳理 |
+| ART20 | assessment/arch_report.py | 架构表的可重算脚本 |
+| ART21 | tools/build-api-index.py | 从游戏自带 documentation 生成 API 索引 |
+| ART22 | stages/S5.md | 阶段收尾文档 |
 
 ## 验收
 
-入口：python3 tools/extract-schema.py
+入口：python3 assessment/verify.py --vanilla "/mnt/windows_e/Hearts of Iron IV"
 
 | 检查项 | 来源 | 判定 |
 |---|---|---|
-| A1 | C3 | extract-schema.py 退出码为 0，重写 docs/hoi4-modding/data 下三份表； 手册中引用的计数（意识形态 4、州类别 13、资源 7、建筑 52、on_action 108、标签 427） 与 enums.md 一致；schema.json 可被 json.load 解析。 |
+| A1 | C3 | verify.py 退出码为 0，报告行数与原版一致（6353 同原版、68 个未注册历史标签、 1222 个事件引用、801 个无定义肖像）；1.19.2 基线下 CPS 已注册、省份重复归属为 0； 手册计数（建筑 55、on_action 115、标签 439）与 enums.md 一致。 |
 | A2 | C2 | 现状评估.md 中出现的头条数字与 verify.py 输出逐项一致。 |
 | A3 | C3 | 正文每条缺陷都给出仓库内路径与判定方式，可被独立复核。 |
 | A4 | C5 | git log main 仍为 99519cf，且被评估的 mod 文件无任何改动（git diff 99519cf --stat 为空）。 |

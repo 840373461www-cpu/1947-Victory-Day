@@ -6,10 +6,11 @@
   2. 同路径存在于某个上游，内容不同         -> <UP>_EDIT（并给出文本行相似度）
   3. 内容相同但路径不同                     -> <UP>_RENAME
   4. 都没有                                 -> NEW
-同路径在多个上游都存在时，取相似度最高者；相似度相同则按 vanilla > KR > 其他上游。
+同路径在多个上游都存在时，取相似度最高者；相似度相同则按 vanilla > KX > 其他上游。
 
-上游：vanilla（本机 1.17.4）、KR（Kaiserreich 1.6.1）、KRCN（Kaiserreich CN）、
-LKMT（KR LKMT 拓展）、LCPT（临界坍塌）、XIN（The Xin Order 参考目录）。
+上游（全部 1.19.2）：vanilla 1.19.2、Kaiserredux（含汉化 2142407679）、
+The New Order（2438003901）、The Road to 56（820260968）、Equestria at War（1826643372）、
+KX 命运的歧点（3573335134）。
 """
 from __future__ import annotations
 
@@ -21,17 +22,19 @@ import os
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GAME = "/mnt/nvme_data/GAME/Hearts of Iron IV"
+GAME = "/mnt/windows_e/Hearts of Iron IV"
+MODS = os.path.join(GAME, "Paradox Interactive/Hearts of Iron IV/mod")
 UPSTREAMS = [
     ("VAN", GAME),
-    ("KR", os.path.join(GAME, "mod/1521695605")),
-    ("KRCN", os.path.join(GAME, "mod/2946487287")),
-    ("LKMT", os.path.join(GAME, "mod/3131170989")),
-    ("LCPT", os.path.join(GAME, "mod/3666006236")),
-    ("XIN", "/mnt/nvme_data/1The Xin Order/参考"),
+    ("KX", os.path.join(MODS, "2142407679")),      # Kaiserredux（含汉化）
+    ("TNO", os.path.join(MODS, "2438003901")),     # The New Order
+    ("RT56", os.path.join(MODS, "820260968")),     # The Road to 56
+    ("EAW", os.path.join(MODS, "1826643372")),     # Equestria at War
+    ("KXSUB", os.path.join(MODS, "3573335134")),   # KX 命运的歧点
 ]
-SKIP_PREFIX = ("assessment/", "constraints/", "stages/", ".git/")
-SKIP_FILES = {"现状评估.md", "架构梳理.md", "架构梳理-文件分类.tsv"}
+
+SKIP_PREFIX = ("assessment/", "constraints/", "stages/", "docs/", "tools/", "modkit/", ".modkit/", "dist/", "__pycache__/", ".git/")
+SKIP_FILES = {"现状评估.md", "架构梳理.md", "架构梳理-文件分类.tsv", "MODKIT.md", "modkit.conf.json"}
 TEXT_EXT = (".txt", ".yml", ".gfx", ".gui", ".lua", ".csv", ".asset", ".shader", ".fxh", ".mod")
 
 
@@ -45,7 +48,9 @@ def md5(path: str) -> str:
 
 def walk(root: str):
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d != ".git"]
+        dirnames[:] = [d for d in dirnames if d not in (".git", ".modkit", "dist", "__pycache__")]
+        if os.path.abspath(dirpath) == os.path.abspath(root):
+            dirnames[:] = [d for d in dirnames if d not in ("mod", "Paradox Interactive")]
         for name in filenames:
             yield os.path.join(dirpath, name)
 
@@ -132,7 +137,7 @@ def main() -> int:
         hits = by_digest.get(digest, [])
         if hits:
             names = {n for n, _ in hits}
-            for preference in ("VAN", "KR", "KRCN", "LKMT", "LCPT", "XIN"):
+            for preference in ("VAN", "KX", "TNO", "RT56", "EAW", "KXSUB"):
                 if preference in names:
                     cls, source = f"{preference}_SAME", preference
                     same_path = [r for n, r in hits if n == preference and r == rel]

@@ -1,16 +1,16 @@
-# 效果 / 触发器 / 修正 索引
+# 效果 / 触发器 / 修正 索引（Operation Postern v1.19.2.0.a729 (d245)）
 
 从游戏自带文档生成（`<游戏目录>/documentation/*.md`）。这里只有名字，参数与示例去原文档查。
 
 | 类别 | 数量 | 作用域数 | 原文档 |
 |---|---:|---:|---|
-| 效果 effect | 590 | 10 | `effects_documentation.md` |
-| 触发器 trigger | 627 | 13 | `triggers_documentation.md` |
-| 修正 modifier | 1113 | 19 | `modifiers_documentation.md` |
+| 效果 effect | 593 | 10 | `effects_documentation.md` |
+| 触发器 trigger | 640 | 13 | `triggers_documentation.md` |
+| 修正 modifier | 1136 | 19 | `modifiers_documentation.md` |
 
 ## 效果 effect
 
-### COUNTRY（321）
+### COUNTRY（323）
 
 ```
 activate_advisor                  activate_decision                 activate_mission                  activate_mission_tooltip          activate_shine_on_focus
@@ -52,32 +52,32 @@ puppet                            random_allied_country             random_army_
 random_core_state                 random_country_division           random_enemy_country              random_military_industrial_organization  random_navy_leader
 random_neighbor_country           random_occupied_country           random_operative                  random_owned_controlled_state     random_owned_state
 random_purchase_contract          random_subject_country            random_unit_leader                recall_attache                    recall_volunteers_from
-recruit_character                 reduce_focus_completion_cost      release                           release_autonomy                  release_on_controlled
-release_puppet                    release_puppet_on_controlled      remove_advisor_role               remove_building                   remove_civil_war_target
-remove_contested_owner            remove_country_leader_role        remove_country_leader_trait       remove_decision                   remove_decision_on_cooldown
-remove_dynamic_modifier           remove_faction_goal               remove_from_faction               remove_from_tech_sharing_group    remove_ideas
-remove_ideas_with_trait           remove_mission                    remove_operation_token            remove_opinion_modifier           remove_power_balance
-remove_relation_modifier          remove_relation_rule_override     remove_resource_rights            remove_scientist_role             remove_state_claim
-remove_state_core                 remove_targeted_decision          remove_trait                      remove_unit_leader                remove_unit_leader_role
-remove_wargoal                    reserve_dynamic_country           retire_character                  retire_country_leader             retire_ideology_leader
-reverse_add_opinion_modifier      scoped_play_song                  scoped_sound_effect               select_tech_tree_icon_origin      send_embargo
-send_equipment                    send_equipment_fraction           set_air_oob                       set_autonomy                      set_can_be_fired_in_advisor_role
-set_capital                       set_character_name                set_collaboration                 set_cosmetic_tag                  set_country_flag
-set_country_leader_description    set_country_leader_ideology       set_country_leader_name           set_country_leader_portrait       set_division_force_allow_recruiting
-set_division_template_cap         set_division_template_lock        set_equipment_fraction            set_equipment_version_number      set_faction_leader
-set_faction_manifest              set_faction_member_upgrade_min    set_faction_name                  set_faction_rule                  set_faction_spymaster
-set_faction_upgrade               set_fuel                          set_fuel_ratio                    set_grand_doctrine                set_keyed_oob
-set_legitimacy                    set_major                         set_mio_policy_cooldown           set_mio_policy_cost               set_nationality
-set_naval_oob                     set_occupation_law                set_occupation_law_where_available  set_oob                           set_party_name
-set_party_rule                    set_political_party               set_political_power               set_politics                      set_popularities
-set_portraits                     set_power_balance                 set_province_controller           set_relation_rule                 set_research_slots
-set_rule                          set_stability                     set_state_controller              set_state_owner                   set_sub_doctrine
-set_technology                    set_truce                         set_war_support                   show_ideas_tooltip                show_mio_tooltip
-show_unit_leaders_tooltip         start_civil_war                   start_peace_conference            state_event                       steal_random_tech_bonus
-swap_ideas                        swap_ruler_traits                 teleport_railway_guns_to_deploy_province  transfer_navy                     transfer_ship
-transfer_state                    transfer_units_fraction           turn_operative                    uncomplete_national_focus         unlock_decision_category_tooltip
-unlock_decision_tooltip           unlock_military_industrial_organization_tooltip  unlock_national_focus             unlock_tactic                     upgrade_intelligence_agency
-white_peace
+recruit_character                 reduce_focus_completion_cost      release                           release_autonomy                  release_captured_generals_from
+release_on_controlled             release_puppet                    release_puppet_on_controlled      remove_advisor_role               remove_building
+remove_civil_war_target           remove_contested_owner            remove_country_leader_role        remove_country_leader_trait       remove_decision
+remove_decision_on_cooldown       remove_dynamic_modifier           remove_faction_goal               remove_from_faction               remove_from_tech_sharing_group
+remove_ideas                      remove_ideas_with_trait           remove_mission                    remove_operation_token            remove_opinion_modifier
+remove_power_balance              remove_relation_modifier          remove_relation_rule_override     remove_resource_rights            remove_scientist_role
+remove_state_claim                remove_state_core                 remove_targeted_decision          remove_trait                      remove_unit_leader
+remove_unit_leader_role           remove_wargoal                    reserve_dynamic_country           retire_character                  retire_country_leader
+retire_ideology_leader            reverse_add_opinion_modifier      scoped_play_song                  scoped_sound_effect               select_tech_tree_icon_origin
+send_embargo                      send_equipment                    send_equipment_fraction           set_air_oob                       set_autonomy
+set_can_be_fired_in_advisor_role  set_capital                       set_character_name                set_collaboration                 set_cosmetic_tag
+set_country_flag                  set_country_leader_description    set_country_leader_ideology       set_country_leader_name           set_country_leader_portrait
+set_division_force_allow_recruiting  set_division_template_cap         set_division_template_lock        set_equipment_fraction            set_equipment_version_number
+set_faction_leader                set_faction_manifest              set_faction_member_upgrade_min    set_faction_name                  set_faction_rule
+set_faction_spymaster             set_faction_upgrade               set_fuel                          set_fuel_ratio                    set_grand_doctrine
+set_keyed_oob                     set_legitimacy                    set_major                         set_mio_policy_cooldown           set_mio_policy_cost
+set_nationality                   set_naval_oob                     set_occupation_law                set_occupation_law_where_available  set_oob
+set_party_name                    set_party_rule                    set_political_party               set_political_power               set_politics
+set_popularities                  set_portraits                     set_power_balance                 set_province_controller           set_relation_rule
+set_research_slots                set_rule                          set_stability                     set_state_controller              set_state_owner
+set_sub_doctrine                  set_technology                    set_truce                         set_war_support                   show_ideas_tooltip
+show_mio_tooltip                  show_unit_leaders_tooltip         start_civil_war                   start_peace_conference            state_event
+steal_random_tech_bonus           swap_ideas                        swap_ruler_traits                 teleport_railway_guns_to_deploy_province  transfer_navy
+transfer_ship                     transfer_state                    transfer_units_fraction           turn_operative                    uncomplete_national_focus
+unlock_decision_category_tooltip  unlock_decision_tooltip           unlock_military_industrial_organization_tooltip  unlock_national_focus             unlock_subunit
+unlock_tactic                     upgrade_intelligence_agency       white_peace
 ```
 
 ### STATE（58）
@@ -104,11 +104,11 @@ add_advisor_role                  add_attack                        add_coordina
 add_country_leader_trait          add_defense                       add_dynamic_modifier              add_field_marshal_role            add_logistics
 add_maneuver                      add_max_trait                     add_nationality                   add_naval_commander_role          add_planning
 add_random_trait                  add_scientist_level               add_scientist_role                add_scientist_trait               add_scientist_xp
-add_skill_level                   add_temporary_buff_to_units       add_timed_unit_leader_trait       add_trait                         add_unit_leader_trait
-boost_planning                    capture_operative                 clr_character_flag                clr_unit_leader_flag              demote_leader
-force_operative_leader_into_hiding  force_update_dynamic_modifier     free_operative                    gain_xp                           harm_operative_leader
-injure_scientist_for_days         kill_operative                    modify_character_flag             modify_unit_leader_flag           operative_leader_event
-print_variables                   promote_character                 promote_leader                    remove_advisor_role               remove_country_leader_role
+add_skill_level                   add_timed_unit_leader_trait       add_trait                         add_unit_leader_trait             boost_planning
+capture_operative                 clr_character_flag                clr_unit_leader_flag              demote_leader                     force_operative_leader_into_hiding
+force_update_dynamic_modifier     free_operative                    gain_xp                           harm_operative_leader             injure_scientist_for_days
+kill_operative                    modify_character_flag             modify_unit_leader_flag           operative_leader_event            print_variables
+promote_character                 promote_leader                    release_from_captivity            remove_advisor_role               remove_country_leader_role
 remove_country_leader_trait       remove_dynamic_modifier           remove_exile_tag                  remove_scientist_role             remove_trait
 remove_unit_leader                remove_unit_leader_role           remove_unit_leader_trait          replace_unit_leader_trait         retire
 set_can_be_fired_in_advisor_role  set_character_flag                set_character_name                set_leader_description            set_leader_name
@@ -157,35 +157,35 @@ cancel_purchase_contract
 add_raid_history_entry            raid_add_unit_experience          raid_damage_units
 ```
 
-### any（103）
+### any（104）
 
 ```
 add_power_balance_modifier        add_power_balance_value           add_state_resistance_compliance_modifier  add_to_array                      add_to_temp_array
 add_to_temp_variable              add_to_variable                   add_victory_points                build_railway                     cancel_border_war
-change_tag_from                   clamp_temp_variable               clamp_variable                    clear_array                       clear_global_event_target
-clear_global_event_targets        clear_temp_array                  clear_variable                    clr_global_flag                   create_dynamic_country
-create_entity                     create_purchase_contract          create_railway_gun                create_unit                       custom_effect_tooltip
-custom_override_tooltip           damage_units                      destroy_entity                    divide_temp_variable              divide_variable
-effect_tooltip                    event_option_tooltip              every_active_scientist            every_collection_element          every_country
-every_possible_country            every_purchase_contract           every_scientist                   every_state                       finalize_border_war
-find_highest_in_array             find_lowest_in_array              for_each_loop                     for_each_scope_loop               for_loop_effect
-force_update_map_mode             goto_state                        hidden_effect                     if                                log
-meta_effect                       modify_global_flag                modulo_temp_variable              modulo_variable                   multiply_temp_variable
-multiply_variable                 play_song                         random                            random_active_scientist           random_country
-random_country_with_original_tag  random_list                       random_other_country              random_scientist                  random_scope_in_array
-random_state                      randomize_temp_variable           randomize_variable                randomize_weather                 remove_all_power_balance_modifiers
-remove_from_array                 remove_from_temp_array            remove_power_balance_modifier     remove_state_resistance_compliance_modifier  reset_province_name
-resize_array                      resize_temp_array                 round_temp_variable               round_variable                    save_event_target_as
-save_global_event_target_as       set_border_war_data               set_entity_animation              set_entity_movement               set_entity_position
-set_entity_rotation               set_entity_scale                  set_faction_military_unlocked     set_faction_research_unlocked     set_global_flag
-set_power_balance_gfx             set_province_name                 set_temp_variable                 set_temp_variable_to_random       set_variable
-set_variable_to_random            set_victory_points                sound_effect                      start_border_war                  subtract_from_temp_variable
-subtract_from_variable            unlock_mio_policy_tooltip         while_loop_effect
+capture_by                        change_tag_from                   clamp_temp_variable               clamp_variable                    clear_array
+clear_global_event_target         clear_global_event_targets        clear_temp_array                  clear_variable                    clr_global_flag
+create_dynamic_country            create_entity                     create_purchase_contract          create_railway_gun                create_unit
+custom_effect_tooltip             custom_override_tooltip           damage_units                      destroy_entity                    divide_temp_variable
+divide_variable                   effect_tooltip                    event_option_tooltip              every_active_scientist            every_collection_element
+every_country                     every_possible_country            every_purchase_contract           every_scientist                   every_state
+finalize_border_war               find_highest_in_array             find_lowest_in_array              for_each_loop                     for_each_scope_loop
+for_loop_effect                   force_update_map_mode             goto_state                        hidden_effect                     if
+log                               meta_effect                       modify_global_flag                modulo_temp_variable              modulo_variable
+multiply_temp_variable            multiply_variable                 play_song                         random                            random_active_scientist
+random_country                    random_country_with_original_tag  random_list                       random_other_country              random_scientist
+random_scope_in_array             random_state                      randomize_temp_variable           randomize_variable                randomize_weather
+remove_all_power_balance_modifiers  remove_from_array                 remove_from_temp_array            remove_power_balance_modifier     remove_state_resistance_compliance_modifier
+reset_province_name               resize_array                      resize_temp_array                 round_temp_variable               round_variable
+save_event_target_as              save_global_event_target_as       set_border_war_data               set_entity_animation              set_entity_movement
+set_entity_position               set_entity_rotation               set_entity_scale                  set_faction_military_unlocked     set_faction_research_unlocked
+set_global_flag                   set_power_balance_gfx             set_province_name                 set_temp_variable                 set_temp_variable_to_random
+set_variable                      set_variable_to_random            set_victory_points                sound_effect                      start_border_war
+subtract_from_temp_variable       subtract_from_variable            unlock_mio_policy_tooltip         while_loop_effect
 ```
 
 ## 触发器 trigger
 
-### COUNTRY（330）
+### COUNTRY（336）
 
 ```
 agency_upgrade_number             ai_has_role_division              ai_has_role_template              ai_irrationality                  ai_liberate_desire
@@ -204,16 +204,17 @@ civilwar_target                   command_power                     command_powe
 compare_ideology_with_faction     compare_intel_with                conscription_ratio                controls_province                 controls_state
 convoy_threat                     core_compliance                   core_resistance                   count_in_collection               current_conscription_amount
 days_since_capitulated            decryption_progress               divisions_in_border_state         divisions_in_state                enemies_naval_strength_ratio
-enemies_strength_ratio            estimated_intel_max_armor         estimated_intel_max_piercing      exists                            faction_goal_fulfillment
-faction_influence_rank            faction_influence_ratio           faction_influence_score           faction_manifest_fulfillment      faction_power_projection
-faction_upgrade_level             fighting_army_strength_ratio      focus_progress                    foreign_manpower                  fuel_ratio
-garrison_manpower_need            get_highest_scored_country_temp   get_sorted_scored_countries_temp  get_supply_vehicles_temp          gives_military_access_to
-has_active_mission                has_active_rule                   has_added_tension_amount          has_air_experience                has_allowed_idea_with_traits
-has_annex_war_goal                has_any_license                   has_any_power_balance             has_army_experience               has_army_manpower
-has_army_size                     has_attache                       has_attache_from                  has_autonomy_state                has_available_idea_with_traits
-has_bombing_war_support           has_border_war                    has_border_war_with               has_breakthrough_points           has_built
-has_capitulated                   has_captured_operative            has_casualties_war_support        has_character                     has_civil_war
-has_collaboration                 has_completed_faction_goal        has_completed_focus               has_completed_subdoctrine         has_completed_track
+enemies_strength_ratio            energy_ratio                      estimated_intel_max_armor         estimated_intel_max_piercing      exists
+faction_goal_fulfillment          faction_influence_rank            faction_influence_ratio           faction_influence_score           faction_manifest_fulfillment
+faction_power_projection          faction_upgrade_level             fighting_army_strength_ratio      focus_progress                    foreign_manpower
+fuel_ratio                        garrison_manpower_need            get_highest_scored_country_temp   get_sorted_scored_countries_temp  get_supply_vehicles_temp
+gives_military_access_to          has_active_mission                has_active_rule                   has_added_tension_amount          has_air_experience
+has_allowed_idea_with_traits      has_annex_war_goal                has_any_captured_general          has_any_general_captured_by       has_any_grand_doctrine
+has_any_license                   has_any_power_balance             has_army_experience               has_army_manpower                 has_army_size
+has_attache                       has_attache_from                  has_autonomy_state                has_available_idea_with_traits    has_bombing_war_support
+has_border_war                    has_border_war_with               has_breakthrough_points           has_built                         has_capitulated
+has_captured_operative            has_casualties_war_support        has_character                     has_civil_war                     has_collaboration
+has_completed_faction_goal        has_completed_focus               has_completed_goal                has_completed_subdoctrine         has_completed_track
 has_contested_owner               has_convoys_war_support           has_core_occupation_modifier      has_cosmetic_tag                  has_country_custom_difficulty_setting
 has_country_flag                  has_country_leader                has_country_leader_ideology       has_country_leader_with_trait     has_damaged_buildings
 has_decision                      has_defensive_war                 has_defensive_war_with            has_deployed_air_force_size       has_design_based_on
@@ -236,24 +237,25 @@ ic_ratio                          ideology_support_trigger          intel_level_
 is_ally_with                      is_cryptology_department_active   is_decrypting                     is_dynamic_country                is_embargoed_by
 is_embargoing                     is_exile_host                     is_exiled_in                      is_faction_leader                 is_female
 is_fully_decrypted                is_government_in_exile            is_guaranteed_by                  is_hosting_exile                  is_in_faction
-is_in_faction_with                is_in_peace_conference            is_in_tech_sharing_group          is_justifying_wargoal_against     is_lend_leasing
-is_licensing_any_to               is_licensing_to                   is_major                          is_neighbor_of                    is_on_same_continent_as
-is_owner_neighbor_of              is_preparing_operation            is_puppet                         is_puppet_of                      is_researching_technology
-is_running_operation              is_special_project_being_researched  is_special_project_completed      is_spymaster                      is_staging_coup
-is_subject                        is_subject_of                     is_target_of_coup                 land_doctrine_level               longest_war_length
-manpower_per_military_factory     meta_trigger                      mine_threat                       naval_strength_comparison         naval_strength_ratio
-network_national_coverage         network_strength                  num_battalions_in_states          num_divisions                     num_divisions_in_states
-num_faction_members               num_fake_intel_divisions          num_finished_operations           num_free_operative_slots          num_nukes_being_dropped
-num_nukes_left_to_drop            num_occupied_states               num_of_available_civilian_factories  num_of_available_military_factories  num_of_available_naval_factories
-num_of_civilian_factories         num_of_civilian_factories_available_for_projects  num_of_controlled_factories       num_of_controlled_states          num_of_factories
-num_of_military_factories         num_of_naval_factories            num_of_nukes                      num_of_operatives                 num_of_owned_factories
-num_of_supply_nodes               num_operative_slots               num_planes_stationed_in_regions   num_researched_technologies       num_subjects
-num_tech_sharing_groups           occupation_law                    original_research_slots           original_tag                      owns_any_state_of
-owns_state                        pc_current_score                  pc_is_forced_government           pc_is_forced_government_by        pc_is_forced_government_to
-pc_is_liberated                   pc_is_loser                       pc_is_on_same_side_as             pc_is_on_winning_side             pc_is_puppeted
-pc_is_puppeted_by                 pc_is_winner                      pc_total_score                    political_power_daily             political_power_growth
-received_expeditionary_forces     resource_count_trigger            ships_in_area                     ships_in_state_ports              stockpile_ratio
-strength_ratio                    surrender_progress                tag                               target_conscription_amount        war_length_with
+is_in_faction_with                is_in_peace_conference            is_in_tech_sharing_group          is_justifying_wargoal_against     is_leader_visible
+is_lend_leasing                   is_licensing_any_to               is_licensing_to                   is_major                          is_neighbor_of
+is_on_same_continent_as           is_owner_neighbor_of              is_preparing_operation            is_puppet                         is_puppet_of
+is_researching_technology         is_running_operation              is_special_project_being_researched  is_special_project_completed      is_spymaster
+is_staging_coup                   is_subject                        is_subject_of                     is_target_of_coup                 land_doctrine_level
+longest_war_length                manpower_per_military_factory     meta_trigger                      mine_threat                       naval_strength_comparison
+naval_strength_ratio              network_national_coverage         network_strength                  num_battalions_in_states          num_divisions
+num_divisions_in_states           num_faction_members               num_fake_intel_divisions          num_finished_operations           num_free_operative_slots
+num_nukes_being_dropped           num_nukes_left_to_drop            num_occupied_states               num_of_available_civilian_factories  num_of_available_military_factories
+num_of_available_naval_factories  num_of_civilian_factories         num_of_civilian_factories_available_for_projects  num_of_controlled_factories       num_of_controlled_states
+num_of_factories                  num_of_military_factories         num_of_naval_factories            num_of_nukes                      num_of_operatives
+num_of_owned_factories            num_of_supply_nodes               num_operative_slots               num_planes_stationed_in_regions   num_researched_technologies
+num_subjects                      num_tech_sharing_groups           occupation_law                    original_research_slots           original_tag
+owns_any_state_of                 owns_state                        pc_current_score                  pc_is_forced_government           pc_is_forced_government_by
+pc_is_forced_government_to        pc_is_liberated                   pc_is_loser                       pc_is_on_same_side_as             pc_is_on_winning_side
+pc_is_puppeted                    pc_is_puppeted_by                 pc_is_winner                      pc_total_score                    political_power_daily
+political_power_growth            received_expeditionary_forces     resource_count_trigger            ships_in_area                     ships_in_state_ports
+stockpile_ratio                   strength_ratio                    surrender_progress                tag                               target_conscription_amount
+war_length_with
 ```
 
 ### STATE（63）
@@ -274,21 +276,22 @@ resistance_speed                  resistance_target                 resource_cou
 state_population                  state_population_k                state_strategic_value
 ```
 
-### CHARACTER（59）
+### CHARACTER（64）
 
 ```
-advisor_can_be_fired              attack_skill_level                average_stats                     can_be_country_leader             can_select_trait
-defense_skill_level               has_ability                       has_advisor_role                  has_air_ledger                    has_army_ledger
-has_character_flag                has_dynamic_modifier              has_id                            has_ideology                      has_ideology_group
-has_nationality                   has_navy_ledger                   has_scientist_level               has_trait                         has_unit_leader_flag
-hidden_trigger                    is_active_scientist               is_advisor                        is_air_chief                      is_army_chief
-is_army_leader                    is_assigned                       is_border_war                     is_character                      is_character_slot
-is_corps_commander                is_country_leader                 is_exiled_leader                  is_exiled_leader_from             is_female
-is_field_marshal                  is_high_command                   is_hired_as_advisor               is_leading_army                   is_leading_army_group
-is_leading_army_in_province       is_leading_volunteer_group        is_leading_volunteer_group_with_original_country  is_navy_chief                     is_navy_leader
-is_operative                      is_operative_captured             is_political_advisor              is_scientist_injured              is_theorist
-is_unit_leader                    logistics_skill_level             meta_trigger                      not_already_hired_except_as       num_units
-operative_leader_mission          operative_leader_operation        planning_skill_level              skill
+advisor_can_be_fired              attack_skill_level                average_stats                     can_be_captured                   can_be_country_leader
+can_select_trait                  defense_skill_level               has_ability                       has_advisor_role                  has_air_ledger
+has_army_ledger                   has_character_flag                has_dynamic_modifier              has_id                            has_ideology
+has_ideology_group                has_nationality                   has_navy_ledger                   has_scientist_level               has_trait
+has_unit_leader_flag              hidden_trigger                    is_active_scientist               is_advisor                        is_air_chief
+is_army_chief                     is_army_leader                    is_assigned                       is_border_war                     is_character
+is_character_slot                 is_corps_commander                is_country_leader                 is_exiled_leader                  is_exiled_leader_from
+is_female                         is_field_marshal                  is_general_captured               is_high_command                   is_hired_as_advisor
+is_in_state                       is_leading_army                   is_leading_army_group             is_leading_army_in_province       is_leading_volunteer_group
+is_leading_volunteer_group_with_original_country  is_navy_chief                     is_navy_leader                    is_operative                      is_operative_captured
+is_political_advisor              is_promoted_from_unit             is_scientist_injured              is_theorist                       is_unit_leader
+logistics_skill_level             meta_trigger                      not_already_hired_except_as       num_units                         operative_leader_mission
+operative_leader_operation        planning_skill_level              skill                             tag
 ```
 
 ### FACTION（2）
@@ -357,7 +360,7 @@ hidden_trigger                    meta_trigger
 hidden_trigger                    is_female                         meta_trigger
 ```
 
-### any（92）
+### any（94）
 
 ```
 add_to_temp_array                 add_to_temp_variable              all_collection_elements           all_country                       all_country_of
@@ -367,26 +370,26 @@ any_country_with_original_tag     any_country_with_original_tag_of  any_of      
 any_other_country_of              any_other_country_with_original_tag_of  any_state                         any_state_in                      any_state_of
 can_build_railway                 career_profile_check_medal        career_profile_check_playthrough_ratio  career_profile_check_playthrough_value  career_profile_check_points
 career_profile_check_ratio        career_profile_check_ribbon       career_profile_check_value        career_profile_has_player_flag    career_profile_set_temp_playthrough_variable
-career_profile_set_temp_variable  check_variable                    clamp_temp_variable               clear_temp_array                  collection_contains
-collection_size                   count_triggers                    country_exists                    custom_override_tooltip           custom_trigger_tooltip
-date                              difficulty                        divide_temp_variable              find_highest_in_array             find_lowest_in_array
-game_rules_allow_achievements     has_any_custom_difficulty_setting  has_border_war_between            has_completed_custom_achievement  has_custom_difficulty_setting
-has_dlc                           has_event_target                  has_game_rule                     has_global_flag                   has_power_balance_modifier
-has_railway_connection            has_railway_level                 has_rule                          has_start_date                    has_variable
-if                                is_debug                          is_historical_focus_on            is_in_array                       is_ironman
-is_power_balance_in_range         is_power_balance_side_active      is_tutorial                       log                               modulo_temp_variable
-multiply_temp_variable            not                               num_of_career_profile_points      or                                pc_turn
-power_balance_daily_change        power_balance_value               power_balance_weekly_change       print_variables                   remove_from_temp_array
-resize_temp_array                 round_temp_variable               scope_exists                      set_temp_variable                 set_temp_variable_to_random
-subtract_from_temp_variable       threat
+career_profile_set_temp_variable  check_expr                        check_variable                    clamp_temp_variable               clear_temp_array
+collection_contains               collection_size                   count_triggers                    country_exists                    custom_override_tooltip
+custom_trigger_tooltip            date                              debug_math_expr                   difficulty                        divide_temp_variable
+find_highest_in_array             find_lowest_in_array              game_rules_allow_achievements     has_any_custom_difficulty_setting  has_border_war_between
+has_completed_custom_achievement  has_custom_difficulty_setting     has_dlc                           has_event_target                  has_game_rule
+has_global_flag                   has_power_balance_modifier        has_railway_connection            has_railway_level                 has_rule
+has_start_date                    has_variable                      if                                is_debug                          is_historical_focus_on
+is_in_array                       is_ironman                        is_power_balance_in_range         is_power_balance_side_active      is_tutorial
+log                               modulo_temp_variable              multiply_temp_variable            not                               num_of_career_profile_points
+or                                pc_turn                           power_balance_daily_change        power_balance_value               power_balance_weekly_change
+print_variables                   remove_from_temp_array            resize_temp_array                 round_temp_variable               scope_exists
+set_temp_variable                 set_temp_variable_to_random       subtract_from_temp_variable       threat
 ```
 
 ## 修正 modifier
 
-### country（259）
+### country（263）
 
 ```
-<Building>_max_level_terrain_limit  <Building>_max_level_terrain_limit  <CombatTactic>_preferred_weight_factor  <Doctrine>_doctrine_cost_factor   <Doctrine>_mastery_gain_factor
+<Building>_max_level_terrain_limit  <Building>_max_level_terrain_limit  <CombatTactic>_preferred_weight_factor  <Doctrine>_mastery_gain_factor    <Doctrine>_mastery_gain_factor
 <Doctrine>_mastery_gain_factor    <Doctrine>_track_mastery_gain_factor  <Equipment>_design_cost_factor    <IdeaCategory>_category_type_cost_factor  <IdeaGroup>_cost_factor
 <ModifierStat>_factor             <ModifierStatValue>_value_factor  <SpecialProject>_speed_factor     <Technology>_cost_factor          <Trait>_xp_gain_factor
 additional_brigade_column_size    agency_upgrade_time               air_doctrine_cost_factor          air_equipment_upgrade_xp_cost     air_invasion_plan_cap
@@ -400,47 +403,48 @@ conversion_cost_mil_to_civ_factor  country_resource_<Resource>       country_res
 decryption_factor                 defensive_war_stability_factor    disabled_ideas                    embargo_cost_factor               embargo_threshold_factor
 encryption                        encryption_factor                 enemy_declare_war_tension         enemy_justify_war_goal_time       enemy_operative_capture_chance_factor
 enemy_operative_detection_chance  enemy_operative_detection_chance_factor  enemy_operative_detection_chance_factor_over_occupied_tag  enemy_operative_detection_chance_over_occupied_tag  enemy_operative_forced_into_hiding_time_factor
-enemy_operative_harmed_time_factor  enemy_operative_intel_extraction_rate  enemy_spy_negative_status_factor  equipment_capture                 equipment_capture_factor
-equipment_conversion_speed        equipment_upgrade_xp_cost         exiled_government_weekly_manpower  experience_gain_<Unit>_combat_factor  experience_gain_<Unit>_mission_factor
-experience_gain_<Unit>_training_factor  experience_loss_factor            extra_trade_to_target_factor      faction_trade_opinion_factor      factory_energy_consumption
-female_divisional_commander_chance  female_random_admiral_chance      female_random_army_leader_chance  female_random_country_leader_chance  female_random_operative_chance
-female_random_scientist_chance    field_officer_promotion_penalty   floating_harbor_duration          floating_harbor_range             floating_harbor_supply
-forced_surrender_limit            foreign_subversive_activites      fuel_cost                         fuel_gain                         fuel_gain_factor
-fuel_gain_factor_from_states      fuel_gain_from_states             generate_wargoal_tension          generate_wargoal_tension_against  global_building_slots
-global_building_slots_factor      grant_medal_cost_factor           guarantee_cost                    guarantee_tension                 improve_relations_maintain_cost_factor
-industrial_capacity_dockyard      industrial_capacity_dockyard_powered  industrial_capacity_factory       industrial_capacity_factory_powered  industry_air_damage_factor
-industry_free_repair_factor       industry_repair_factor            initiative_factor                 intel_from_combat_factor          intel_network_gain
-intel_network_gain_factor         join_faction_tension              justify_war_goal_time             justify_war_goal_when_in_major_war_time  land_bunker_effectiveness_factor
-land_equipment_upgrade_xp_cost    land_reinforce_rate               lend_lease_tension                lend_lease_tension_with_overlord  license_air_purchase_cost
-license_anti_tank_eq_cost_factor  license_anti_tank_eq_production_speed_factor  license_anti_tank_eq_tech_difference_speed_factor  license_armor_purchase_cost       license_artillery_eq_cost_factor
-license_artillery_eq_production_speed_factor  license_artillery_eq_tech_difference_speed_factor  license_infantry_eq_cost_factor   license_infantry_eq_production_speed_factor  license_infantry_eq_tech_difference_speed_factor
-license_infantry_purchase_cost    license_light_tank_eq_cost_factor  license_light_tank_eq_production_speed_factor  license_light_tank_eq_tech_difference_speed_factor  license_naval_purchase_cost
-license_production_speed          license_purchase_cost             license_tech_difference_speed     line_change_production_efficiency_factor  local_resources_<Resource>_factor
-max_command_power                 max_command_power_mult            max_fuel                          max_fuel_building                 max_fuel_factor
-max_surrender_limit_offset        mic_to_target_factor              min_export                        minimum_training_level            module_<EquipmentModule>_design_cost_factor
-monthly_population                naval_equipment_upgrade_xp_cost   naval_invasion_plan_cap           naval_invasion_prep_days          navy_intel_to_others
-no_compliance_gain                nuclear_production                nuclear_production_factor         offensive_war_stability_factor    opinion_gain_monthly
-opinion_gain_monthly_factor       opinion_gain_monthly_same_ideology  opinion_gain_monthly_same_ideology_factor  out_of_power_impact_factor        own_operative_capture_chance_factor
-own_operative_detection_chance    own_operative_detection_chance_factor  own_operative_forced_into_hiding_time_factor  own_operative_harmed_time_factor  own_operative_intel_extraction_rate
-paradrop_organization_factor      paratrooper_aa_defense            paratrooper_weight_factor         party_popularity_stability_factor  political_power_cost
-political_power_factor            political_power_gain              power_balance_daily               power_balance_weekly              production_cost_<Building>_factor
-production_factory_efficiency_gain_factor  production_factory_max_efficiency_factor  production_factory_start_efficiency_factor  production_lack_of_resource_penalty_factor  production_oil_factor
-production_speed_<Building>_factor  production_speed_buildings_factor  production_speed_buildings_powered_factor  production_speed_facility_factor  railway_gun_bombardment_factor
-refit_ic_cost                     refit_speed                       repair_speed_<Building>_factor    repair_speed_factor               request_lease_tension
-required_garrison_factor          research_sharing_per_country_bonus  research_sharing_per_country_bonus_factor  research_speed_factor             resistance_activity
-resistance_damage_to_garrison     resistance_damage_to_garrison_on_our_occupied_states  resistance_decay                  resistance_decay_on_our_occupied_states  resistance_garrison_penetration_chance
-resistance_growth                 resistance_growth_on_our_occupied_states  resistance_target                 resistance_target_on_our_occupied_states  resource_trade_cost_bonus_per_factory
-screening_without_screens         send_volunteer_divisions_required  send_volunteer_factor             send_volunteer_size               send_volunteers_tension
-shore_bombardment_collateral_damage_factor  special_forces_doctrine_cost_factor  special_project_facility_supply_consumption_factor  special_project_speed_factor      stability_factor
-stability_weekly                  stability_weekly_factor           starting_compliance               subversive_activites_upkeep       supply_factor
-supply_node_range                 surrender_limit                   tech_air_damage_factor            terrain_trait_xp_gain_factor      thermonuclear_production
-thermonuclear_production_factor   trade_cost_for_target_factor      trade_opinion_factor              trait_<Trait>_xp_gain_factor      truck_attrition
-truck_attrition_factor            underway_replenishment_convoy_cost  underway_replenishment_range      unit_<Unit>_design_cost_factor    unit_leader_as_advisor_cp_cost_factor
-unit_medal_effectiveness          war_stability_factor              war_support_factor                war_support_weekly                war_support_weekly_factor
-weekly_bombing_war_support        weekly_casualties_war_support     weekly_convoys_war_support        weekly_manpower
+enemy_operative_harmed_time_factor  enemy_operative_intel_extraction_rate  enemy_spy_negative_status_factor  energy_gain_factor                energy_scale_per_trade_factory_export_factor
+equipment_capture                 equipment_capture_factor          equipment_conversion_speed        equipment_upgrade_xp_cost         exiled_government_weekly_manpower
+experience_gain_<Unit>_combat_factor  experience_gain_<Unit>_mission_factor  experience_gain_<Unit>_training_factor  experience_loss_factor            extra_trade_to_target_factor
+faction_trade_opinion_factor      factory_energy_consumption        female_divisional_commander_chance  female_random_admiral_chance      female_random_army_leader_chance
+female_random_country_leader_chance  female_random_operative_chance    female_random_scientist_chance    field_officer_promotion_penalty   floating_harbor_duration
+floating_harbor_range             floating_harbor_supply            forced_surrender_limit            foreign_subversive_activites      fuel_cost
+fuel_gain                         fuel_gain_factor                  fuel_gain_factor_from_states      fuel_gain_from_states             generate_wargoal_tension
+generate_wargoal_tension_against  global_building_slots             global_building_slots_factor      grant_medal_cost_factor           guarantee_cost
+guarantee_tension                 improve_relations_maintain_cost_factor  industrial_capacity_dockyard      industrial_capacity_dockyard_powered  industrial_capacity_factory
+industrial_capacity_factory_powered  industry_air_damage_factor        industry_free_repair_factor       industry_repair_factor            initiative_factor
+intel_from_combat_factor          intel_network_gain                intel_network_gain_factor         join_faction_tension              justify_war_goal_time
+justify_war_goal_when_in_major_war_time  land_bunker_effectiveness_factor  land_doctrine_cost_factor         land_equipment_upgrade_xp_cost    land_reinforce_rate
+lend_lease_tension                lend_lease_tension_with_overlord  license_air_purchase_cost         license_anti_tank_eq_cost_factor  license_anti_tank_eq_production_speed_factor
+license_anti_tank_eq_tech_difference_speed_factor  license_armor_purchase_cost       license_artillery_eq_cost_factor  license_artillery_eq_production_speed_factor  license_artillery_eq_tech_difference_speed_factor
+license_infantry_eq_cost_factor   license_infantry_eq_production_speed_factor  license_infantry_eq_tech_difference_speed_factor  license_infantry_purchase_cost    license_light_tank_eq_cost_factor
+license_light_tank_eq_production_speed_factor  license_light_tank_eq_tech_difference_speed_factor  license_naval_purchase_cost       license_production_speed          license_purchase_cost
+license_tech_difference_speed     line_change_production_efficiency_factor  local_resources_<Resource>_factor  max_command_power                 max_command_power_mult
+max_fuel                          max_fuel_building                 max_fuel_factor                   max_surrender_limit_offset        mic_to_target_factor
+min_export                        minimum_training_level            module_<EquipmentModule>_design_cost_factor  monthly_population                naval_doctrine_cost_factor
+naval_equipment_upgrade_xp_cost   naval_invasion_plan_cap           naval_invasion_prep_days          navy_intel_to_others              no_compliance_gain
+nuclear_production                nuclear_production_factor         offensive_war_stability_factor    opinion_gain_monthly              opinion_gain_monthly_factor
+opinion_gain_monthly_same_ideology  opinion_gain_monthly_same_ideology_factor  out_of_power_impact_factor        own_operative_capture_chance_factor  own_operative_detection_chance
+own_operative_detection_chance_factor  own_operative_forced_into_hiding_time_factor  own_operative_harmed_time_factor  own_operative_intel_extraction_rate  paradrop_organization_factor
+paratrooper_aa_defense            paratrooper_weight_factor         party_popularity_stability_factor  political_power_cost              political_power_factor
+political_power_gain              power_balance_daily               power_balance_weekly              production_cost_<Building>_factor  production_factory_efficiency_gain_factor
+production_factory_max_efficiency_factor  production_factory_start_efficiency_factor  production_lack_of_resource_penalty_factor  production_oil_factor             production_speed_<Building>_factor
+production_speed_buildings_factor  production_speed_buildings_powered_factor  production_speed_facility_factor  railway_gun_bombardment_factor    refit_ic_cost
+refit_speed                       repair_speed_<Building>_factor    repair_speed_factor               request_lease_tension             required_garrison_factor
+research_sharing_per_country_bonus  research_sharing_per_country_bonus_factor  research_speed_factor             resistance_activity               resistance_damage_to_garrison
+resistance_damage_to_garrison_on_our_occupied_states  resistance_decay                  resistance_decay_on_our_occupied_states  resistance_garrison_penetration_chance  resistance_growth
+resistance_growth_on_our_occupied_states  resistance_target                 resistance_target_on_our_occupied_states  resource_trade_cost_bonus_per_factory  screening_without_screens
+send_volunteer_divisions_required  send_volunteer_factor             send_volunteer_size               send_volunteers_tension           shore_bombardment_collateral_damage_factor
+special_forces_doctrine_cost_factor  special_project_facility_supply_consumption_factor  special_project_speed_factor      stability_factor                  stability_weekly
+stability_weekly_factor           starting_compliance               subversive_activites_upkeep       supply_factor                     supply_node_range
+surrender_limit                   tech_air_damage_factor            terrain_trait_xp_gain_factor      thermonuclear_production          thermonuclear_production_factor
+trade_cost_for_target_factor      trade_opinion_factor              trait_<Trait>_xp_gain_factor      truck_attrition                   truck_attrition_factor
+underway_replenishment_convoy_cost  underway_replenishment_range      unit_<Unit>_design_cost_factor    unit_leader_as_advisor_cp_cost_factor  unit_medal_effectiveness
+war_stability_factor              war_support_factor                war_support_weekly                war_support_weekly_factor         weekly_bombing_war_support
+weekly_casualties_war_support     weekly_convoys_war_support        weekly_manpower
 ```
 
-### state（66）
+### state（68）
 
 ```
 <ModifierStat>_factor             <ModifierStatValue>_value_factor  <SpecialProject>_speed_factor     army_speed_factor_for_controller  coastal_bunker_effectiveness_factor
@@ -448,18 +452,18 @@ compliance_gain                   compliance_growth                 compliance_g
 enemy_army_speed_factor           enemy_attrition                   enemy_intel_network_gain_factor_over_occupied_tag  enemy_local_supplies              enemy_spy_negative_status_factor
 enemy_truck_attrition_factor      equipment_capture_factor_for_controller  equipment_capture_for_controller  intel_network_gain                intel_network_gain_factor
 land_bunker_effectiveness_factor  local_building_slots              local_building_slots_factor       local_factories                   local_factory_energy_consumption
-local_factory_sabotage            local_intel_to_enemies            local_manpower                    local_non_core_manpower           local_non_core_supply_impact_factor
-local_resources                   local_resources_factor            local_supplies                    local_supplies_for_controller     local_supply_impact_factor
-mobilization_speed                no_compliance_gain                non_core_manpower                 recruitable_population            recruitable_population_factor
-required_garrison_factor          resistance_activity               resistance_damage_to_garrison     resistance_damage_to_garrison_on_our_occupied_states  resistance_decay
-resistance_decay_on_our_occupied_states  resistance_garrison_penetration_chance  resistance_growth                 resistance_growth_on_our_occupied_states  resistance_target
-resistance_target_on_our_occupied_states  starting_compliance               state_<Building>_max_level_terrain_limit  state_<Building>_max_level_terrain_limit  state_production_speed_<Building>_factor
-state_production_speed_buildings_factor  state_production_speed_facility_factor  state_repair_speed_<Building>_factor  state_resource_<Resource>         state_resource_cost_<Resource>
-state_resources_<Resource>_factor  state_resources_factor            supply_factor                     temporary_state_resource_<Resource>  truck_attrition
-truck_attrition_factor
+local_factory_energy_consumption_per_infrastructure  local_factory_sabotage            local_intel_to_enemies            local_manpower                    local_non_core_manpower
+local_non_core_supply_impact_factor  local_resource_gain_efficiency_per_infrastructure  local_resources                   local_resources_factor            local_supplies
+local_supplies_for_controller     local_supply_impact_factor        mobilization_speed                no_compliance_gain                non_core_manpower
+recruitable_population            recruitable_population_factor     required_garrison_factor          resistance_activity               resistance_damage_to_garrison
+resistance_damage_to_garrison_on_our_occupied_states  resistance_decay                  resistance_decay_on_our_occupied_states  resistance_garrison_penetration_chance  resistance_growth
+resistance_growth_on_our_occupied_states  resistance_target                 resistance_target_on_our_occupied_states  starting_compliance               state_<Building>_max_level_terrain_limit
+state_<Building>_max_level_terrain_limit  state_production_speed_<Building>_factor  state_production_speed_buildings_factor  state_production_speed_facility_factor  state_repair_speed_<Building>_factor
+state_resource_<Resource>         state_resource_cost_<Resource>    state_resources_<Resource>_factor  state_resources_factor            supply_factor
+temporary_state_resource_<Resource>  truck_attrition                   truck_attrition_factor
 ```
 
-### army（178）
+### army（187）
 
 ```
 <Trait>_xp_gain_factor            acclimatization_cold_climate_gain_factor  acclimatization_hot_climate_gain_factor  air_superiority_bonus_in_combat   armor_factor
@@ -468,36 +472,38 @@ army_artillery_defence_factor     army_attack_against_major_factor  army_attack_
 army_breakthrough_against_major_factor  army_breakthrough_against_minor_factor  army_claim_attack_factor          army_claim_defence_factor         army_core_attack_factor
 army_core_defence_factor          army_defence_against_major_factor  army_defence_against_minor_factor  army_defence_factor               army_experience_from_volunteers
 army_fuel_capacity_factor         army_fuel_consumption_factor      army_infantry_attack_factor       army_infantry_defence_factor      army_morale
-army_morale_factor                army_org                          army_org_factor                   army_org_regain                   army_retreat_speed_factor
-army_speed_factor                 army_speed_factor_for_controller  army_strength_factor              assign_army_leader_cp_cost        attack_bonus_against
-attack_bonus_against_cores        attrition                         attrition_for_controller          breakthrough_bonus_against        breakthrough_factor
-cas_damage_reduction              cavalry_attack_factor             cavalry_defence_factor            combat_width_factor               command_abilities_cost_factor
-command_power_gain                command_power_gain_mult           coordination_bonus                defence                           defense_bonus_against
-dig_in_speed                      dig_in_speed_factor               disable_strategic_redeployment    disable_strategic_redeployment_for_controller  dont_lose_dig_in_on_attack
-enemy_army_speed_factor           enemy_attrition                   experience_gain_army              experience_gain_army_factor       experience_gain_army_unit
-experience_gain_army_unit_factor  extra_marine_supply_grace         extra_paratrooper_supply_grace    female_random_army_leader_chance  heat_attrition
-heat_attrition_factor             land_night_attack                 local_org_regain                  marines_special_forces_contribution_factor  max_command_power
-max_command_power_mult            max_commander_army_size           max_dig_in                        max_dig_in_factor                 max_planning
-max_planning_factor               max_training                      mechanized_attack_factor          mechanized_defence_factor         modifier_army_sub_unit_armored_car_attack_factor
-modifier_army_sub_unit_armored_car_defence_factor  modifier_army_sub_unit_armored_car_max_org_factor  modifier_army_sub_unit_armored_car_recon_attack_factor  modifier_army_sub_unit_armored_car_recon_defence_factor  modifier_army_sub_unit_armored_car_recon_max_org_factor
-modifier_army_sub_unit_armored_car_recon_speed_factor  modifier_army_sub_unit_armored_car_speed_factor  modifier_army_sub_unit_blackshirt_assault_battalion_attack_factor  modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor  modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor
-modifier_army_sub_unit_blackshirt_assault_battalion_speed_factor  modifier_army_sub_unit_camelry_attack_factor  modifier_army_sub_unit_camelry_defence_factor  modifier_army_sub_unit_camelry_speed_factor  modifier_army_sub_unit_category_rocket_artillery_attack_factor
-modifier_army_sub_unit_category_special_forces_max_org_factor  modifier_army_sub_unit_cavalry_attack_factor  modifier_army_sub_unit_cavalry_defence_factor  modifier_army_sub_unit_cavalry_speed_factor  modifier_army_sub_unit_infantry_attack_factor
-modifier_army_sub_unit_infantry_defence_factor  modifier_army_sub_unit_infantry_speed_factor  modifier_army_sub_unit_irregular_infantry_attack_factor  modifier_army_sub_unit_irregular_infantry_defence_factor  modifier_army_sub_unit_irregular_infantry_max_org_factor
-modifier_army_sub_unit_irregular_infantry_speed_factor  modifier_army_sub_unit_light_tank_recon_attack_factor  modifier_army_sub_unit_light_tank_recon_defence_factor  modifier_army_sub_unit_light_tank_recon_max_org_factor  modifier_army_sub_unit_light_tank_recon_speed_factor
-modifier_army_sub_unit_long_range_patrol_support_attack_factor  modifier_army_sub_unit_long_range_patrol_support_defence_factor  modifier_army_sub_unit_marine_attack_factor  modifier_army_sub_unit_marine_defence_factor  modifier_army_sub_unit_marine_max_org_factor
-modifier_army_sub_unit_marine_speed_factor  modifier_army_sub_unit_military_police_attack_factor  modifier_army_sub_unit_military_police_defence_factor  modifier_army_sub_unit_military_police_max_org_factor  modifier_army_sub_unit_military_police_speed_factor
-modifier_army_sub_unit_militia_attack_factor  modifier_army_sub_unit_militia_defence_factor  modifier_army_sub_unit_militia_max_org_factor  modifier_army_sub_unit_militia_org_recovery_cap_factor  modifier_army_sub_unit_militia_speed_factor
-modifier_army_sub_unit_mountaineers_attack_factor  modifier_army_sub_unit_mountaineers_defence_factor  modifier_army_sub_unit_mountaineers_max_org_factor  modifier_army_sub_unit_mountaineers_speed_factor  modifier_army_sub_unit_paratrooper_attack_factor
-modifier_army_sub_unit_paratrooper_defence_factor  modifier_army_sub_unit_paratrooper_max_org_factor  modifier_army_sub_unit_paratrooper_speed_factor  module_<EquipmentModule>_design_cost_factor  motorized_attack_factor
-motorized_defence_factor          mountaineers_special_forces_contribution_factor  naval_invasion_planning_bonus_speed  no_supply_grace                   offence
-org_loss_at_low_org_factor        org_loss_when_moving              out_of_supply_factor              paratroopers_special_forces_contribution_factor  planning_decay_rate_factor
-planning_speed                    pocket_penalty                    rangers_special_forces_contribution_factor  recon_factor                      recon_factor_while_entrenched
-river_crossing_factor_against     rocket_attack_factor              shore_bombardment_bonus           special_forces_attack_factor      special_forces_cap
-special_forces_cap_flat           special_forces_defence_factor     special_forces_min                special_forces_no_supply_grace    special_forces_out_of_supply_factor
-special_forces_training_time_factor  supply_combat_penalties_on_core_factor  supply_consumption_factor         terrain_penalty_reduction         terrain_trait_xp_gain_factor
-training_time_army                training_time_army_factor         training_time_factor              trait_<Trait>_xp_gain_factor      unit_<Unit>_design_cost_factor
-unit_upkeep_attrition_factor      winter_attrition                  winter_attrition_factor
+army_morale_factor                army_non_core_attack_factor       army_non_core_defence_factor      army_org                          army_org_factor
+army_org_regain                   army_retreat_speed_factor         army_speed_factor                 army_speed_factor_for_controller  army_strength_factor
+assign_army_leader_cp_cost        attack_bonus_against              attack_bonus_against_cores        attrition                         attrition_for_controller
+breakthrough_bonus_against        breakthrough_factor               cannot_retreat_while_attacking    cannot_retreat_while_defending    cas_damage_reduction
+casualty_trickleback              cavalry_attack_factor             cavalry_defence_factor            combat_entrenchment               combat_width_factor
+command_abilities_cost_factor     command_power_gain                command_power_gain_mult           coordination_bonus                defence
+defense_bonus_against             dig_in_speed                      dig_in_speed_factor               disable_strategic_redeployment    disable_strategic_redeployment_for_controller
+dont_lose_dig_in_on_attack        enemy_army_speed_factor           enemy_attrition                   experience_gain_army              experience_gain_army_factor
+experience_gain_army_unit         experience_gain_army_unit_factor  extra_marine_supply_grace         extra_paratrooper_supply_grace    female_random_army_leader_chance
+heat_attrition                    heat_attrition_factor             land_night_attack                 local_org_regain                  marines_special_forces_contribution_factor
+max_command_power                 max_command_power_mult            max_commander_army_size           max_dig_in                        max_dig_in_factor
+max_planning                      max_planning_factor               max_training                      mechanized_attack_factor          mechanized_defence_factor
+modifier_army_sub_unit_armored_car_attack_factor  modifier_army_sub_unit_armored_car_defence_factor  modifier_army_sub_unit_armored_car_max_org_factor  modifier_army_sub_unit_armored_car_recon_attack_factor  modifier_army_sub_unit_armored_car_recon_defence_factor
+modifier_army_sub_unit_armored_car_recon_max_org_factor  modifier_army_sub_unit_armored_car_recon_speed_factor  modifier_army_sub_unit_armored_car_speed_factor  modifier_army_sub_unit_blackshirt_assault_battalion_attack_factor  modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor
+modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor  modifier_army_sub_unit_blackshirt_assault_battalion_speed_factor  modifier_army_sub_unit_camelry_attack_factor  modifier_army_sub_unit_camelry_defence_factor  modifier_army_sub_unit_camelry_speed_factor
+modifier_army_sub_unit_category_rocket_artillery_attack_factor  modifier_army_sub_unit_category_special_forces_max_org_factor  modifier_army_sub_unit_cavalry_attack_factor  modifier_army_sub_unit_cavalry_defence_factor  modifier_army_sub_unit_cavalry_speed_factor
+modifier_army_sub_unit_infantry_attack_factor  modifier_army_sub_unit_infantry_defence_factor  modifier_army_sub_unit_infantry_speed_factor  modifier_army_sub_unit_irregular_infantry_attack_factor  modifier_army_sub_unit_irregular_infantry_defence_factor
+modifier_army_sub_unit_irregular_infantry_max_org_factor  modifier_army_sub_unit_irregular_infantry_speed_factor  modifier_army_sub_unit_light_tank_recon_attack_factor  modifier_army_sub_unit_light_tank_recon_defence_factor  modifier_army_sub_unit_light_tank_recon_max_org_factor
+modifier_army_sub_unit_light_tank_recon_speed_factor  modifier_army_sub_unit_long_range_patrol_support_attack_factor  modifier_army_sub_unit_long_range_patrol_support_defence_factor  modifier_army_sub_unit_marine_attack_factor  modifier_army_sub_unit_marine_defence_factor
+modifier_army_sub_unit_marine_max_org_factor  modifier_army_sub_unit_marine_speed_factor  modifier_army_sub_unit_military_police_attack_factor  modifier_army_sub_unit_military_police_defence_factor  modifier_army_sub_unit_military_police_max_org_factor
+modifier_army_sub_unit_military_police_speed_factor  modifier_army_sub_unit_militia_attack_factor  modifier_army_sub_unit_militia_defence_factor  modifier_army_sub_unit_militia_max_org_factor  modifier_army_sub_unit_militia_org_recovery_cap_factor
+modifier_army_sub_unit_militia_speed_factor  modifier_army_sub_unit_mountaineers_attack_factor  modifier_army_sub_unit_mountaineers_defence_factor  modifier_army_sub_unit_mountaineers_max_org_factor  modifier_army_sub_unit_mountaineers_speed_factor
+modifier_army_sub_unit_paratrooper_attack_factor  modifier_army_sub_unit_paratrooper_defence_factor  modifier_army_sub_unit_paratrooper_max_org_factor  modifier_army_sub_unit_paratrooper_speed_factor  module_<EquipmentModule>_design_cost_factor
+motorized_attack_factor           motorized_defence_factor          mountaineers_special_forces_contribution_factor  naval_invasion_planning_bonus_speed  no_supply_grace
+offence                           org_damage_multiplier             org_loss_at_low_org_factor        org_loss_when_moving              out_of_supply_factor
+paratroopers_special_forces_contribution_factor  planning_decay_rate_factor        planning_speed                    pocket_penalty                    rangers_special_forces_contribution_factor
+recon_factor                      recon_factor_while_entrenched     river_crossing_factor_against     rocket_attack_factor              shore_bombardment_bonus
+special_forces_attack_factor      special_forces_cap                special_forces_cap_flat           special_forces_defence_factor     special_forces_min
+special_forces_no_supply_grace    special_forces_out_of_supply_factor  special_forces_training_time_factor  str_damage_multiplier             supply_combat_penalties_on_core_factor
+supply_consumption_factor         terrain_penalty_reduction         terrain_trait_xp_gain_factor      training_time_army                training_time_army_factor
+training_time_factor              trait_<Trait>_xp_gain_factor      unit_<Unit>_design_cost_factor    unit_upkeep_attrition_factor      war_support_reduction_on_damage
+winter_attrition                  winter_attrition_factor
 ```
 
 ### naval（117）
@@ -649,44 +655,45 @@ license_subject_master_purchase_cost  master_build_autonomy_factor      mic_to_o
 subjects_autonomy_gain
 ```
 
-### defensive（58）
+### defensive（64）
 
 ```
 armor_factor                      army_armor_defence_factor         army_artillery_defence_factor     army_breakthrough_against_major_factor  army_breakthrough_against_minor_factor
 army_claim_defence_factor         army_core_defence_factor          army_defence_against_major_factor  army_defence_against_minor_factor  army_defence_factor
-army_infantry_defence_factor      army_morale                       army_morale_factor                army_org                          army_org_factor
-army_retreat_speed_factor         attrition                         attrition_for_controller          cavalry_defence_factor            convoy_escort_efficiency
-convoy_retreat_speed              defence                           dig_in_speed                      dig_in_speed_factor               dont_lose_dig_in_on_attack
-encryption                        encryption_factor                 enemy_attrition                   guarantee_tension                 local_intel_to_enemies
-max_dig_in                        max_dig_in_factor                 mechanized_defence_factor         motorized_defence_factor          naval_retreat_chance
-naval_retreat_chance_after_initial_combat  naval_retreat_speed               naval_retreat_speed_after_initial_combat  naval_supply_consumption_factor   naval_torpedo_damage_reduction_factor
-naval_torpedo_enemy_critical_chance_factor  navy_capital_ship_defence_factor  navy_capital_ship_defence_factor_against  navy_screen_defence_factor        navy_screen_defence_factor_against
-navy_submarine_defence_factor     navy_submarine_defence_factor_against  navy_submarine_detection_factor   puppet_cost_factor                recon_factor
-recon_factor_while_entrenched     send_volunteers_tension           special_forces_defence_factor     static_anti_air_damage_factor     static_anti_air_hit_chance_factor
-sub_retreat_speed                 supply_consumption_factor         terrain_penalty_reduction
+army_infantry_defence_factor      army_morale                       army_morale_factor                army_non_core_defence_factor      army_org
+army_org_factor                   army_retreat_speed_factor         attrition                         attrition_for_controller          cannot_retreat_while_defending
+cavalry_defence_factor            combat_entrenchment               convoy_escort_efficiency          convoy_retreat_speed              defence
+dig_in_speed                      dig_in_speed_factor               dont_lose_dig_in_on_attack        encryption                        encryption_factor
+enemy_attrition                   guarantee_tension                 local_intel_to_enemies            max_dig_in                        max_dig_in_factor
+mechanized_defence_factor         motorized_defence_factor          naval_retreat_chance              naval_retreat_chance_after_initial_combat  naval_retreat_speed
+naval_retreat_speed_after_initial_combat  naval_supply_consumption_factor   naval_torpedo_damage_reduction_factor  naval_torpedo_enemy_critical_chance_factor  navy_capital_ship_defence_factor
+navy_capital_ship_defence_factor_against  navy_screen_defence_factor        navy_screen_defence_factor_against  navy_submarine_defence_factor     navy_submarine_defence_factor_against
+navy_submarine_detection_factor   org_damage_multiplier             puppet_cost_factor                recon_factor                      recon_factor_while_entrenched
+send_volunteers_tension           special_forces_defence_factor     static_anti_air_damage_factor     static_anti_air_hit_chance_factor  str_damage_multiplier
+sub_retreat_speed                 supply_consumption_factor         terrain_penalty_reduction         war_support_reduction_on_damage
 ```
 
-### aggressive（88）
+### aggressive（90）
 
 ```
 annex_cost_factor                 army_armor_attack_factor          army_armor_speed_factor           army_artillery_attack_factor      army_attack_against_major_factor
 army_attack_against_minor_factor  army_attack_factor                army_claim_attack_factor          army_core_attack_factor           army_infantry_attack_factor
-army_morale                       army_morale_factor                army_org                          army_org_factor                   attrition
-attrition_for_controller          breakthrough_factor               carrier_capacity_penalty_reduction  carrier_sortie_hours_delay        carrier_traffic
-cavalry_attack_factor             combat_width_factor               convoy_raiding_efficiency_factor  coordination_bonus                decryption
-decryption_factor                 enemy_attrition                   enemy_declare_war_tension         enemy_justify_war_goal_time       fighter_sortie_efficiency
-ground_attack                     ground_attack_factor              heat_attrition                    heat_attrition_factor             justify_war_goal_time
-justify_war_goal_when_in_major_war_time  land_night_attack                 max_planning                      max_planning_factor               max_training
-mechanized_attack_factor          motorized_attack_factor           naval_critical_score_chance_factor  naval_critical_score_chance_factor_against  naval_damage_factor
-naval_enemy_fleet_size_ratio_penalty_factor  naval_enemy_positioning_in_initial_attack  naval_has_potf_in_combat_attack   naval_has_potf_in_combat_defense  naval_heavy_gun_hit_chance_factor
-naval_hit_chance                  naval_invasion_planning_bonus_speed  naval_light_gun_hit_chance_factor  naval_night_attack                naval_strike
-naval_supply_consumption_factor   naval_torpedo_cooldown_factor     naval_torpedo_hit_chance_factor   naval_torpedo_screen_penetration_factor  navy_capital_ship_attack_factor
-navy_capital_ship_attack_factor_against  navy_carrier_air_agility_factor   navy_carrier_air_attack_factor    navy_carrier_air_targetting_factor  navy_screen_attack_factor
-navy_screen_attack_factor_against  navy_submarine_attack_factor      navy_submarine_attack_factor_against  no_supply_grace                   offence
-org_loss_when_moving              out_of_supply_factor              planning_decay_rate_factor        planning_speed                    pocket_penalty
-port_strike                       rocket_attack_factor              sortie_efficiency                 special_forces_attack_factor      special_forces_no_supply_grace
-special_forces_out_of_supply_factor  strike_force_movement_org_loss    submarine_attack                  supply_combat_penalties_on_core_factor  supply_consumption_factor
-training_time_factor              winter_attrition                  winter_attrition_factor
+army_morale                       army_morale_factor                army_non_core_attack_factor       army_org                          army_org_factor
+attrition                         attrition_for_controller          breakthrough_factor               cannot_retreat_while_attacking    carrier_capacity_penalty_reduction
+carrier_sortie_hours_delay        carrier_traffic                   cavalry_attack_factor             combat_width_factor               convoy_raiding_efficiency_factor
+coordination_bonus                decryption                        decryption_factor                 enemy_attrition                   enemy_declare_war_tension
+enemy_justify_war_goal_time       fighter_sortie_efficiency         ground_attack                     ground_attack_factor              heat_attrition
+heat_attrition_factor             justify_war_goal_time             justify_war_goal_when_in_major_war_time  land_night_attack                 max_planning
+max_planning_factor               max_training                      mechanized_attack_factor          motorized_attack_factor           naval_critical_score_chance_factor
+naval_critical_score_chance_factor_against  naval_damage_factor               naval_enemy_fleet_size_ratio_penalty_factor  naval_enemy_positioning_in_initial_attack  naval_has_potf_in_combat_attack
+naval_has_potf_in_combat_defense  naval_heavy_gun_hit_chance_factor  naval_hit_chance                  naval_invasion_planning_bonus_speed  naval_light_gun_hit_chance_factor
+naval_night_attack                naval_strike                      naval_supply_consumption_factor   naval_torpedo_cooldown_factor     naval_torpedo_hit_chance_factor
+naval_torpedo_screen_penetration_factor  navy_capital_ship_attack_factor   navy_capital_ship_attack_factor_against  navy_carrier_air_agility_factor   navy_carrier_air_attack_factor
+navy_carrier_air_targetting_factor  navy_screen_attack_factor         navy_screen_attack_factor_against  navy_submarine_attack_factor      navy_submarine_attack_factor_against
+no_supply_grace                   offence                           org_loss_when_moving              out_of_supply_factor              planning_decay_rate_factor
+planning_speed                    pocket_penalty                    port_strike                       rocket_attack_factor              sortie_efficiency
+special_forces_attack_factor      special_forces_no_supply_grace    special_forces_out_of_supply_factor  strike_force_movement_org_loss    submarine_attack
+supply_combat_penalties_on_core_factor  supply_consumption_factor         training_time_factor              winter_attrition                  winter_attrition_factor
 ```
 
 ### government_in_exile（7）

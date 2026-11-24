@@ -44,8 +44,8 @@ Linux:   ~/.local/share/Paradox Interactive/Hearts of Iron IV/logs/error.log
 | `CPS`（占巴塞） | 州 1068 无拥有者、角色与旗帜无主 | 有 `history/countries`、`common/characters`、`colors.txt`、`gfx`，但漏了 `common/country_tags` 一行 |
 | `TSR_lingguang_incident_joint_branch.txt` | 整份联合国策不生效 | 101 个 `{`、102 个 `}`，末尾多一个 |
 | `336-Singapore` / `726-Samoa` | 19 个省份被两个州同时声明 | 新增马来亚州时没同步覆盖原版州文件 |
-| `replace_path="events"` | 1221 个事件引用全部落空 | 替换了整个目录，但只带了 1 个事件文件 |
-| `replace_path="common/on_actions"` | 原版 108 个钩子只剩 2 个 | 同上 |
+| `replace_path="events"` | 1222 个事件引用里 1205 个落空 | 替换了整个目录，但只带了 1 个事件文件 |
+| `replace_path="common/on_actions"` | 原版 115 个钩子只剩 2 个 | 同上 |
 | 英文缺失 | 英文客户端显示裸键 | 中文 16236 键、英文 2345 键 |
 | 80 个军阀标签 | 国家历史文件全部不可达 | 合并上游 mod 时丢了 `country_tags` |
 

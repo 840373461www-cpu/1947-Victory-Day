@@ -72,7 +72,7 @@
 | 接口 | 路径 | 合并 | 主键 | 作用 |
 |---|---|---|---|---|
 | 事件 | `events/*.txt` | 叠加 | `id = ns.N`，需 `add_namespace` | 国家/新闻/将领事件 |
-| 引擎钩子 | `common/on_actions/*.txt` | 叠加 | 钩子名（`on_startup` 等 108 个） | 在引擎事件点执行效果 |
+| 引擎钩子 | `common/on_actions/*.txt` | 叠加 | 钩子名（`on_startup` 等 115 个） | 在引擎事件点执行效果 |
 | 脚本化效果 | `common/scripted_effects/*.txt` | 叠加 | 效果名 | 可复用效果宏，可带参数 |
 | 脚本化触发器 | `common/scripted_triggers/*.txt` | 叠加 | 触发器名 | 可复用条件宏 |
 | 脚本化本地化 | `common/scripted_localisation/*.txt` | 叠加 | 键名 | 运行时决定文本 |
@@ -144,27 +144,27 @@
 
 ---
 
-## 10 附录：原版目录规模（1.17.4）
+## 10 附录：原版目录规模（1.19.2）
 
 用来判断"这个接口值不值得碰"：
 
 | 目录 | 文件数 | 说明 |
 |---|---:|---|
-| `common/characters/` | 230 | 每个国家一个文件 |
-| `history/countries/` | 352 | 每个国家一个文件 |
-| `history/states/` | 1046 | 每个州一个文件 |
-| `history/units/` | 605 | 每个国家每个剧本一个 OOB |
-| `common/national_focus/` | 75 | 一个国家或多国共享一文件 |
-| `common/decisions/` | 81 + 53 类别 | 决议与类别分开 |
-| `common/ideas/` | 209 | 按国家/系统分文件 |
-| `common/on_actions/` | 16 | 108 个钩子 |
-| `events/` | 121 | 6496 个事件 |
-| `common/units/` | 43 + 52 装备 + 91 师名 | 单位与装备 |
-| `common/technologies/` | 14 | 科技树 |
-| `common/ai_strategy_plans/` | 120 | AI 剧本 |
-| `common/military_industrial_organization/` | 53 组织 + 5 政策 | MIO |
-| `interface/` | 609 | 其中 `.gfx` 约 200 |
-| `localisation/english/` | 189 | 每种语言约 190 个文件 |
-| `map/strategicregions/` | 298 | 战略区 |
+| `common/characters/` | 233 | 每个国家一个文件 |
+| `history/countries/` | 364 | 每个国家一个文件 |
+| `history/states/` | 1081 | 每个州一个文件 |
+| `history/units/` | 609 | 每个国家每个剧本一个 OOB |
+| `common/national_focus/` | 81 | 一个国家或多国共享一文件 |
+| `common/decisions/` | 89 + 57 类别 | 决议与类别分开 |
+| `common/ideas/` | 213 | 按国家/系统分文件 |
+| `common/on_actions/` | 18 | 115 个钩子 |
+| `events/` | 128 | 事件与命名空间 |
+| `common/units/` | 45 + 52 装备 + 100 师名 | 单位与装备 |
+| `common/technologies/` | 13 | 科技树 |
+| `common/ai_strategy_plans/` | 128 | AI 剧本 |
+| `common/military_industrial_organization/` | 56 组织 + 5 政策 | MIO |
+| `interface/` | 620 | `.gfx` 145、`.gui` 130 等 |
+| `localisation/english/` | 206 | 每种语言 200 余个文件 |
+| `map/strategicregions/` | 304 | 战略区 |
 
 其余 `common/` 子目录（`abilities` `aces` `bop` `collections` `continuous_focus` `country_leader` `country_tag_aliases` `dynamic_modifiers` `equipment_groups` `focus_inlay_windows` `frontend` `generation` `idea_tags` `intelligence_agencies` `map_modes` `medals` `names` `operation_tokens` `opinion_modifiers` `profile_backgrounds` `profile_pictures` `resources` `ribbons` `scientist_traits` `script_constants` `scorers` `state_category` `strategic_locations` `terrain` `timed_activities` `unit_medals` `unit_tags` `wargoals`）都是可选系统，没写就沿用原版；需要时按 `03-schemas.md` 的同类对象结构仿写。

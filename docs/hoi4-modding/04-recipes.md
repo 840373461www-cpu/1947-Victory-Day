@@ -150,7 +150,7 @@ focus = {
 | `common/on_actions/zzz_<TAG>.txt` | `on_actions = { on_startup = { effect = { ... } } }` |
 
 注意：同一钩子在多个文件里定义会**叠加执行**（不是覆盖），所以不要重复实现原版已有的逻辑。
-若 `descriptor.mod` 里有 `replace_path="common/on_actions"`，原版 108 个钩子全部消失。
+若 `descriptor.mod` 里有 `replace_path="common/on_actions"`，原版 115 个钩子全部消失。
 
 ## 14 加脚本化效果 / 触发器
 

@@ -19,7 +19,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "hoi4-modding", "data")
-DEFAULT_VANILLA = "/mnt/nvme_data/GAME/Hearts of Iron IV"
+DEFAULT_VANILLA = "/mnt/windows_e/Hearts of Iron IV"
 
 TOKEN = re.compile(r'"[^"\n]*"|[{}]|=|#[^\n]*|[^\s{}=#"]+')
 

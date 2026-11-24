@@ -1,7 +1,7 @@
 # 03 对象字段表
 
 每节格式：**路径 → 包装/主键 → 必填 → 可选（右侧数字是原版文件中的使用率，反映惯例而非强制）→ 最小示例**。
-数据来自 `tools/extract-schema.py` 对原版 1.17.4 的统计，可直接重跑。
+数据来自 `tools/extract-schema.py` 对原版 1.19.2 的统计，可直接重跑。
 
 ---
 
@@ -15,7 +15,7 @@ AFG = "countries/Afghanistan.txt"
 
 | 约束 | 值 |
 |---|---|
-| 标签 | 3 位 `[A-Z0-9]`，全局唯一；原版已用 427 个 |
+| 标签 | 3 位 `[A-Z0-9]`，全局唯一；原版已用 439 个 |
 | 值 | `countries/` 下的文件名，文件必须存在于 `common/countries/` |
 | 缺这行的后果 | `history/countries` 里该国家被忽略，州里 `owner = TAG` 报未知标签 |
 
@@ -50,15 +50,15 @@ color = { 64 160 167 }
 |---|---:|---|
 | `set_technology` | 100% | 开局科技块 |
 | `capital` | 100% | 首都州 id |
-| `set_popularities` | 97% | 四党派支持率 |
+| `set_popularities` | 98% | 四党派支持率 |
 | `set_politics` | 96% | 执政党、选举 |
-| `set_convoys` | 68% | 运输船 |
-| `recruit_character` | 57% | 每个角色一行 |
-| `set_research_slots` | 45% | 科研槽 |
+| `set_convoys` | 66% | 运输船 |
+| `recruit_character` | 58% | 每个角色一行 |
+| `set_research_slots` | 47% | 科研槽 |
 | `set_grand_doctrine` | 34% | 大战略学说 |
-| `oob` | 28% | 初始部队文件名，`oob = "AFG_1936"` |
-| `set_stability` / `set_war_support` | 27% / 24% | 0–1 小数 |
-| `add_ideas` | 21% | `{ idea_a idea_b }` |
+| `oob` | 27% | 初始部队文件名，`oob = "AFG_1936"` |
+| `set_stability` / `set_war_support` | 26% / 23% | 0–1 小数 |
+| `add_ideas` | 22% | `{ idea_a idea_b }` |
 | `create_country_leader` | 10% | 动态创建领袖 |
 | `set_cosmetic_tag` | 4% | 换名换旗 |
 
@@ -106,8 +106,8 @@ oob = "AFG_1936"
 | `state_category` | 顶层 | 否 | 100% | `wasteland` `enclave` `tiny_island` `small_island` `pastoral` `rural` `town` `large_town` `city` `metropolis` `megalopolis` |
 | `manpower` | 顶层 | 否 | 100% | 人力基数 |
 | `local_supplies` | 顶层 | 否 | 99% | 本地补给 |
-| `resources` | 顶层 | 否 | 46% | `{ steel = 6 oil = 4 }` |
-| `buildings_max_level_factor` | 顶层 | 否 | 32% | 建筑上限系数 |
+| `resources` | 顶层 | 否 | 47% | `{ steel = 6 oil = 4 }` |
+| `buildings_max_level_factor` | 顶层 | 否 | 31% | 建筑上限系数 |
 | `impassable` | 顶层 | 否 | 2% | `yes` |
 | `history.owner` | `history` | 是 | 100% | 拥有者标签 |
 | `history.add_core_of` | `history` | 否 | — | 可重复，每个核心国一行 |
@@ -153,7 +153,7 @@ state = {
 | `advisor` | 块 | 否 | `slot` `idea_token` `ledger` `traits` `allowed` |
 | `corps_commander` | 块 | 否 | `skill` `attack_skill` `defense_skill` `planning_skill` `logistics_skill` `traits` |
 | `field_marshal` / `navy_leader` | 块 | 否 | 同上 |
-| `instance` | 块 | 否 | 1.17 起支持多实例（按 DLC/条件切换同一角色的不同版本） |
+| `instance` | 块 | 否 | 1.17 起支持、1.19 沿用：按 DLC/条件切换同一角色的不同版本 |
 
 ```txt
 characters = {
@@ -221,16 +221,16 @@ focus_tree = {
 | `icon` | 是 | 100% | `GFX_focus_xxx` |
 | `x` / `y` | 是 | 100% | 网格坐标，整数；同一树内不可重叠 |
 | `cost` | 否 | 88% | 天数，默认 35 天 = 1 周 |
-| `prerequisite` | 否 | 84% | `{ focus = A }`，多个 prerequisite 块 = 或 |
-| `mutually_exclusive` | 否 | 84% | `{ focus = A focus = B }` |
-| `relative_position_id` | 否 | 84% | 相对某节点定位 |
-| `available` | 否 | 84% | 可点条件 |
-| `bypass` | 否 | 83% | 满足即自动完成 |
-| `cancel_if_invalid` / `continue_if_invalid` | 否 | 72% / 60% | 条件失效时的行为 |
-| `allow_branch` | 否 | 52% | 整条分支的开关 |
-| `search_filters` | 否 | 84% | `{ FOCUS_FILTER_POLITICAL }` |
-| `ai_will_do` | 否 | 79% | `{ factor = 10 }` |
-| `completion_reward` | 否 | 84% | 完成时执行的效果 |
+| `prerequisite` | 否 | 83% | `{ focus = A }`，多个 prerequisite 块 = 或 |
+| `mutually_exclusive` | 否 | 83% | `{ focus = A focus = B }` |
+| `relative_position_id` | 否 | 83% | 相对某节点定位 |
+| `available` | 否 | 83% | 可点条件 |
+| `bypass` | 否 | 81% | 满足即自动完成 |
+| `cancel_if_invalid` / `continue_if_invalid` | 否 | 68% / 57% | 条件失效时的行为 |
+| `allow_branch` | 否 | 53% | 整条分支的开关 |
+| `search_filters` | 否 | 83% | `{ FOCUS_FILTER_POLITICAL }` |
+| `ai_will_do` | 否 | 78% | `{ factor = 10 }` |
+| `completion_reward` | 否 | 83% | 完成时执行的效果 |
 | `dynamic` | 否 | 36% | 动态国策 |
 
 ```txt
@@ -406,7 +406,7 @@ country_event = {
 
 路径 `common/on_actions/*.txt`（叠加）　包装：`on_actions = { }`　主键：钩子名
 
-原版去重后 108 个钩子（完整列表见 `api-index.md` 末尾或原版 `00_on_actions.txt`）。常用：
+原版去重后 115 个钩子（完整列表见 `api-index.md` 末尾或原版 `00_on_actions.txt`）。常用：
 
 | 钩子 | 时机 |
 |---|---|
@@ -586,7 +586,7 @@ strategic_region = {
 
 | 列 | 含义 | 取值 |
 |---|---|---|
-| 1 | 省份 id | 0–13433（1.17） |
+| 1 | 省份 id | 0–13413（1.19.2） |
 | 2–4 | `provinces.bmp` 里的 RGB | 0–255，全局唯一 |
 | 5 | 类型 | `land` `sea` `lake` |
 | 6 | 是否沿海 | `true` / `false` |

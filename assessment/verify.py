@@ -18,7 +18,7 @@ import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_VANILLA = "/mnt/nvme_data/GAME/Hearts of Iron IV"
+DEFAULT_VANILLA = "/mnt/windows_e/Hearts of Iron IV"
 
 
 def read(path: str) -> str:

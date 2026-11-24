@@ -42,11 +42,11 @@ python3 tools/modkit.py status   # 标出每个文件相对原版的身份
 
 ```
 mod 文件         11693
-与原版相同       4385
-已改原版文件     3252
-原版素材改名     1214
-新增（原版没有） 2842
-需要进发布包     7308
+与原版相同       6353
+已改原版文件     1624
+原版素材改名     778
+新增（原版没有） 2938
+需要进发布包     5340
 ```
 
 明细落在 `.modkit/status.tsv`（`path / status / bytes / vanilla`），
@@ -86,7 +86,7 @@ python3 tools/modkit.py export dist/1947 --clean     # 实际导出
 - 附带 `EXPORT-MANIFEST.tsv`，记录每个入选文件的身份与大小；
 - `--include-same` 可以把同原版文件也带上（一般不需要）。
 
-当前仓库实测：11693 个 mod 文件 → 导出 7308 个 / 277 MB（跳过 4385 个同原版文件，省 41 MB）。
+当前仓库实测（1.19.2 基线）：11693 个 mod 文件 → 导出 5340 个 / 273 MB（跳过 6353 个同原版文件，省 44.8 MB）。
 
 ## 5 清理（可选，先演练）
 
@@ -109,7 +109,7 @@ python3 tools/modkit.py check --staged   # 钩子实际执行的命令
 
 钩子只检查**本次暂存**的文件：如果某个暂存文件与原版逐字节相同、且没被 `mark`、也不在
 `allow-same.tsv` 里，提交失败并打印路径。这样"顺手把原版文件也提交了"这类事不会再发生，
-而历史遗留的 4385 个同原版文件不会阻塞任何提交。
+而历史遗留的 6353 个同原版文件不会阻塞任何提交。
 
 全仓库体检（不拦截，只报告）：
 
@@ -121,7 +121,7 @@ python3 tools/modkit.py check --strict   # 有未处理的同原版文件就返�
 ## 7 两个必须知道的场景
 
 **`replace_path` 与"必发"文件。** 现在 `descriptor.mod` 里有 `replace_path="gfx/flags"`，
-游戏会只加载模组自己的旗帜目录，所以那 4385 个同原版旗帜里有一部分是"不复制就丢旗"。
+游戏会只加载模组自己的旗帜目录，所以那 6353 个同原版文件（其中 6032 张国旗）里有一部分是"不复制就丢旗"。
 两条路：
 
 1. 去掉 `replace_path="gfx/flags"`，然后 `prune --apply`，旗帜直接省 41 MB（推荐）；
@@ -143,7 +143,7 @@ python3 tools/modkit.py status            # 原来"已改"的文件可能变回"
 
 | 键 | 作用 |
 |---|---|
-| `vanilla` | 原版游戏目录；Windows 写 `E:/DEEP SEEK/hoi4` 之类，也可用环境变量 `HOI4_VANILLA` 覆盖 |
+| `vanilla` | 原版游戏目录；当前为 `/mnt/windows_e/Hearts of Iron IV`（1.19.2），也可用环境变量 `HOI4_VANILLA` 覆盖 |
 | `cache_dir` | 缓存目录，默认 `.modkit` |
 | `export_exclude_dirs` | 不进 status、也不进导出包的目录（工具、文档、评估产物） |
 | `export_exclude_files` | 同上，按文件 |

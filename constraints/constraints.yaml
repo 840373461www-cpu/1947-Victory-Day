@@ -1,6 +1,6 @@
 schema_version: 1
 project: 1947-Victory-Day（HOI4 mod 仓库现状评估）
-stage: S4
+stage: S5
 
 constraints:
   - id: C1
@@ -109,16 +109,31 @@ artifacts:
   - id: ART17
     path: stages/S4.md
     form: 阶段收尾文档
+  - id: ART18
+    path: 现状评估.md
+    form: 1.19.2 基线评估（含与 1.17 结论的更正表）
+  - id: ART19
+    path: 架构梳理.md
+    form: 1.19.2 基线逐目录来源梳理
+  - id: ART20
+    path: assessment/arch_report.py
+    form: 架构表的可重算脚本
+  - id: ART21
+    path: tools/build-api-index.py
+    form: 从游戏自带 documentation 生成 API 索引
+  - id: ART22
+    path: stages/S5.md
+    form: 阶段收尾文档
 
 acceptance:
-  entry: python3 tools/extract-schema.py
+  entry: python3 assessment/verify.py --vanilla "/mnt/windows_e/Hearts of Iron IV"
   checks:
     - id: A1
       from: C3
       check: >-
-        extract-schema.py 退出码为 0，重写 docs/hoi4-modding/data 下三份表；
-        手册中引用的计数（意识形态 4、州类别 13、资源 7、建筑 52、on_action 108、标签 427）
-        与 enums.md 一致；schema.json 可被 json.load 解析。
+        verify.py 退出码为 0，报告行数与原版一致（6353 同原版、68 个未注册历史标签、
+        1222 个事件引用、801 个无定义肖像）；1.19.2 基线下 CPS 已注册、省份重复归属为 0；
+        手册计数（建筑 55、on_action 115、标签 439）与 enums.md 一致。
     - id: A2
       from: C2
       check: 现状评估.md 中出现的头条数字与 verify.py 输出逐项一致。

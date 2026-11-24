@@ -38,11 +38,11 @@ PENDING_PATH = os.path.join(ROOT, "modkit", "pending.tsv")
 ALLOW_PATH = os.path.join(ROOT, "modkit", "allow-same.tsv")
 
 DEFAULTS = {
-    "vanilla": "/mnt/nvme_data/GAME/Hearts of Iron IV",
+    "vanilla": "/mnt/windows_e/Hearts of Iron IV",
     "cache_dir": ".modkit",
     "export_exclude_dirs": [
         ".git", ".modkit", "dist", "tools", "modkit", "stages",
-        "constraints", "assessment",
+        "constraints", "assessment", "docs",
     ],
     "export_exclude_files": [
         "现状评估.md", "架构梳理.md", "架构梳理-文件分类.tsv",
@@ -86,6 +86,9 @@ def md5(path: str) -> str:
 def walk_files(root: str):
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames if d not in (".git", ".modkit", "dist")]
+        if os.path.abspath(dirpath) == os.path.abspath(root):
+            # 原版根目录下的创意工坊内容与用户文档不是原版
+            dirnames[:] = [d for d in dirnames if d not in ("mod", "Paradox Interactive")]
         for name in filenames:
             yield os.path.join(dirpath, name)
 
