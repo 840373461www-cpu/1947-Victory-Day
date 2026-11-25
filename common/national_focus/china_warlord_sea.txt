@@ -4187,21 +4187,21 @@ focus_tree = {
 				IF = {
 					limit = {
 						SIK_sheng_shicai = {
-							has_ideology = despotism
+							has_ideology = neutrality
 						}
 					}
 					# In case he has already been made leader by the warlrod focus 
 					promote_character = {
 					    character = SIK_sheng_shicai
-					    ideology = despotism
+					    ideology = neutrality
 					}
 					SIK_sheng_shicai = {
 						add_country_leader_trait = {
-						    ideology = despotism
+						    ideology = neutrality
 						    trait = SIK_the_king_of_sinkiang
 						}
 						add_country_leader_trait = {
-						    ideology = despotism
+						    ideology = neutrality
 						    trait = SIK_socialist_revolutionary_in_name
 						}
 					}
@@ -4213,7 +4213,7 @@ focus_tree = {
 					character = SIK_sheng_shicai
 					country_leader = {
 						expire = "1965.1.1"
-						ideology = despotism
+						ideology = neutrality
 						traits = {
 							SIK_the_king_of_sinkiang 
 							SIK_socialist_revolutionary_in_name
@@ -4760,7 +4760,7 @@ focus_tree = {
 			KHM_ma_hushan = {
 				add_trait = {
 				    trait = KHM_governor_of_sinkiang
-				    ideology = despotism
+				    ideology = neutrality
 				}
 			}
 
@@ -5192,7 +5192,7 @@ focus_tree = {
 					character = XSM_ma_bufang
 					country_leader = {
 						expire = "1965.1.1"
-						ideology = socialism
+						ideology = democratic
 						traits = {
 							#
 						}
@@ -5426,7 +5426,7 @@ focus_tree = {
 							}
 							QHM_ma_lin = {
 								add_trait = {
-								    ideology = socialism
+								    ideology = democratic
 								    trait = XSM_popular_governor
 								}
 							}
@@ -5439,7 +5439,7 @@ focus_tree = {
 							}
 							QHM_ma_lin = {
 								add_trait = {
-								    ideology = despotism
+								    ideology = neutrality
 								    trait = XSM_popular_governor
 								}
 							}
@@ -5491,7 +5491,7 @@ focus_tree = {
 						}
 						XSM_ma_bufang = {
 							add_trait = {
-							    ideology = socialism
+							    ideology = democratic
 							    trait = XSM_loyal_warlord
 							}
 						}
@@ -5504,7 +5504,7 @@ focus_tree = {
 						}
 						XSM_ma_bufang = {
 							add_trait = {
-							    ideology = despotism
+							    ideology = neutrality
 							    trait = XSM_loyal_warlord
 							}
 						}
@@ -5769,7 +5769,7 @@ focus_tree = {
 				character = KHM_mahmut_muhiti
 				country_leader = {
 					expire = "1965.1.1"
-					ideology = despotism
+					ideology = neutrality
 					traits = {
 						KHM_emir_of_khotan
 					}
@@ -5807,7 +5807,7 @@ focus_tree = {
 						character = KHM_mahmut_muhiti
 						country_leader = {
 							expire = "1965.1.1"
-							ideology = socialism
+							ideology = democratic
 							traits = {
 								KHM_emir_of_khotan
 							}
@@ -6836,7 +6836,7 @@ focus_tree = {
 			KUM_yulbars_khan = {
 				add_trait = {
 				    trait = KHM_governor_of_sinkiang
-				    ideology = despotism
+				    ideology = neutrality
 				}
 			}
 
@@ -7504,7 +7504,7 @@ focus_tree = {
 			SIC_yang_sen = {
 				add_trait = {
 				    trait = SIC_governor_of_sichuan
-				    ideology = despotism
+				    ideology = neutrality
 				}
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt

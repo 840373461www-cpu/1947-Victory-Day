@@ -2659,7 +2659,7 @@ SWI_make_centralized_president = { #This takes the current president of the Conf
 			limit = { SWI_councilor_is_democratic_liberalism = yes }
 			add_country_leader_role = {
 				country_leader = {
-					ideology = liberalism
+					ideology = democratic
 					expire = "1965.1.1.1"
 				}
 				promote_leader = yes 
@@ -2669,7 +2669,7 @@ SWI_make_centralized_president = { #This takes the current president of the Conf
 			limit = { SWI_councilor_is_democratic_conservatism = yes }
 			add_country_leader_role = {
 				country_leader = {
-					ideology = conservatism
+					ideology = democratic
 					expire = "1965.1.1.1"
 				}
 				promote_leader = yes 
@@ -2679,7 +2679,7 @@ SWI_make_centralized_president = { #This takes the current president of the Conf
 			limit = { SWI_councilor_is_democratic_socialism = yes }
 			add_country_leader_role = {
 				country_leader = {
-					ideology = socialism
+					ideology = democratic
 					expire = "1965.1.1.1"
 				}
 				promote_leader = yes 
@@ -2688,7 +2688,7 @@ SWI_make_centralized_president = { #This takes the current president of the Conf
 		else = {
 			add_country_leader_role = {
 				country_leader = {
-					ideology = conservatism
+					ideology = democratic
 					expire = "1965.1.1.1"
 				}
 				promote_leader = yes 
@@ -2721,7 +2721,7 @@ SWI_make_centralized_president = { #This takes the current president of the Conf
 				add_country_leader_role = {
 					character = var:SWI_confederation_president
 					country_leader = {
-						ideology = despotism
+						ideology = neutrality
 						expire = "1965.1.1.1"
 						traits = { SWI_intelligence_officer }
 					}
@@ -2739,7 +2739,7 @@ SWI_make_centralized_president = { #This takes the current president of the Conf
 				add_country_leader_role = {
 					character = var:SWI_confederation_president
 					country_leader = {
-						ideology = despotism
+						ideology = neutrality
 						expire = "1965.1.1.1"
 						traits = { SWI_militaristic_nationalist }
 					}
@@ -2751,7 +2751,7 @@ SWI_make_centralized_president = { #This takes the current president of the Conf
 			add_country_leader_role = {
 				character = var:SWI_confederation_president
 				country_leader = {
-					ideology = despotism
+					ideology = neutrality
 					expire = "1965.1.1.1"
 				}
 				promote_leader = yes 

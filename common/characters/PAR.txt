@@ -63,7 +63,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = conservatism
+			ideology = democratic
 			traits = { silent_workhorse quartermaster_general }
 			expire = "1950.1.1.12"
 			id = -1
@@ -95,7 +95,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = moderatism
+			ideology = neutrality
 			traits = { quartermaster_general armaments_organizer }
 			expire = "1950.1.1.12"
 			id = -1
@@ -115,7 +115,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				traits = { fascist_sympathies reluctant_veteran }
 				expire = "1950.1.1.12"
 				id = -1
@@ -148,7 +148,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				traits = {  }
 				expire = "1950.1.1.12"
 				id = -1
@@ -1119,7 +1119,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = liberalism
+			ideology = democratic
 			traits = { JUNO_president_of_victory JUNO_unpopular }
 			expire = "1965.1.1.1"
 			id = -1

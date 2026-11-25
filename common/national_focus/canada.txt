@@ -182,7 +182,7 @@ focus_tree = {
 				add_trait = {
 					character = CAN_mackenzie_king
 					trait = CAN_father_of_the_canadian_welfare_state
-					ideology = liberalism 
+					ideology = democratic 
 				}
 			}
 		}
@@ -216,7 +216,7 @@ focus_tree = {
 				add_trait = {
 					character = CAN_mackenzie_king
 					trait = CAN_father_of_the_canadian_welfare_state
-					ideology = liberalism 
+					ideology = democratic 
 				}
 				
 			}

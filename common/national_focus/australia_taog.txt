@@ -1228,7 +1228,7 @@ focus_tree = {
 						character = ENG_robert_menzies
 						promote_leader = yes
 						country_leader = {
-							ideology = socialism
+							ideology = democratic
 							expire = "1952.1.1.1"
 						}
 					}
@@ -1259,7 +1259,7 @@ focus_tree = {
 						character = AST_billy_hughes
 						promote_leader = yes
 						country_leader = {
-							ideology = socialism
+							ideology = democratic
 							expire = "1952.1.1.1"
 						}
 					}
@@ -5423,7 +5423,7 @@ focus_tree = {
 			AST_alexander_hore_ruthven = {
 				add_trait = { 
 			 		trait = AST_king_of_australia
-			 		ideology = centrism
+			 		ideology = neutrality
 			 	}
 			}
 

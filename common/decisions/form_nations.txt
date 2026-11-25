@@ -288,7 +288,7 @@ form_HuGuoJun_category = {
 					name = YUN_long_yun_old
 					picture = "gfx/leaders/Asia_l/Portrait_Yunnan_Long_Yun.dds"
 					desc = "POLITICS_LONG_YUN_DESC"
-					ideology = despotism
+					ideology = neutrality
 					traits = { king_of_the_southwest indomitable_perseverance man_of_the_nation rearmament_proponent revolutionary_general }
 					expire = "1999.1.1.1"
 					id = -1
@@ -811,7 +811,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 						name = GUX_xia_wei
 						picture = "gfx/leaders/Asia_l/Portrait_Guangxi_Xia_Wei.dds"
 						desc = "POLITICS_XIA_WEI_DESC"
-						ideology = despotism
+						ideology = neutrality
 						expire = "1999.1.1.1"
 						id = -1
 					}
@@ -959,7 +959,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 							name = GUZ_Lu_Han
 							picture = "gfx/leaders/Asia_l/Portrait_Yunnan_Lu_Han.dds"
 							desc = "POLITICS_LU_HAN_DESC_2"
-							ideology = despotism
+							ideology = neutrality
 							expire = "1999.1.1.1"
 							id = -1
 						}
@@ -1254,7 +1254,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 						name = SHX_fu_zuoyi_TNO
 						picture = "gfx/leaders/Asia_l/Portrait_Shanxi_Fu_Zuoyi.dds"
 						desc = "POLITICS_FU_ZUOYI_DESC"
-						ideology = despotism
+						ideology = neutrality
 						expire = "1999.1.1.1"
 						id = -1
 					}
@@ -1351,7 +1351,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 						picture = "gfx/leaders/Asia_l/Portrait_Tashi_Namgyal.png"
 						desc = "POLITICS_TASHI_NAMGYAL_DESC"
 						expire = "1999.1.1"
-						ideology = despotism
+						ideology = neutrality
 						id = -1
 					}
 				}
@@ -1517,10 +1517,10 @@ JAP_the_co_prosperity_sphere_decisions = {
 						picture = "gfx/leaders/Asia_l/Portrait_Bhutan_Kanwal_Singh.dds"
 						desc = "POLITICS_KANWAL_SINGH_DESC"
 						expire = "1999.1.1"
-						ideology = anarchism
+						ideology = neutrality
 						id = -1
 					}
-					set_country_leader_ideology = despotism
+					set_country_leader_ideology = neutrality
 				}
 			}
 		}
@@ -2120,7 +2120,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 						name = PHI_Jose_Yulo
 						picture = "gfx/leaders/Asia_l/Portrait_PHI_Jose_Yulo.png"
 						desc = "POLITICS_JOSE_YULO_DESC"
-						ideology = oligarchism
+						ideology = neutrality
 						traits = { bagong_laurelismo }
 						expire = "1999.12.12"
 						id = -1
@@ -2185,7 +2185,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 						name = UPH_Wendell_Fertig
 						picture = "gfx/leaders/Asia_l/Portrait_UPH_Wendell_Fertig.png"
 						desc = "POLITICS_WENDELL_FERTIG_DESC"
-						ideology = despotism
+						ideology = neutrality
 						traits = { old_man_of_the_resistance }
 						expire = "1999.12.12"
 						id = -1
@@ -2315,7 +2315,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 						character = INS_Sukarno
 						country_leader = {
 							expire = "1999.12.12"
-							ideology = oligarchism
+							ideology = neutrality
 							id = -1
 						}
 						promote_leader = yes
@@ -2515,7 +2515,7 @@ form_TIB_category = {
 					name = TIB_Tenzin_Gyatso
 					picture = "gfx/leaders/Asia_l/Portrait_TIB_Tenzin_Gyatso.dds"
 					desc = "POLITICS_TENZIN_GYATSO_DESC"
-					ideology = despotism
+					ideology = neutrality
 					expire = "1999.1.1.1"
 					id = -1
 				}
@@ -2681,7 +2681,7 @@ form_AFG_category = {
 					country_leader = {
 						desc = "POLITICS_MOHAMMED_ZAHIR_SHAH_DESC"
 						expire = "1999.1.1"
-						ideology = despotism
+						ideology = neutrality
 						id = -1
 					}
 					promote_leader = yes
@@ -2900,7 +2900,7 @@ form_SIK_category = {
 					name = XIN_zhang_zhizhong
 					picture = "gfx/leaders/Asia_l/Portrait_Xinjiang_Zhang_Zhizhong.dds" 
 					desc = "POLITICS_ZHANG_ZHIZHONG_DESC"
-					ideology = despotism
+					ideology = neutrality
 					expire = "1999.1.1.1"
 					id = -1
 				}
@@ -3425,7 +3425,7 @@ form_IBR_category = {
 						name = IBR_Antonio_Salazar
 						picture = "gfx/leaders/Eu-Af/Portrait_Iberia_Antonio_Salazar.dds"
 						desc = "POLITICS_ANTONIO_DE_OLIVEIRA_SALAZAR_IBERIA_DESC"
-						ideology = despotism
+						ideology = neutrality
 						expire = "1999.1.1"
 						id = -1
 					}
@@ -3939,7 +3939,7 @@ form_PER_category = {
 						country_leader = {
 							desc = "POLITICS_MOHAMMAD_REZA_PAHLAVI_DESC"
 							expire = "1999.1.1"
-							ideology = despotism
+							ideology = neutrality
 							id = -1
 						}
 						promote_leader = yes

@@ -12,7 +12,7 @@ characters={
 				}
 			}
 			country_leader={
-				ideology=conservatism
+				ideology=democratic
 				traits={ indecisive }
 				expire="1965.1.1.1"
 				id=-1
@@ -29,7 +29,7 @@ characters={
 				}
 			}
 			country_leader={
-				ideology=conservatism
+				ideology=democratic
 				expire="1965.1.1.1"
 				id=-1
 			}
@@ -82,7 +82,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=centrism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			id=1100
 		}
@@ -140,7 +140,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			traits={ jefe }
 			expire="1965.1.1.1"
 			id=-1
@@ -161,7 +161,7 @@ characters={
 				}
 			}
 			#country_leader = {
-			#	ideology = conservatism
+			#	ideology = democratic
 			#	traits = { figurehead_president }
 			#	expire = "1965.1.1.1"
 			#	id = -1
@@ -180,7 +180,7 @@ characters={
 				}
 			}
 			#country_leader = {
-			#	ideology = conservatism
+			#	ideology = democratic
 			#	expire = "1965.1.1.1"
 			#	id = -1
 			#}
@@ -1132,7 +1132,7 @@ characters={
 			}
 		}
 		#country_leader = {
-		#	ideology = despotism
+		#	ideology = neutrality
 		#	traits = { carlist_habsburg_pretender }
 		#	expire="1965.1.1.1"
 		#	id = -1

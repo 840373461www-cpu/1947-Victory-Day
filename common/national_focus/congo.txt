@@ -1477,7 +1477,7 @@ focus_tree = {
 				swap_country_leader_traits = {
 				    remove = pro_allied_governor_general
 				    add = pro_allied_governor_general_2
-				    ideology = oligarchism
+				    ideology = neutrality
 				}
 			}
 
@@ -3350,7 +3350,7 @@ focus_tree = {
 			        PREV.PREV = {
 			        	promote_character = {
 			        		character = COG_pierre_ryckmans 
-			        		ideology = oligarchism 
+			        		ideology = neutrality 
 			        	}
 			        	set_cosmetic_tag = COG_belgian_congo	
 			        		
@@ -3502,7 +3502,7 @@ focus_tree = {
 					character =  COG_pedro_vii_alfonso
 					promote_leader = yes
 					country_leader = {
-						ideology = despotism
+						ideology = neutrality
 						expire = "1969.1.1.1"
 						traits = { manikongo_of_kongo } 
 					}
@@ -3849,7 +3849,7 @@ focus_tree = {
 					BAR = {
 						BAR_yeta_iii = {
 							remove_country_leader_role = {
-							    ideology = despotism
+							    ideology = neutrality
 							}
 							add_field_marshal_role = {
 								skill = 3

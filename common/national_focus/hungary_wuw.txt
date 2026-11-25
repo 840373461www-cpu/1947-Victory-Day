@@ -1056,7 +1056,7 @@ focus_tree = {
 			    character = HUN_joseph_august_von_habsburg
 			    promote_leader = yes
 			    country_leader = {
-			        ideology = despotism
+			        ideology = neutrality
 			        expire = "1965.1.1.1"
 			        traits = { HUN_the_old_warden }
 			    }
@@ -4480,7 +4480,7 @@ focus_tree = {
 				}
 				add_trait = {
 				    character = HUN_otto_von_habsburg
-				    ideology = despotism
+				    ideology = neutrality
 				    trait = blessed_monarch_trait
 				}
 			}
@@ -4499,7 +4499,7 @@ focus_tree = {
 					AUS = {
 						add_trait = {
 						    character = HUN_joseph_august_von_habsburg
-						    ideology = despotism
+						    ideology = neutrality
 						    trait = blessed_monarch_trait
 						}
 					}
@@ -4517,7 +4517,7 @@ focus_tree = {
 					ALB = {
 						add_trait = {
 						    character = ALB_wilhelm_of_wied
-						    ideology = despotism
+						    ideology = neutrality
 						    trait = blessed_monarch_trait
 						}
 					}
@@ -4535,7 +4535,7 @@ focus_tree = {
 					CRO = {
 						add_trait = {
 						    character = CRO_joseph_francis
-						    ideology = despotism
+						    ideology = neutrality
 						    trait = blessed_monarch_trait
 						}
 					}
@@ -4553,7 +4553,7 @@ focus_tree = {
 					SPR = {
 						add_trait = {
 						    character = SPA_karl_pius_von_habsburg
-						    ideology = despotism
+						    ideology = neutrality
 						    trait = blessed_monarch_trait
 						}
 					}
@@ -4571,7 +4571,7 @@ focus_tree = {
 					CZE = {
 						add_trait = {
 						    character = CZE_albrecht_franz
-						    ideology = despotism
+						    ideology = neutrality
 						    trait = blessed_monarch_trait
 						}
 					}
@@ -4589,7 +4589,7 @@ focus_tree = {
 					POL = {
 						add_trait = {
 						    character = POL_karl_albrecht
-						    ideology = despotism
+						    ideology = neutrality
 						    trait = blessed_monarch_trait
 						}
 					}
@@ -4607,7 +4607,7 @@ focus_tree = {
 					UKR = {
 						add_trait = {
 						    character = HUN_vasyl_vyshyvanyi
-						    ideology = despotism
+						    ideology = neutrality
 						    trait = blessed_monarch_trait
 						}
 					}
@@ -4625,7 +4625,7 @@ focus_tree = {
 					MEX = {
 						add_trait = {
 						    character = MEX_maria_de_iturbide
-						    ideology = despotism
+						    ideology = neutrality
 						    trait = blessed_monarch_trait
 						}
 					}
@@ -4643,7 +4643,7 @@ focus_tree = {
 					LBV = {
 						add_trait = {
 						    character = LBV_robert_von_habsburg
-						    ideology = despotism
+						    ideology = neutrality
 						    trait = blessed_monarch_trait
 						}
 					}
@@ -4661,7 +4661,7 @@ focus_tree = {
 					GEO = {
 						add_trait = {
 						    character = GEO_george_bagration
-						    ideology = despotism
+						    ideology = neutrality
 						    trait = blessed_monarch_trait
 						}
 					}
@@ -4679,7 +4679,7 @@ focus_tree = {
 					TTS = {
 						add_trait = {
 						    character = TTS_ferdinand_pius
-						    ideology = despotism
+						    ideology = neutrality
 						    trait = blessed_monarch_trait
 						}
 					}
@@ -4697,7 +4697,7 @@ focus_tree = {
 					TOS = {
 						add_trait = {
 						    character = TOS_joseph_ferdinand_von_habsburg
-						    ideology = despotism
+						    ideology = neutrality
 						    trait = blessed_monarch_trait
 						}
 					}
@@ -5875,7 +5875,7 @@ focus_tree = {
 			    character = HUN_franz_friedrich
 			    promote_leader = yes
 			    country_leader = {
-			        ideology = despotism
+			        ideology = neutrality
 			        expire = "1965.1.1.1"
 			        traits = { HUN_duke_and_king_of_mecklenburg }
 			    }
@@ -6214,7 +6214,7 @@ focus_tree = {
 				}
 				HUN_miklos_horthy = {
 					remove_trait = {
-					    ideology = oligarchism
+					    ideology = neutrality
 					    trait = fascist_sympathies
 					}
 				}
@@ -7778,7 +7778,7 @@ focus_tree = {
 				swap_country_leader_traits = {
 				    remove = HUN_the_regent
 				    add = HUN_the_regent_2
-				    ideology = oligarchism
+				    ideology = neutrality
 				}
 			}
 
@@ -7874,7 +7874,7 @@ focus_tree = {
 				swap_country_leader_traits = {
 				    remove = HUN_the_regent
 				    add = HUN_the_regent_undermined
-				    ideology = oligarchism
+				    ideology = neutrality
 				}
 			}
 
@@ -8305,7 +8305,7 @@ focus_tree = {
 				swap_country_leader_traits = {
 				    remove = HUN_the_regent_2
 				    add = HUN_the_regent_3
-				    ideology = oligarchism
+				    ideology = neutrality
 				}
 			}
 
@@ -11735,7 +11735,7 @@ focus_tree = {
 			        		PREV.PREV = {
 			        			promote_character = {
 			        				character = HUN_miklos_horthy
-			        				ideology = oligarchism
+			        				ideology = neutrality
 			        			}
 			        		}
 			        	}
@@ -11984,7 +11984,7 @@ focus_tree = {
 				    character = HUN_mihaly_karolyi
 				    promote_leader = yes
 				    country_leader = {
-				        ideology = conservatism
+				        ideology = democratic
 				        expire = "1965.1.1.1"
 				        traits = { HUN_veteran_president }
 				    }

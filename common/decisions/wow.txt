@@ -360,7 +360,7 @@ debug_decisions = {
 			add_country_leader_trait = GER_himmler_fuhrer_ss
 			add_country_leader_trait = GER_supreme_commander_armed_forces
 			add_country_leader_trait = supreme_representative_of_god_on_earth
-			set_country_leader_ideology = anarchism
+			set_country_leader_ideology = neutrality
 			set_country_leader_portrait = { portrait = GFX_portrait_SOV_supreme_soviet }
 			set_country_leader_name = { name = "无政府主义公社" }
 		}

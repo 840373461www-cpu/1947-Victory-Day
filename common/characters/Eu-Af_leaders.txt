@@ -25,7 +25,7 @@ characters = {
 		}
 		country_leader = {
 			expire = "1990.10.20"
-			ideology = despotism
+			ideology = neutrality
 			traits = { }
 			id = -1
 		}
@@ -85,7 +85,7 @@ characters = {
 		}
 		country_leader = { #Starting version
 			desc = "POLITICS_FRANCISCO_FRANCO_DESC"
-			ideology = despotism
+			ideology = neutrality
 			expire = "1975.10.20"
 			id = -1
 		}
@@ -118,7 +118,7 @@ characters = {
 		}
 		country_leader = {
 			desc = "POLITICS_ANTONIO_DE_OLIVEIRA_SALAZAR_IBERIA_DESC"
-			ideology = despotism
+			ideology = neutrality
 			expire = "1999.1.1"
 			id = -1
 		}
@@ -233,7 +233,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_VICTOR_SIMINEL_DESC"
 			expire = "1999.1.1.1"
-			ideology = despotism
+			ideology = neutrality
 			id = -1
 		}
 	}
@@ -242,7 +242,7 @@ characters = {
 		portraits = { civilian = { large = "gfx/leaders/Eu-Af/Portrait_Ireland_Neil_Blaney.dds" } }
 		country_leader = {
 			desc = "POLITICS_Neil_Blaney_ULS_desc"
-			ideology = despotism
+			ideology = neutrality
 			expire = "1995.1.1"
 			id = -1
 		}

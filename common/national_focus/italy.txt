@@ -13099,7 +13099,7 @@ focus_tree = {
 					character = ITA_vittorio_emanuele_iii
 					promote_leader = yes
 					country_leader = {
-						ideology = conservatism
+						ideology = democratic
 						traits = { the_soldier_king }
 						expire = "1965.1.1.1"
 						id = -1
@@ -18975,7 +18975,7 @@ focus_tree = {
 			hidden_effect = {
 				remove_country_leader_role = {
 					character = ITA_vittorio_emanuele_iii
-					ideology = despotism
+					ideology = neutrality
 				}
 			}
 			ITA_remove_king_vittorio_emanuele_as_idea = yes
@@ -19064,12 +19064,12 @@ focus_tree = {
 				if = {
 					limit = {
 						ITA_comitato_di_liberazione_nazionale = {
-							has_ideology = socialism
+							has_ideology = democratic
 						}
 					}
 					remove_country_leader_role = {
 						character =  ITA_comitato_di_liberazione_nazionale
-						ideology = socialism
+						ideology = democratic
 					}
 				}
 			}
@@ -19352,7 +19352,7 @@ focus_tree = {
 				any_other_country = {
 					OR = { #Communists and Socialists
 						has_government = communism
-						has_country_leader_ideology = socialism
+						has_country_leader_ideology = democratic
 					}
 					NOT = { has_war_with = ROOT }
 				}
@@ -19370,7 +19370,7 @@ focus_tree = {
 					any_other_country = {
 						OR = { #Communists and Socialists
 							has_government = communism
-							has_country_leader_ideology = socialism
+							has_country_leader_ideology = democratic
 						}
 						NOT = { has_war_with = ROOT }
 					}
@@ -19380,7 +19380,7 @@ focus_tree = {
 					limit = {
 						OR = { #Communists and Socialists
 							has_government = communism
-							has_country_leader_ideology = socialism
+							has_country_leader_ideology = democratic
 						}
 						NOT = { has_war_with = ROOT }
 					}

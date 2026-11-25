@@ -13,7 +13,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = oligarchism
+			ideology = neutrality
 			traits = { pro_allied_governor_general }
 			expire = "1959.1.1.1"
 			id = -1
@@ -33,7 +33,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = liberalism
+			ideology = democratic
 			traits = { ARG_prominent_centrist }
 			expire = "1969.1.1.1"
 			id = -1
@@ -53,7 +53,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = despotism
+		#	ideology = neutrality
 		#	traits = { manikongo_of_kongo }
 		#	expire = "1969.1.1.1"
 		#	id = -1
@@ -89,7 +89,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = despotism
+		#	ideology = neutrality
 		#	traits = { nyim_of_kuba }
 		#	expire = "1969.1.1.1"
 		#	id = -1
@@ -125,7 +125,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = despotism
+		#	ideology = neutrality
 		#	traits = { ma_loango }
 		#	expire = "1969.1.1.1"
 		#	id = -1
@@ -621,7 +621,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = despotism
+		#	ideology = neutrality
 		#	traits = { the_rwandan_collaborstionist_king }
 		#	expire = "1969.1.1.1"
 		#	id = -1

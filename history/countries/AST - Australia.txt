@@ -295,7 +295,7 @@ if = {
 			character = AST_robert_menzies
 			promote_leader = yes
 			country_leader = {
-				ideology = socialism
+				ideology = democratic
 				expire = "1989.1.1.1"
 			}
 		}

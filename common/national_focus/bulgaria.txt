@@ -2862,7 +2862,7 @@ focus_tree = {
 				
 				promote_character = { 
 					character = BUL_georgi_ivanov_kyoseivanov
-					ideology = moderatism
+					ideology = neutrality
 				}	
 			}
 			else = {
@@ -2878,7 +2878,7 @@ focus_tree = {
 				}
 				promote_character = { 
 					character = BUL_georgi_ivanov_kyoseivanov
-					ideology = moderatism
+					ideology = neutrality
 				}
 
 				#Separate scopes for tt reasons
@@ -4919,7 +4919,7 @@ focus_tree = {
 					limit = {
 						has_government = democratic
 					}
-					set_country_leader_ideology = socialism
+					set_country_leader_ideology = democratic
 				}
 			}
 		}
@@ -5036,7 +5036,7 @@ focus_tree = {
 						}
 						promote_character = {
 							character = BUL_georgi_ivanov_kyoseivanov
-							ideology = moderatism
+							ideology = neutrality
 						}
 					}
 				
@@ -5083,7 +5083,7 @@ focus_tree = {
 				}
 				promote_character = { 
 					character = BUL_georgi_ivanov_kyoseivanov
-					ideology = moderatism
+					ideology = neutrality
 				}
 			}
 
@@ -7178,7 +7178,7 @@ focus_tree = {
 				character = BUL_ferdinand_i
 				country_leader = {
 					expire = "1965.1.1"
-					ideology = despotism
+					ideology = neutrality
 					traits = {
 						dreams_of_a_new_byzantium
 					}
@@ -7954,7 +7954,7 @@ focus_tree = {
 							has_government = neutrality }
 							promote_character = {
 								character = BUL_georgi_ivanov_kyoseivanov
-								ideology = moderatism 
+								ideology = neutrality 
 							}
 					}
 
@@ -7975,7 +7975,7 @@ focus_tree = {
 				clr_country_flag = BUL_factions_unlocked_flag
 				promote_character = { 
 					character = BUL_georgi_ivanov_kyoseivanov
-					ideology = moderatism
+					ideology = neutrality
 				}		
 			}
 			else = {
@@ -8003,7 +8003,7 @@ focus_tree = {
 				}
 				promote_character = { 
 					character = BUL_georgi_ivanov_kyoseivanov
-					ideology = moderatism
+					ideology = neutrality
 				}
 				add_stability = -0.1
 			}

@@ -3411,7 +3411,7 @@ focus_tree = {
 				    	PREV.PREV = {
 				    		promote_character = {
 				    			character = AFG_mohammad_hashim_khan
-				    			ideology = oligarchism
+				    			ideology = neutrality
 				    		}
 				    	}
 				    }
@@ -3525,7 +3525,7 @@ focus_tree = {
 				add_country_leader_role = {
 					promote_leader = yes
 					country_leader = {
-						ideology = despotism
+						ideology = neutrality
 						expire = "1965.1.1.1"
 						traits = { AFG_the_golden_emir } 
 					}
@@ -3661,7 +3661,7 @@ focus_tree = {
 				add_country_leader_role = {
 					promote_leader = yes
 					country_leader = {
-						ideology = conservatism
+						ideology = democratic
 						expire = "1965.1.1.1"
 						traits = { AFG_authoritarian_modifier } 
 					}
@@ -6412,7 +6412,7 @@ focus_tree = {
 				    	PREV.PREV = {
 				    		promote_character = {
 				    			character = AFG_mohammad_hashim_khan
-				    			ideology = oligarchism
+				    			ideology = neutrality
 				    		}
 				    	}
 				    }
@@ -9069,7 +9069,7 @@ focus_tree = {
 			    character = AFG_mohammed_zahir_shah
 			    promote_leader = yes
 			    country_leader = {
-					ideology=despotism
+					ideology=neutrality
 					expire="1965.1.1.1"
 					id=-1
 					traits = {AFG_popular_figurehead}
@@ -10858,7 +10858,7 @@ focus_tree = {
 					    	PREV.PREV = {
 					    		promote_character = {
 					    			character = AFG_mohammad_hashim_khan
-					    			ideology = oligarchism
+					    			ideology = neutrality
 					    		}
 					    	}
 					    }
@@ -10958,7 +10958,7 @@ focus_tree = {
 				character = AFG_provisional_government
 				promote_leader = yes
 				country_leader = {
-				    ideology = liberalism
+				    ideology = democratic
 				    expire = "1965.1.1.1"
 				    traits = { AFG_provisional_government_trait }
 				}
@@ -11551,7 +11551,7 @@ focus_tree = {
 					    	PREV.PREV = {
 					    		promote_character = {
 					    			character = AFG_mohammad_hashim_khan
-					    			ideology = oligarchism
+					    			ideology = neutrality
 					    		}
 					    	}
 					    }

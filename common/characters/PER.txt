@@ -18,7 +18,7 @@ characters={
 				}
 			}
 			country_leader={
-				ideology=despotism
+				ideology=neutrality
 				expire="1965.1.1.1"
 				id=-1
 			}
@@ -33,7 +33,7 @@ characters={
 				}
 			}
 			country_leader={
-				ideology=despotism
+				ideology=neutrality
 				expire="1965.1.1.1"
 				id=-1
 				traits = {
@@ -131,7 +131,7 @@ characters={
 				}
 			}
 			country_leader={
-				ideology=despotism
+				ideology=neutrality
 				expire="1965.1.1.1"
 				id=-1
 				traits = {
@@ -190,7 +190,7 @@ characters={
 				}
 			}
 			country_leader={
-				ideology=despotism
+				ideology=neutrality
 				expire="1965.1.1.1"
 				id=-1
 				traits = {
@@ -207,7 +207,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=conservatism
+			ideology=democratic
 			expire="1965.1.1.1"
 			id=-1
 			traits = {
@@ -224,7 +224,7 @@ characters={
 			}
 		}
 		#country_leader={
-		#	ideology=conservatism
+		#	ideology=democratic
 		#	expire="1965.1.1.1"
 		#	id=-1
 		#	traits = {
@@ -241,7 +241,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=conservatism
+			ideology=democratic
 			expire="1965.1.1.1"
 			id=-1
 			traits = {
@@ -568,7 +568,7 @@ characters={
 		}
 
 		country_leader={
-			ideology=conservatism
+			ideology=democratic
 			expire="1965.1.1.1"
 			id=-1
 			traits = {
@@ -1581,7 +1581,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=socialism
+			ideology=democratic
 			traits={ financial_expert }
 			expire="1953.1.1.12"
 			id=-1
@@ -1956,4 +1956,18 @@ characters={
 			}
 		}
 	}
+	PER_mohammad_reza_pahlavi = {
+		name = PER_mohammad_reza_pahlavi
+		portraits = {
+			civilian = {
+				large = GFX_portrait_PER_mohammad_reza_pahlavi
+				small = GFX_portrait_PER_mohammad_reza_pahlavi_small
+			}
+		}
+		country_leader = {
+			ideology = social_nationalism
+			expire = "1979.1.1"
+		}
+	}
+
 }

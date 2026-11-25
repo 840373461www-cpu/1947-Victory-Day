@@ -1646,7 +1646,7 @@ focus_tree = {
 				character = FRA_leon_blum
 				country_leader = {
 					expire = "1965.1.1"
-					ideology = socialism
+					ideology = democratic
 					traits = {
 						reluctant_interventionist
 						stout_defender
@@ -7500,7 +7500,7 @@ focus_tree = {
 					desc = "POLITICS_ÉDOUARD_DALADIER_DESC"
 					picture = GFX_portrait_fra_jean_duke_of_guise
 					expire = "1965.1.1"
-					ideology = moderatism
+					ideology = neutrality
 					traits = {
 						duke_of_orleans
 					}
@@ -7512,7 +7512,7 @@ focus_tree = {
 					desc = "POLITICS_ÉDOUARD_DALADIER_DESC"
 					picture = GFX_portrait_fra_henry_count_of_paris
 					expire = "1965.1.1"
-					ideology = moderatism
+					ideology = neutrality
 					traits = {
 						count_of_paris
 					}
@@ -7812,7 +7812,7 @@ focus_tree = {
 					desc = "POLITICS_ÉDOUARD_DALADIER_DESC"
 					picture = GFX_portrait_SPA_alfonso_xiii
 					expire = "1965.1.1"
-					ideology = despotism
+					ideology = neutrality
 					traits = {
 						
 					}
@@ -7824,7 +7824,7 @@ focus_tree = {
 					desc = "POLITICS_ÉDOUARD_DALADIER_DESC"
 					picture = GFX_portrait_fra_infante_jaime
 					expire = "1965.1.1"
-					ideology = despotism
+					ideology = neutrality
 					traits = {
 						
 					}
@@ -8073,7 +8073,7 @@ focus_tree = {
 				desc = "POLITICS_ÉDOUARD_DALADIER_DESC"
 				picture = GFX_portraits_fra_napoleon_vi
 				expire = "1965.1.1"
-				ideology = despotism
+				ideology = neutrality
 				traits = {
 					
 				}

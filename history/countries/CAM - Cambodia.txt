@@ -113,7 +113,7 @@ set_popularities = {
 #	desc = ""
 #	picture = GFX_portrait_Sisowath_Youtevong
 #	expire = "1953.3.1"
-#	ideology = liberalism
+#	ideology = democratic
 #	traits = {
 #		
 #	}

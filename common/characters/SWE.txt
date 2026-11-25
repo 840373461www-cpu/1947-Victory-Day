@@ -7,7 +7,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=socialism
+			ideology=democratic
 			expire="1965.1.1.1"
 			id=-1
 		}
@@ -40,7 +40,7 @@ characters={
 		}
 
 		country_leader={
-			ideology=socialism
+			ideology=democratic
 			expire="1965.1.1.1"
 			id=-1
 			traits = { SWE_high_defense_budget }
@@ -118,7 +118,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=liberalism
+			ideology=democratic
 			expire="1965.1.1.1"
 			traits = { SWE_support_party_in_power SWE_rearnament_proponent } 
 			id=-1
@@ -214,7 +214,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=liberalism
+			ideology=democratic
 			expire="1965.1.1.1"
 			traits = { SWE_minor_opposition_party_in_power minister_of_ecclesiastical_affairs } 
 			id=-1
@@ -324,7 +324,7 @@ characters={
 			}
 		}
 		#country_leader={
-		#	ideology=conservatism
+		#	ideology=democratic
 		#	expire="1965.1.1.1"
 		#	traits = { SWE_minor_opposition_party_in_power SWE_rearnament_proponent } 
 		#	id=-1
@@ -1460,7 +1460,7 @@ characters={
 			}
 		}
 		#country_leader={
-		#	ideology=centrism
+		#	ideology=neutrality
 		#	expire="1965.1.1.1"
 		#	id = -1
 		#}

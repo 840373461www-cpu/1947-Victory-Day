@@ -7,7 +7,7 @@ characters={
 			}
 		}
 		country_leader = {
-			ideology = conservatism
+			ideology = democratic
 			expire = "1965.1.1.1"
 			id = -1
 		}
@@ -51,7 +51,7 @@ characters={
 			}
 		}
 		country_leader = {
-			ideology = liberalism
+			ideology = democratic
 			traits = { anti_colonialist }
 			expire = "1965.1.1.1"
 			id = -1
@@ -66,7 +66,7 @@ characters={
 			}
 		}
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			traits = { konbuang_dynasty_descendant }
 			expire = "1956.1.1.1"
 			id = -1

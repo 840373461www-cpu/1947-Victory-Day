@@ -10,7 +10,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			traits = { emperor_of_the_purple_forbidden_city }
 			expire = "1960.1.1.1"
 			id = -1
@@ -38,7 +38,7 @@ characters = {
 			
 		}
 		country_leader = {
-			ideology = conservatism
+			ideology = democratic
 			traits = { the_vietnamese_third_way }
 			expire = "1960.1.1.1"
 			id = -1

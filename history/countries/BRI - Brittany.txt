@@ -261,7 +261,7 @@ create_country_leader = {
 	name = "Morvan Marchal"
 	picture = GFX_portrait_Morvan_Marchal
 	expire = "1965.1.1"
-	ideology = socialism
+	ideology = democratic
 }
 
 create_country_leader = {
@@ -275,5 +275,5 @@ create_country_leader = {
 	name = "Maurice Duhamel"
 	picture = GFX_portrait_Maurice_Duhamel
 	expire = "1965.1.1"
-	ideology = centrism
+	ideology = neutrality
 }

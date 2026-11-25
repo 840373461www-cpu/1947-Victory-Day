@@ -13,7 +13,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			traits = { litunga_of_the_barotse }
 			expire = "1945.1.1.1"
 			id = -1

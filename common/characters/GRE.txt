@@ -7,7 +7,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=centrism
+			ideology=neutrality
 			traits={ monarchist_puppet }
 			expire="1965.1.1.1"
 			id=-1
@@ -112,7 +112,7 @@ characters={
 				}
 			}
 			country_leader={
-				ideology=despotism
+				ideology=neutrality
 				expire="1965.1.1.1"
 				id=-1
 			}
@@ -169,7 +169,7 @@ characters={
 				}
 			}
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				expire="1965.1.1.1"
 				traits = { 
 					arkhigos
@@ -195,7 +195,7 @@ characters={
 
 		#country_leader = {
 		#	expire = "1965.1.1"
-		#	ideology = despotism
+		#	ideology = neutrality
 		#	traits = {
 		#		divisive_absolute_monarch
 		#	}
@@ -304,7 +304,7 @@ characters={
 				}
 			}
 			country_leader={
-				ideology=conservatism
+				ideology=democratic
 				expire="1965.1.1.1"
 				id=-1
 			}
@@ -1125,7 +1125,7 @@ characters={
 		}
 
 		country_leader={
-			ideology=liberalism
+			ideology=democratic
 			traits={ ethnarch }
 			expire="1965.1.1.1"
 			id=-1

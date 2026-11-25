@@ -60,7 +60,7 @@ create_country_leader = {
 	name = "David Kalakaua Kawananakoa"
 	desc = ""
 	picture = GFX_portrait_David_Kalakaua_Kawananakoa
-	ideology = despotism
+	ideology = neutrality
 	traits = {
 		#
 	}
@@ -70,7 +70,7 @@ create_country_leader = {
 	name = "Joseph Poindexter"
 	desc = ""
 	picture = GFX_portrait_Joseph_Poindexter
-	ideology = liberalism
+	ideology = democratic
 	traits = {
 		#
 	}

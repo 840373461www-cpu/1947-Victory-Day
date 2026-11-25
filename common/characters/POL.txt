@@ -7,7 +7,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology=despotism
+			ideology=neutrality
 			traits = { the_last_romanov_maybe }
 			expire="1965.1.1.1"
 			id=-1
@@ -22,7 +22,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology=despotism
+			ideology=neutrality
 			traits = { patriot_king }
 			expire="1965.1.1.1"
 			id=-1
@@ -37,7 +37,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology=despotism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			id=-1
 			traits = { royal_legitimist }
@@ -52,7 +52,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology=despotism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			id=-1
 		}
@@ -80,7 +80,7 @@ characters = {
 			legacy_id=-1
 		}
 		country_leader = {
-			ideology=oligarchism
+			ideology=neutrality
 			traits = { polish_legionary }
 		}
 	}
@@ -107,7 +107,7 @@ characters = {
 			legacy_id=-1
 		}
 		country_leader = {
-			ideology=oligarchism
+			ideology=neutrality
 			traits = { polish_legionary }
 			expire="1965.1.1.1"
 			id=-1
@@ -136,7 +136,7 @@ characters = {
 			legacy_id=-1
 		}
 		country_leader = {
-			ideology=oligarchism
+			ideology=neutrality
 			traits = { patriotic_guerilla }
 			expire="1965.1.1.1"
 			id=-1
@@ -196,7 +196,7 @@ characters = {
 		}
 		
 		country_leader = {
-			ideology=oligarchism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			id=-1
 		}
@@ -280,7 +280,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology=liberalism
+			ideology=democratic
 			traits = { democratic_restorationist }
 			expire="1965.1.1.1"
 			id=-1
@@ -295,7 +295,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology=socialism
+			ideology=democratic
 			traits = { morges_champion }
 			expire="1965.1.1.1"
 			id=-1
@@ -310,7 +310,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology=socialism
+			ideology=democratic
 			traits = { polish_peasant_champion }
 			expire="1965.1.1.1"
 			id=-1
@@ -478,7 +478,7 @@ characters = {
 			skill = 1
 		}
 		country_leader = {
-			ideology=despotism
+			ideology=neutrality
 			traits = { he_who_bears_the_throne }
 			expire="1966.1.1.1"
 		}

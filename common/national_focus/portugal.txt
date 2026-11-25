@@ -6539,7 +6539,7 @@ focus_tree = {
 						}
 						BRA_getulio_vargas = {
 							remove_country_leader_role = {
-								ideology = despotism
+								ideology = neutrality
 							}
 							add_country_leader_role = {
 								country_leader = {
@@ -6701,7 +6701,7 @@ focus_tree = {
 				desc = "POLITICS_DOM_DUARTE_NUNO_DESC"
 				picture = GFX_portrait_Dom_Duarte_Nuno
 				expire = "1976.12.24"
-				ideology = despotism
+				ideology = neutrality
 				traits = { 
 					constitutional_monarch_minor
 				}

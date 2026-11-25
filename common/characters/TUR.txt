@@ -14,7 +14,7 @@ characters={
 				}
 			}
 			country_leader={
-				ideology=despotism
+				ideology=neutrality
 				traits={ father_of_the_turks }
 				expire="1965.1.1.1"
 				id=-1
@@ -34,7 +34,7 @@ characters={
 				}
 			}
 			country_leader={
-				ideology=despotism
+				ideology=neutrality
 				expire="1965.1.1.1"
 				id=-1
 			}
@@ -134,7 +134,7 @@ characters={
 				}
 			}
 			country_leader={
-				ideology=conservatism
+				ideology=democratic
 				traits={ liberal_democratic_paragon }
 				expire="1965.1.1.1"
 				id=-1
@@ -195,7 +195,7 @@ characters={
 				}
 			}
 			country_leader={
-				ideology=conservatism
+				ideology=democratic
 				expire="1965.1.1.1"
 				id=-1
 			}

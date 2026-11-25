@@ -1201,7 +1201,7 @@ focus_tree = {
 				character =  SIA_prajadhipok
 				promote_leader = yes
 				country_leader = {
-					ideology = despotism
+					ideology = neutrality
 					traits = { SIA_ailing } 
 				}
 			}
@@ -1639,7 +1639,7 @@ focus_tree = {
 				character =  SIA_ananda_mahidol # optional if inside character scope
 				promote_leader = yes
 				country_leader = {
-					ideology = despotism
+					ideology = neutrality
 				}
 			}
 			SIA_generate_anandas_trait = yes
@@ -1649,7 +1649,7 @@ focus_tree = {
 				add_trait = {
 					character = SIA_ananda_mahidol # optional if inside character scope
 					trait = SIA_ananda_scholar_1
-					ideology = despotism 
+					ideology = neutrality 
 				}
 			}
 			else_if = {
@@ -1657,7 +1657,7 @@ focus_tree = {
 				add_trait = {
 					character = SIA_ananda_mahidol # optional if inside character scope
 					trait = SIA_ananda_scholar_2
-					ideology = despotism 
+					ideology = neutrality 
 				}
 
 			}
@@ -1667,7 +1667,7 @@ focus_tree = {
 				add_trait = {
 					character = SIA_ananda_mahidol # optional if inside character scope
 					trait = SIA_ananda_scholar_2
-					ideology = despotism 
+					ideology = neutrality 
 				}
 			}
 
@@ -1677,7 +1677,7 @@ focus_tree = {
 				add_trait = {
 					character = SIA_ananda_mahidol
 					trait = SIA_ananda_military_1
-					ideology = despotism
+					ideology = neutrality
 				}
 			}
 			else_if = {
@@ -1686,7 +1686,7 @@ focus_tree = {
 				add_trait = {
 					character = SIA_ananda_mahidol
 					trait = SIA_ananda_military_2
-					ideology = despotism
+					ideology = neutrality
 				}
 			}
 			else_if = {
@@ -1695,7 +1695,7 @@ focus_tree = {
 				add_trait = {
 					character = SIA_ananda_mahidol
 					trait = SIA_ananda_military_3
-					ideology = despotism
+					ideology = neutrality
 				}
 			}
 
@@ -1705,7 +1705,7 @@ focus_tree = {
 				add_trait = {
 					character = SIA_ananda_mahidol
 					trait = SIA_ananda_administrator_1
-					ideology = despotism
+					ideology = neutrality
 				}
 			}
 			else_if = {
@@ -1714,7 +1714,7 @@ focus_tree = {
 				add_trait = {
 					character = SIA_ananda_mahidol
 					trait = SIA_ananda_administrator_2
-					ideology = despotism
+					ideology = neutrality
 				}
 			}
 			else_if = {
@@ -1723,7 +1723,7 @@ focus_tree = {
 				add_trait = {
 					character = SIA_ananda_mahidol
 					trait = SIA_ananda_administrator_3
-					ideology = despotism
+					ideology = neutrality
 				}
 			}
 
@@ -1733,7 +1733,7 @@ focus_tree = {
 				add_trait = {
 					character = SIA_ananda_mahidol
 					trait = SIA_ananda_industry_1
-					ideology = despotism
+					ideology = neutrality
 				}
 			}
 			else_if = {
@@ -1742,7 +1742,7 @@ focus_tree = {
 				add_trait = {
 					character = SIA_ananda_mahidol
 					trait = SIA_ananda_industry_2
-					ideology = despotism
+					ideology = neutrality
 				}
 			}
 			else_if = {
@@ -1751,7 +1751,7 @@ focus_tree = {
 				add_trait = {
 					character = SIA_ananda_mahidol
 					trait = SIA_ananda_industry_3
-					ideology = despotism
+					ideology = neutrality
 				}
 			}
 
@@ -1835,7 +1835,7 @@ focus_tree = {
 				character =  SIA_bowardej # optional if inside character scope
 				promote_leader = yes
 				country_leader = {
-					ideology = despotism
+					ideology = neutrality
 					traits = { SIA_the_absolutist_regent } 
 				}
 			}
@@ -1895,7 +1895,7 @@ focus_tree = {
 				character =  SIA_phraya_songsuradet # optional if inside character scope
 				promote_leader = yes
 				country_leader = {
-					ideology = despotism
+					ideology = neutrality
 					traits = { SIA_the_soldier_regent } 
 				}
 			}
@@ -1951,7 +1951,7 @@ focus_tree = {
 				character =  SIA_rangsit_prayurasakdi # optional if inside character scope
 				promote_leader = yes
 				country_leader = {
-					ideology = despotism
+					ideology = neutrality
 					traits = { SIA_the_constitutionalist_regent } 
 				}
 			}

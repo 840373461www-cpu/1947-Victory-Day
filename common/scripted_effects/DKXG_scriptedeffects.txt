@@ -334,7 +334,7 @@ BKR_duli = {
 				country_leader = {
 					desc = "POLITICS_VALIDI_TUGAN_DESC"
 					expire = "1999.1.1"
-					ideology = despotism
+					ideology = neutrality
 					traits = {
 					}
 					id = -1
@@ -365,7 +365,7 @@ GAY_duli = {
 				country_leader = {
 					desc = "POLITICS_MIKHAIL_ANTIPIN_DESC"
 					expire = "1999.1.1.1"
-					ideology = despotism
+					ideology = neutrality
 					traits = {
 						the_militant_shepherd
 					}
@@ -459,7 +459,7 @@ KOM_duli = {
 				picture = "gfx/leaders/RUS/Portrait_Komi_Nikolai_Voznesensky.png"
 				desc = "POLITICS_NIKOLAI_VOZNESENSKY_DESC"
 				expire = "1999.1.1"
-				ideology = socialism
+				ideology = democratic
 				traits = {
 					controversial_populist
 				}
@@ -489,7 +489,7 @@ ONG_duli = {
 				country_leader = {
 					desc = "POLITICS_VLADIMIR_KIRPICHNIKOV_DESC"
 					expire = "1999.1.1"
-					ideology = despotism
+					ideology = neutrality
 				}
 				promote_leader = yes
 			}
@@ -550,7 +550,7 @@ SMR_duli = {
 				country_leader = {
 					desc = "POLITICS_ANDREY_VLASOV_DESC"
 					expire = "1999.1.1"
-					ideology = despotism
+					ideology = neutrality
 					traits = {
 					}
 					id = -1
@@ -584,7 +584,7 @@ TAR_duli = {
 				country_leader = {
 					desc = "POLITICS_ABDULLA_ALIS_DESC"
 					expire = "1999.1.1.1"
-					ideology = oligarchism
+					ideology = neutrality
 					id = -1
 				}
 				promote_leader = yes
@@ -614,7 +614,7 @@ VLG_duli = {
 				country_leader = {
 					desc = "POLITICS_VASILY_IVANOV_DESC"
 					expire = "1999.1.1"
-					ideology = oligarchism
+					ideology = neutrality
 					traits = {
 					}
 					id = -1
@@ -644,7 +644,7 @@ VYT_duli = {
 				character = VYT_Vladimir_III
 				country_leader = {
 					desc = "POLITICS_TSAR_VLADIMIR_DESC"
-					ideology = despotism
+					ideology = neutrality
 					traits = {
 						the_rightful_heir
 					}
@@ -706,7 +706,7 @@ MGN_duli = {
 				country_leader = {
 					desc = "POLITICS_TROFIM_LYSENKO_DESC"
 					expire = "1999.1.1"
-					ideology = despotism
+					ideology = neutrality
 					id = -1
 				}
 				promote_leader = yes
@@ -762,7 +762,7 @@ URL_duli = {
 				country_leader = {
 					desc = "POLITICS_JANIS_MENDRIKS_DESC"
 					expire = "1999.1.1"
-					ideology = despotism
+					ideology = neutrality
 					id = -1
 				}
 				promote_leader = yes
@@ -854,7 +854,7 @@ SVR_duli = {
 						the_lion_of_siberia
 					}
 					expire = "1999.1.1"
-					ideology = despotism
+					ideology = neutrality
 					id = -1
 				}
 				promote_leader = yes
@@ -940,7 +940,7 @@ YGR_duli = {
 				country_leader = {
 					desc = "POLITICS_JABA_IOSELIANI_DESC"
 					expire = "1999.1.1"
-					ideology = despotism
+					ideology = neutrality
 					id = -1
 				}
 				promote_leader = yes
@@ -968,7 +968,7 @@ ZLT_duli = {
 				country_leader = {
 					desc = "POLITICS_YEVGENY_DRAGUNOV_DESC"
 					expire = "1999.1.1.1"
-					ideology = liberalism
+					ideology = democratic
 					traits = {
 						the_merchant_of_death
 					}
@@ -1033,7 +1033,7 @@ ALT_duli = {
 				picture = "gfx/leaders/RUS/Portrait_Oyrotia_Ivan_Zavoloko.png"
 				desc = "POLITICS_IVAN_ZAVOLOKO_DESC"
 				expire = "1999.1.1"
-				ideology = despotism
+				ideology = neutrality
 				id = -1
 			}
 		}
@@ -1060,7 +1060,7 @@ KEM_duli = {
 				country_leader = {
 					desc = "POLITICS_RURIK_II_DESC"
 					expire = "1999.1.1"
-					ideology = despotism
+					ideology = neutrality
 					traits = {
 					}
 					id = -1
@@ -1091,7 +1091,7 @@ KRS_duli = {
 				country_leader = {
 					desc = "POLITICS_NIKOLAI_ANDREEV_DESC"
 					expire = "1999.1.1"
-					ideology = despotism
+					ideology = neutrality
 					id = -1
 				}
 				country_leader = {
@@ -1103,7 +1103,7 @@ KRS_duli = {
 				country_leader = {
 					desc = "POLITICS_NIKOLAI_ANDREEV_DESC"
 					expire = "1999.1.1"
-					ideology = conservatism
+					ideology = democratic
 					id = -1
 				}
 				country_leader = {
@@ -1139,7 +1139,7 @@ NOV_duli = {
 				country_leader = {
 					desc = "POLITICS_ALEXANDER_POKRYSHKIN_DESC"
 					expire = "1999.1.1"
-					ideology = oligarchism
+					ideology = neutrality
 					traits = {
 						the_siberian_falcon
 					}
@@ -1171,7 +1171,7 @@ NRL_duli = {
 				character = NRL_No_Authority
 				country_leader = {
 					desc = "POLITICS_NO_AUTHORITY_SIBERIA_DESC"
-					ideology = anarchism
+					ideology = neutrality
 					expire = "1999.1.1.1"
 					id = -1
 				}
@@ -1263,7 +1263,7 @@ TOM_duli = {
 				country_leader = {
 					desc = "POLITICS_BORIS_PASTERNAK_DESC"
 					expire = "1999.1.1"
-					ideology = conservatism
+					ideology = democratic
 					traits = {
 					}
 					id = -1
@@ -1359,7 +1359,7 @@ CHT_duli = {
 				character = CHT_Mikhail_II
 				country_leader = {
 					desc = "POLITICS_TSAR_MIKHAIL_DESC"
-					ideology = despotism
+					ideology = neutrality
 					traits = {
 						the_reluctant_tsar
 					}
@@ -1479,7 +1479,7 @@ OMO_duli = {
 				character = OMO_No_Authority
 				country_leader = {
 					desc = "POLITICS_NO_AUTHORITY_SIBERIA_DESC"
-					ideology = anarchism
+					ideology = neutrality
 					expire = "1999.1.1.1"
 					id = -1
 				}
@@ -1540,7 +1540,7 @@ YAK_duli = {
 				picture = "gfx/leaders/RUS/Portrait_Yakutia_Georgiy_Basharin.png"
 				desc = "POLITICS_GEORGIY_BASHARIN_DESC"
 				expire = "1999.1.1.1"
-				ideology = liberalism
+				ideology = democratic
 				id = -1
 			}
 		}

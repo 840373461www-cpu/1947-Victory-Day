@@ -1859,7 +1859,7 @@ focus_tree = {
 					desc = "POLITICS_IOANNIS_METAXAS_DESC"
 					picture = GFX_portrait_Ioannis_Metaxas
 					expire = "1965.1.1"
-					ideology = despotism
+					ideology = neutrality
 					traits = {
 						arkhigos
 					}
@@ -1871,7 +1871,7 @@ focus_tree = {
 				retire_country_leader = yes
 				promote_character = { 
 					character = GRE_ioannis_metaxas 
-					ideology = despotism 
+					ideology = neutrality 
 				}
 				set_party_name = { ideology = neutrality long_name = GRE_metaxas_party_long name = GRE_metaxas_party }
 				set_politics = { ruling_party = neutrality elections_allowed = no }

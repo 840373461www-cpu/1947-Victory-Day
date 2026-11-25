@@ -160,7 +160,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = conservatism
+			ideology = democratic
 			traits = { GER_traditionalist }
 			expire = "1965.1.1.1"
 			id = -1
@@ -176,7 +176,7 @@ characters = {
 			}
 		}
 		#country_leader = { #Gets his role through an event
-		#	ideology = socialism
+		#	ideology = democratic
 		#	traits = { GER_staunch_social_democrat }
 		#	expire = "1965.1.1.1"
 		#	id = -1

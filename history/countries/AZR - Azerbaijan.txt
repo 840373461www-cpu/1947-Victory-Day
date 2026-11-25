@@ -109,7 +109,7 @@ create_country_leader = {
 	desc = ""
 	picture = GFX_portrait_Mammad_Amin_Rasulzade
 	expire = "1953.3.1"
-	ideology = conservatism
+	ideology = democratic
 	traits = {
 		
 	}
@@ -120,7 +120,7 @@ create_country_leader = {
 	desc = ""
 	picture = GFX_portrait_Gara_Garabeyov
 	expire = "1953.3.1"
-	ideology = moderatism
+	ideology = neutrality
 	traits = {
 		
 	}

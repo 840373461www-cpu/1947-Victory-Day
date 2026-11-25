@@ -322,7 +322,7 @@ focus_tree = {
 
 				remove_trait = {
 				    character = CHI_chiang_kaishek
-				    ideology = despotism
+				    ideology = neutrality
 				    trait = blue_shirt_connections_0
 				}
 			}
@@ -2264,7 +2264,7 @@ focus_tree = {
 
 				remove_trait = {
 				    character = CHI_chiang_kaishek
-				    ideology = despotism
+				    ideology = neutrality
 				    trait = blue_shirt_connections_0
 				}
 			}

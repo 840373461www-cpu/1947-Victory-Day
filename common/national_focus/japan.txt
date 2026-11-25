@@ -5853,7 +5853,7 @@ focus_tree = {
 					character = JAP_emperor_yasuhito
 					promote_leader = yes
 					country_leader = {
-						ideology = despotism
+						ideology = neutrality
 						expire = "1952.1.1.1"
 						traits = { sessho_trait }
 					}
@@ -5881,7 +5881,7 @@ focus_tree = {
 					character = JAP_emperor_yasuhito
 					promote_leader = yes
 					country_leader = {
-						ideology = despotism
+						ideology = neutrality
 						expire = "1952.1.1.1"
 						traits = { emperor_genka }
 					}
@@ -5903,7 +5903,7 @@ focus_tree = {
 					character = JAP_emperor_hirohito
 					promote_leader = yes
 					country_leader = {
-						ideology = despotism
+						ideology = neutrality
 						expire = "1952.1.1.1"
 						traits = { emperor_showa_2 } 
 					}
@@ -6005,7 +6005,7 @@ focus_tree = {
 				hidden_effect = {
 					add_trait = {
 					    character = JAP_emperor_yasuhito
-					    ideology = japan_militarism_ideology
+					    ideology = neutrality
 					    trait = JAP_meijis_true_successor_trait
 					}
 				}
@@ -7282,7 +7282,7 @@ focus_tree = {
 				character = JAP_koki_hirota
 				promote_leader = yes
 				country_leader = {
-					ideology = japan_militarism_ideology
+					ideology = neutrality
 					expire = "1952.1.1.1"
 					traits = { JAP_anti_communist_pm } 
 				}
@@ -7444,7 +7444,7 @@ focus_tree = {
 				character = JAP_kazushige_ugaki
 				promote_leader = yes
 				country_leader = {
-					ideology = japan_militarism_ideology
+					ideology = neutrality
 					expire = "1952.1.1.1"
 					traits = { JAP_diplomatic_prime_minister } 
 				}
@@ -7504,7 +7504,7 @@ focus_tree = {
 				character = JAP_senjuro_hayashi
 				promote_leader = yes
 				country_leader = {
-					ideology = japan_militarism_ideology
+					ideology = neutrality
 					expire = "1952.1.1.1"
 					traits = { JAP_military_prime_minister }  
 				}
@@ -7565,7 +7565,7 @@ focus_tree = {
 				character = JAP_fumimaro_konoe
 				promote_leader = yes
 				country_leader = {
-					ideology = japan_militarism_ideology
+					ideology = neutrality
 					expire = "1952.1.1.1"
 					traits = { JAP_noble_prime_minister } 
 				}
@@ -10000,7 +10000,7 @@ focus_tree = {
 					character = JAP_emperor_hirohito
 					promote_leader = yes
 					country_leader = {
-						ideology = despotism
+						ideology = neutrality
 						expire = "1952.1.1.1"
 						traits = { emperor_showa_2 } 
 					}
@@ -22566,13 +22566,13 @@ focus_tree = {
 				}
 				promote_character = {
 				    character = JAP_machida_chuuji
-				    ideology = liberalism
+				    ideology = democratic
 				}
 				JAP_machida_chuuji = {
 					swap_country_leader_traits = {
 					    remove = HUN_popular_liberal
 					    add = JAP_minseito_leader
-					    ideology = liberalism
+					    ideology = democratic
 					}
 				}
 			}
@@ -22589,7 +22589,7 @@ focus_tree = {
 					character = JAP_machida_chuuji
 					promote_leader = yes
 					country_leader = {
-						ideology = liberalism
+						ideology = democratic
 						expire = "1989.1.1.1"
 						traits = { JAP_minseito_leader } 
 					}
@@ -22602,7 +22602,7 @@ focus_tree = {
 					swap_country_leader_traits = {
 					    remove = HUN_popular_liberal
 					    add = JAP_minseito_leader
-					    ideology = liberalism
+					    ideology = democratic
 					}
 				}
 			}
@@ -22655,7 +22655,7 @@ focus_tree = {
 					character = JAP_abe_isoo
 					promote_leader = yes
 					country_leader = {
-						ideology = socialism
+						ideology = democratic
 						expire = "1989.1.1.1"
 						traits = { JAP_shakai_taishuto_leader } 
 					}
@@ -22668,7 +22668,7 @@ focus_tree = {
 					swap_country_leader_traits = {
 					    remove = JAP_socialist_politician
 					    add = JAP_shakai_taishuto_leader
-					    ideology = socialism
+					    ideology = democratic
 					}
 				}
 			}
@@ -22779,7 +22779,7 @@ focus_tree = {
 					character = JAP_tokugawa_iesato
 					promote_leader = yes
 					country_leader = {
-						ideology = conservatism
+						ideology = democratic
 						expire = "1989.1.1.1"
 						traits = { JAP_the_tokugawa_heir } 
 					}
@@ -22792,7 +22792,7 @@ focus_tree = {
 					swap_country_leader_traits = {
 					    remove = JAP_popular_diplomat
 					    add = JAP_the_tokugawa_heir
-					    ideology = conservatism
+					    ideology = democratic
 					}
 				}
 			}
@@ -22845,7 +22845,7 @@ focus_tree = {
 					character = JAP_ichiro_hatoyama
 					promote_leader = yes
 					country_leader = {
-						ideology = liberalism
+						ideology = democratic
 						expire = "1989.1.1.1"
 						traits = { JAP_rikken_seiyukai_leader } 
 					}
@@ -22901,7 +22901,7 @@ focus_tree = {
 					swap_country_leader_traits = {
 					    remove = JAP_rikken_seiyukai_leader
 					    add = JAP_ldp_leader
-					    ideology = liberalism
+					    ideology = democratic
 					}
 				}
 			}
@@ -22965,7 +22965,7 @@ focus_tree = {
 					character = JAP_mitsumasa_yonai
 					promote_leader = yes
 					country_leader = {
-						ideology = conservatism
+						ideology = democratic
 						expire = "1989.1.1.1"
 						traits = { JAP_moderate_navy_leader } 
 					}

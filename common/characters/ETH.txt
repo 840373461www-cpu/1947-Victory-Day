@@ -13,7 +13,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			expire = "1965.1.1.1"
 			traits = { king_of_kings }
 			id = -1
@@ -285,7 +285,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = socialism  
+				ideology = democratic  
 				expire = "1965.1.1.1"
 				traits = { the_red_ras }
 				id = -1
@@ -387,7 +387,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = socialism  
+				ideology = democratic  
 				expire = "1965.1.1.1"
 				traits = { the_red_ras }
 				id = -1
@@ -414,7 +414,7 @@ characters = {
 		}
 		### Country leader role to be added via event
 		# country_leader = {
-		# 	ideology = conservatism  
+		# 	ideology = democratic  
 		# 	expire = "1965.1.1.1"
 		# 	traits = { puppet_monarch }
 		# 	id = -1
@@ -1707,7 +1707,7 @@ characters = {
 			}
 		}
 		country_leader={
-			ideology = socialism
+			ideology = democratic
 			expire = "1965.1.1.1"
 			id=-1
 		}

@@ -1,0 +1,10 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_portrait_PER_mohammad_reza_pahlavi"
+		texturefile = "gfx/leaders/PER/Mohammad_Reza_Pahlavi_50s.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_PER_mohammad_reza_pahlavi_small"
+		texturefile = "gfx/leaders/PER/Mohammad_Reza_Pahlavi_50s.dds"
+	}
+}

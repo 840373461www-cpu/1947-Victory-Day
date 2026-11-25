@@ -22,7 +22,7 @@ characters={
 			}
 
 			country_leader = {
-				ideology = conservatism
+				ideology = democratic
 				expire = "1965.1.1.1"
 				id = -1
 				traits = { PHI_nation_builder }
@@ -41,7 +41,7 @@ characters={
 				}
 			}
 			country_leader = {
-				ideology = conservatism
+				ideology = democratic
 				expire = "1965.1.1.1"
 				id = -1
 			}
@@ -63,7 +63,7 @@ characters={
 			}
 			# 1941 Election
 #			country_leader = {
-#				ideology = conservatism
+#				ideology = democratic
 #				expire = "1965.1.1.1"
 #				id = -1
 #				traits = { PHI_social_reformer }
@@ -141,7 +141,7 @@ characters={
 		}
 					# Democratic Candidate
 		#			country_leader = {
-		#				ideology = conservatism
+		#				ideology = democratic
 		#				expire = "1965.1.1.1"
 		#				id = -1
 		#				traits = { PHI_political_hacendado }
@@ -211,7 +211,7 @@ characters={
 				}
 			}
 			country_leader = {
-			    ideology = despotism						#better than centrism I guess
+			    ideology = neutrality						#better than centrism I guess
 			    expire = "1965.1.1.1"
 			    traits = { PHI_revolutionary_president }	#no drift or anything, works here too
 			}
@@ -359,7 +359,7 @@ characters={
 			}
 		}
 		# country_leader = {	#added by focus
-		# 	ideology = despotism
+		# 	ideology = neutrality
 		# 	expire = "1965.1.1.1"
 		# 	traits = { ICE_the_navy_king }
 		# }
@@ -1751,7 +1751,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=oligarchism
+			ideology=neutrality
 			traits={ fortification_engineer }
 			expire="1954.1.1.12"
 			id=-1

@@ -45,7 +45,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			traits = { MEN_educated_ulanqb_nobleman }
 			expire = "1965.1.1.1"
 			id = -1
@@ -63,7 +63,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = conservatism
+			ideology = democratic
 			expire = "1953.1.1.12"
 			id = -1
 		}
@@ -81,7 +81,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = conservatism
+			ideology = democratic
 			traits = { MEN_nationalist_education_enthusiast }
 			expire = "1953.1.1.12"
 			id = -1
@@ -152,7 +152,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = centrism
+			ideology = neutrality
 			traits = { armaments_organizer tenacious_negotiator }
 			expire = "1956.1.1.12"
 			id = -1

@@ -20,7 +20,7 @@ characters = {
 			}
 		}
 		country_leader={
-			ideology=conservatism
+			ideology=democratic
 			expire="1965.1.1.1"
 			id=-1
 			traits = {
@@ -44,7 +44,7 @@ characters = {
 				}
 			}
 			country_leader={
-				ideology=conservatism
+				ideology=democratic
 				expire="1965.1.1.1"
 				id=-1
 				traits = {
@@ -65,7 +65,7 @@ characters = {
 				}
 			}
 			country_leader={
-				ideology=conservatism
+				ideology=democratic
 				expire="1965.1.1.1"
 				id=-1
 				traits = {
@@ -108,7 +108,7 @@ characters = {
 			}
 		}
 		country_leader={
-			ideology=conservatism
+			ideology=democratic
 			expire="1965.1.1.1"
 			id=-1
 			traits = {
@@ -140,7 +140,7 @@ characters = {
 		}
 
 		country_leader={
-			ideology=oligarchism
+			ideology=neutrality
 			expire = "1938.1.16.9"
 			id=-1
 		}
@@ -154,7 +154,7 @@ characters = {
 			}
 		}
 		country_leader={
-			ideology=oligarchism
+			ideology=neutrality
 			traits={ eager_collaborator baron_of_terror }
 			expire="1945.1.1.12"
 			id=-1
@@ -171,7 +171,7 @@ characters = {
 		}
 
 		country_leader={
-			ideology=oligarchism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			id=-1
 		}
@@ -185,7 +185,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			expire = "1965.1.1.1"
 			id = -1
 			traits = { duke_of_teschen_king_of_bohemia }
@@ -201,7 +201,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			expire = "1965.1.1.1"
 			id = -1
 			traits = { }

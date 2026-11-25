@@ -88,14 +88,14 @@ create_country_leader = {
 	name = SMI_democratic_council
 	picture = GFX_portrait_SMI_sami_council
 	expire = "1965.1.1"
-	ideology = liberalism
+	ideology = democratic
 }
 
 create_country_leader = {
 	name = SMI_neutrality_council
 	picture = GFX_portrait_SMI_sami_council
 	expire = "1965.1.1"
-	ideology = centrism
+	ideology = neutrality
 }
 
 create_country_leader = {

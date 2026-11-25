@@ -64,7 +64,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=conservatism
+			ideology=democratic
 			traits={ strict_austerity_adherent }
 			expire="1965.1.1.1"
 			id=-1
@@ -102,7 +102,7 @@ characters={
 		name=HOL_dirk_jan_de_geer
 		country_leader={
 			expire = "1965.1.1"
-			ideology = conservatism
+			ideology = democratic
 			traits = {
 				defeatist
 			}
@@ -117,7 +117,7 @@ characters={
 		name=HOL_pieter_sjoerds_gerbrandy
 		country_leader={
 			expire = "1965.1.1"
-			ideology = conservatism
+			ideology = democratic
 			traits = {
 				little_churchill
 			}
@@ -133,7 +133,7 @@ characters={
 		gender = female 
 		country_leader={
 			expire = "1965.1.1"
-			ideology = centrism
+			ideology = neutrality
 			traits = {
 				wilhelmina
 				disdain_for_politicians_1
@@ -198,7 +198,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=centrism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			id=-1
 		}

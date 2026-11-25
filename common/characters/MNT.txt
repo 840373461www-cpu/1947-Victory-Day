@@ -10,7 +10,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = oligarchism
+			ideology = neutrality
 			traits = { }
 			expire = "1947.1.1.1"
 			id = -1

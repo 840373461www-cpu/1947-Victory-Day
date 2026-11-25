@@ -113,7 +113,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = socialism
+			ideology = democratic
 			traits = { resistance_leader }
 			expire = "1965.1.1.1"
 			id = -1
@@ -130,7 +130,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			traits = { the_soldier_king }
 			expire = "1965.1.1.1"
 			id = -1
@@ -2709,7 +2709,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = liberalism
+			ideology = democratic
 			traits = { moderate_reformist }
 			expire = "1965.1.1.1"
 			id = -1

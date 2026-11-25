@@ -15,7 +15,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				traits = { tsar_unifier }
 				expire = "1965.1.1"
 				id = -1
@@ -32,7 +32,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				expire = "1965.1.1.1"
 				id = -1
 			}
@@ -102,7 +102,7 @@ characters = {
 		}
 
 		country_leader={
-			ideology=liberalism
+			ideology=democratic
 			traits={ appeaser }
 			expire="1965.1.1"
 			id=-1
@@ -1450,7 +1450,7 @@ characters = {
 			}
 			country_leader = {
 				expire = "1965.1.1"
-				ideology = moderatism
+				ideology = neutrality
 				traits = {
 					incompetent_leader
 				}
@@ -1633,7 +1633,7 @@ characters = {
 			}
 
 			country_leader = {
-				ideology = socialism
+				ideology = democratic
 				expire = "1965.1.1.1"
 				id = -1
 			}
@@ -2131,7 +2131,7 @@ characters = {
 		}
 		country_leader = {
 				expire = "1965.1.1"
-				ideology = centrism
+				ideology = neutrality
 				traits = {
 					political_manipulator 
 				}

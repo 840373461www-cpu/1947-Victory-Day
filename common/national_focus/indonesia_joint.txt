@@ -10552,7 +10552,7 @@ joint_focus = {
 				add_country_leader_role = {
 					promote_leader = yes
 					country_leader = {
-						ideology = conservatism
+						ideology = democratic
 						expire = 1965.1.1.1
 						traits = {  } 
 					}
@@ -10848,7 +10848,7 @@ joint_focus = {
 					}
 					promote_character = {
 						character = INS_a_t_van_starkenborgh_stachouwer
-						ideology = conservatism
+						ideology = democratic
 					}
 				}
 			}
@@ -10879,7 +10879,7 @@ joint_focus = {
 					add_country_leader_role = {
 						promote_leader = yes
 						country_leader = {
-							ideology = conservatism
+							ideology = democratic
 							expire = 1965.1.1.1
 							traits = {  } 
 						}

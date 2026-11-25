@@ -243,7 +243,7 @@ create_country_leader = {
 	desc = ""
 	picture = "GFX_portrait_KSH_Aleksander_Majkowski"
 	expire = "1953.3.1"
-	ideology = conservatism
+	ideology = democratic
 	traits = {
 		
 	}

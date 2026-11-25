@@ -12,7 +12,7 @@ characters = {
 			}
 		}
 		#country_leader = {
-		#	ideology = oligarchism
+		#	ideology = neutrality
 		#	traits = { JAP_governor_general_of_korea }
 		#	expire = "1965.1.1.1"
 		#	id = -1
@@ -28,7 +28,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = conservatism
+			ideology = democratic
 			traits = { KOR_unam }
 			expire = "1965.1.1.1"
 			id = -1
@@ -44,7 +44,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = centrism
+			ideology = neutrality
 			expire = "1965.1.1.1"
 			traits = { KOR_mongyang }
 			id = -1
@@ -60,7 +60,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			expire = "1965.1.1.1"
 			traits = {  }
 			id = -1
