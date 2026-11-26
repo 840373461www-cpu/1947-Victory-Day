@@ -74,7 +74,7 @@ create_country_leader = {
 	name = "Mohammed V"
 	desc = ""
 	picture = GFX_portrait_Mohammed_V
-	ideology = despotism
+	ideology = neutrality
 	traits = {
 		#
 	}

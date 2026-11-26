@@ -19,7 +19,7 @@ characters = {
 				}
 			}
 			country_leader={
-				ideology=despotism
+				ideology=neutrality
 				traits={ CHI_generallissimo_sea blue_shirt_connections_0 }
 				expire="1965.1.1.1"
 				id=-1
@@ -36,7 +36,7 @@ characters = {
 				}
 			}
 			country_leader={
-				ideology=despotism
+				ideology=neutrality
 				traits={ generallissimo }
 				expire="1965.1.1.1"
 				id=-1
@@ -52,7 +52,7 @@ characters = {
 			}
 		}
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			traits={ popular_figurehead3 }
 			expire="1965.1.1.1"
 			id=-1
@@ -204,7 +204,7 @@ characters = {
 			}
 		}
 		country_leader={
-			ideology=socialism
+			ideology=democratic
 			traits={ resolute_social_democrat }
 			expire="1965.1.1.1"
 			id=-1
@@ -221,7 +221,7 @@ characters = {
 			}
 		}
 		#country_leader={
-		#	ideology=socialism
+		#	ideology=democratic
 		#	traits={ bridgebuilder }
 		#	expire="1965.1.1.1"
 		#	id=-1
@@ -236,7 +236,7 @@ characters = {
 			}
 		}
 		#country_leader={
-		#	ideology=socialism
+		#	ideology=democratic
 		#	traits={  }
 		#	expire="1965.1.1.1"
 		#	id=-1
@@ -257,7 +257,7 @@ characters = {
 			}
 			gender = female
 			country_leader={
-				ideology=despotism
+				ideology=neutrality
 				traits={ first_lady }
 				expire="1965.1.1.1"
 				id=-1
@@ -584,7 +584,7 @@ characters = {
 				}
 			}
 			country_leader={
-				ideology=despotism
+				ideology=neutrality
 				traits={ headstrong XIC_young_marshall }
 				expire="1965.1.1.1"
 				id=-1
@@ -813,7 +813,7 @@ characters = {
 			legacy_id=-1
 		}
 		#country_leader = {
-		#	ideology = socialism
+		#	ideology = democratic
 		#	traits = {  }
 		#	expire = "1965.1.1.1"
 		#	id = -1
@@ -836,7 +836,7 @@ characters = {
 		}
 		
 		#country_leader = {
-		#	ideology = liberalism
+		#	ideology = democratic
 		#	traits = {  }
 		#	expire = "1965.1.1.1"
 		#	id = -1
@@ -3264,7 +3264,7 @@ characters = {
 			}
 			
 			country_leader = {
-				ideology = socialism
+				ideology = democratic
 				expire = "1965.1.1.1"
 				id = -1
 			}

@@ -7439,19 +7439,19 @@ SOV_promote_to_country_leader_kamenev = {
 SOV_promote_to_country_leader_provisional = {
 	SOV_provisional_government = {
 		remove_trait = {
-			ideology = despotism
+			ideology = neutrality
 			trait = emigre_connections
 		}
 		remove_trait = {
-			ideology = despotism
+			ideology = neutrality
 			trait = desperate_gambit
 		}
 		remove_trait = {
-			ideology = despotism
+			ideology = neutrality
 			trait = dysfunctional_assembly
 		}
 		add_trait = {
-			ideology = despotism
+			ideology = neutrality
 			trait = internal_rivalry
 		}
 		promote_character = yes
@@ -8795,7 +8795,7 @@ SOV_exiles_civil_war_start = {
 				    ideology = fascism_ideology
 				}
 				remove_country_leader_role = {
-				    ideology = despotism
+				    ideology = neutrality
 				}
 				set_nationality = SOV
 			}
@@ -8820,7 +8820,7 @@ SOV_exiles_civil_war_start = {
 				    ideology = fascism_ideology
 				}
 				remove_country_leader_role = {
-				    ideology = despotism
+				    ideology = neutrality
 				}
 				set_nationality = SOV
 			}

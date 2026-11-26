@@ -509,7 +509,7 @@ PRC_zhang_wentian = {
 			}
 		}
 		country_leader={
-			ideology=liberalism
+			ideology=democratic
 			traits={ hawk }
 			expire="1948.1.1.12"
 			id=-1
@@ -538,7 +538,7 @@ PRC_zhang_wentian = {
 			}
 		}
 		country_leader={
-			ideology=oligarchism
+			ideology=neutrality
 			traits={ financial_expert }
 			expire="1949.1.1.12"
 			id=-1

@@ -1,21 +1,9 @@
 ideologies = {
 
 	democratic = {
-
 		types = {
-
-			conservatism = {
+			conservative_liberal = {
 			}
-
-			liberalism = {
-			}
-
-			socialism = {
-			}
-
-			populism = {
-			}
-
 		}
 
 		dynamic_faction_names = {
@@ -27,7 +15,7 @@ ideologies = {
 			"FACTION_NAME_DEMOCRATIC_6"
 		}
 
-		color = { 0 0 255 }
+		color = { 40 100 180 }
 
 		rules = {
 			can_create_collaboration_government = no
@@ -84,7 +72,7 @@ ideologies = {
 			"FACTION_NAME_COMMUNIST_5"
 		}
 
-		color = { 180 0 0 }
+		color = { 150 20 20 }
 
 		war_impact_on_world_tension = 0.75		#Commie less threatening
 		faction_impact_on_world_tension = 0.5
@@ -184,29 +172,9 @@ ideologies = {
 	}
 
 	neutrality = {
-
 		types = {
-
-			despotism  = {
+			social_nationalism = {
 			}
-
-			oligarchism  = {
-			}
-
-			anarchism = {
-				can_be_randomly_selected = no # won't be assigned to randomly generated country leaders
-			}
-
-			moderatism = {
-			}
-
-			centrism = {
-			}
-
-			japan_militarism_ideology = {
-				can_be_randomly_selected = no # won't be assigned to randomly generated country leaders
-			}
-
 		}
 
 		dynamic_faction_names = {
@@ -217,7 +185,7 @@ ideologies = {
 			"FACTION_NAME_NONALIGNED_5"
 		}
 
-		color = { 124 124 124 }
+		color = { 175 175 175 }
 
 
 		war_impact_on_world_tension = 0.25		#no major danger
@@ -643,7 +611,7 @@ ideologies = {
 
 		dynamic_faction_names = {}
 
-		color = { 150 150 150 }
+		color = { 100 100 100 }
 
 
 		war_impact_on_world_tension = 0.25		#no major danger
@@ -686,7 +654,7 @@ ideologies = {
 
 		dynamic_faction_names = {}
 
-		color = { 75 75 75 }
+		color = { 30 30 30 }
 
 
 		war_impact_on_world_tension = 0.25		#no major danger

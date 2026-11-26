@@ -24,7 +24,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_SHIGETO_NAGANO_DESC"
 			expire = "2000.1.1"
-			ideology = despotism
+			ideology = neutrality
 			traits = { emergency_powers }
 			id = -1
 		}
@@ -63,7 +63,7 @@ characters = {
 		}
 		country_leader = {
 			desc = "POLITICS_MA_JIYUAN_DESC"
-			ideology = despotism
+			ideology = neutrality
 			traits = { }
 			expire = "1999.1.1.1"
 			id = -1
@@ -85,7 +85,7 @@ characters = {
 		}
 		country_leader = {
 			desc = "POLITICS_LIU_WENHUI_DESC"
-			ideology = despotism
+			ideology = neutrality
 			traits = { }
 			expire = "1999.1.1.1"
 			id = -1
@@ -107,7 +107,7 @@ characters = {
 		}
 		country_leader = {
 			desc = "POLITICS_ZHANG_ZHIZHONG_DESC"
-			ideology = despotism
+			ideology = neutrality
 			traits = { }
 			expire = "1999.1.1.1"
 			id = -1
@@ -132,7 +132,7 @@ characters = {
 		}
 		country_leader = {
 			desc = POLITICS_LU_HAN_DESC_2
-			ideology = despotism
+			ideology = neutrality
 			traits = { }
 			expire = "1999.1.1.1"
 			id = -1
@@ -175,7 +175,7 @@ characters = {
 		}
 		country_leader = {
 			desc = "POLITICS_LONG_YUN_DESC"
-			ideology = despotism
+			ideology = neutrality
 			traits = { king_of_the_southwest indomitable_perseverance man_of_the_nation rearmament_proponent revolutionary_general }
 			expire = "1999.1.1.1"
 			id = -1
@@ -219,7 +219,7 @@ characters = {
 		}
 		country_leader = {
 			desc = "POLITICS_HE_YINGQIN_DESC"
-			ideology = despotism
+			ideology = neutrality
 			traits = { }
 			expire = "1999.1.1.1"
 			id = -1
@@ -241,7 +241,7 @@ characters = {
 		}
 		country_leader = {
 			desc = "POLITICS_XIA_WEI_DESC"
-			ideology = despotism
+			ideology = neutrality
 			traits = { }
 			expire = "1999.1.1.1"
 			id = -1
@@ -264,7 +264,7 @@ characters = {
 		}
 		country_leader = {
 			desc = POLITICS_GAO_ZONGWU_DESC
-			ideology = despotism
+			ideology = neutrality
 			traits = {
 				eager_collaborator
 				political_dancer
@@ -293,7 +293,7 @@ characters = {
 		}
 		country_leader = {
 			desc = "POLITICS_TENZIN_GYATSO_DESC"
-			ideology = despotism
+			ideology = neutrality
 			traits = { }
 			expire = "1999.1.1.1"
 			id = -1
@@ -329,7 +329,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_MIR_AHMAD_YAR_KHAN_DESC"
 			expire = "1999.1.1"
-			ideology = despotism
+			ideology = neutrality
 			traits = {}
 			id = -1
 		}
@@ -342,7 +342,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_NAWABZADA_SHAHABUDDIN_KHAN_DESC"
 			expire = "1999.1.1"
-			ideology = despotism
+			ideology = neutrality
 			traits = {}
 			id = -1
 		}
@@ -357,7 +357,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_AHMAD_BARZANI_DESC"
 			expire = "1999.1.1"
-			ideology = despotism
+			ideology = neutrality
 			traits = {
 			}
 			id = -1
@@ -379,7 +379,7 @@ characters = {
 		}
 		country_leader = {
 			desc = "POLITICS_FU_ZUOYI_DESC"
-			ideology = despotism
+			ideology = neutrality
 			traits = { }
 			expire = "1999.1.1.1"
 			id = -1
@@ -750,7 +750,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_KANWAL_SINGH_DESC"
 			expire = "1999.1.1"
-			ideology = despotism
+			ideology = neutrality
 			traits = {}
 			id = -1
 		}
@@ -780,7 +780,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_TASHI_NAMGYAL_DESC"
 			expire = "1999.1.1"
-			ideology = despotism
+			ideology = neutrality
 			traits = {}
 			id = -1
 		}
@@ -790,7 +790,7 @@ characters = {
 		portraits = { civilian = { large = "gfx/leaders/Asia_l/Portrait_PHI_Jose_Yulo.png" } }
 		country_leader = {
 			desc = "POLITICS_JOSE_YULO_DESC"
-			ideology = oligarchism
+			ideology = neutrality
 			traits = { bagong_laurelismo }
 			expire = "1999.1.1.1"
 			id = -1
@@ -802,7 +802,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_WENDELL_FERTIG_DESC"
 			expire = "2000.1.1"
-			ideology = despotism
+			ideology = neutrality
 			traits = {
 				old_man_of_the_resistance
 			}
@@ -849,7 +849,7 @@ characters = {
 		portraits = { civilian = { large = "gfx/leaders/Asia_l/Portrait_NRB_Baba_Masao.png" } }
 		country_leader = {
 			desc = "POLITICS_BABA_MASAO_DESC"
-			ideology = despotism
+			ideology = neutrality
 			expire="1989.1.1.1"
 			id=-1
 		}
@@ -864,7 +864,7 @@ characters = {
 		country_leader = {
 			expire = "1989.1.1"
 			desc = "POLITICS_SUKARNO_DESC_"
-			ideology = oligarchism
+			ideology = neutrality
 			id = -1
 		}
 	}

@@ -7,7 +7,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			id=-1
 			traits = { SIA_leader_of_the_1932_revolution }
@@ -120,7 +120,7 @@ characters={
 					}
 			}
 			country_leader={
-				ideology=socialism
+				ideology=democratic
 				traits={ JUNO_minister_of_foreign_affairs }
 			}
 			name=SIA_pridi_banomyong
@@ -320,7 +320,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=socialism
+			ideology=democratic
 			traits={ retired_officer financial_expert }
 			expire="1948.1.1.12"
 			id=-1

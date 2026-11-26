@@ -4599,7 +4599,7 @@ focus_tree = {
 
 				promote_character = {
 					character = HOL_dirk_jan_de_geer
-					ideology = conservatism
+					ideology = democratic
 				}
 				remove_ideas = HOL_weak_government
 			}
@@ -6940,7 +6940,7 @@ focus_tree = {
 				}
 				HOL_pieter_sjoerds_gerbrandy = {
 					promote_character = {
-						ideology = conservatism
+						ideology = democratic
 					}
 				}
 				retire_country_leader = yes
@@ -6978,7 +6978,7 @@ focus_tree = {
 			
 			promote_character = {
 				character = HOL_wilhelmina
-				ideology = centrism
+				ideology = neutrality
 			}
 			set_politics = { ruling_party = neutrality elections_allowed = no }
 			remove_ideas = HOL_wilhelmina

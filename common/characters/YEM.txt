@@ -7,7 +7,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			traits = { YEM_supreme_imam_trait }
 			id=-1
@@ -21,7 +21,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=liberalism
+			ideology=democratic
 			expire="1952.1.1.12"
 			id=-1
 		}

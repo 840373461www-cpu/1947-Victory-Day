@@ -21,7 +21,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				expire = "1965.1.1.1"
 				id = -1
 				traits = { AUS_under_german_pressure }
@@ -65,7 +65,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				expire = "1965.1.1.1"
 				id = -1
 			}
@@ -88,7 +88,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			expire = "1965.1.1.1"
 			id = -1
 			traits = { anti_communist }
@@ -172,7 +172,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = moderatism
+			ideology = neutrality
 			expire = "1965.1.1.1"
 			id = -1
 			traits = { popular_figurehead2 }
@@ -195,7 +195,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = socialism
+				ideology = democratic
 				expire = "1965.1.1.1"
 				id = -1
 				traits = { resolute_social_democrat }
@@ -249,7 +249,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = socialism
+				ideology = democratic
 				expire = "1965.1.1.1"
 				id = -1
 			}
@@ -265,7 +265,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = conservatism
+			ideology = democratic
 			expire = "1965.1.1.1"
 			id = -1
 			traits = { AUS_right_wing_democrat }

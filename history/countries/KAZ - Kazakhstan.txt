@@ -107,7 +107,7 @@ create_country_leader = {
 	desc = ""
 	picture = GFX_portrait_Ilyas_Zhansugurov
 	expire = "1953.3.1"
-	ideology = conservatism
+	ideology = democratic
 	traits = {
 		
 	}

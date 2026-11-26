@@ -22,7 +22,7 @@ characters = {
 		#}
 
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			traits = { warrior_code }
 			expire = "1960.1.1.1"
 			id = -1
@@ -404,7 +404,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = conservatism
+			ideology = democratic
 			traits = { generallissimo guerilla_warfare_expert }
 			expire = "1956.1.1.12"
 			id = -1

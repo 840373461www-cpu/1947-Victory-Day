@@ -26803,7 +26803,7 @@ focus_tree = {
 						add_country_leader_role = {
 							country_leader = {
 								expire = "1965.1.1"
-								ideology = despotism
+								ideology = neutrality
 								traits = {
 									anti_democrat
 									imperial_connections				
@@ -26820,7 +26820,7 @@ focus_tree = {
 					add_country_leader_role = {
 						country_leader = {
 							expire = "1965.1.1"
-							ideology = despotism
+							ideology = neutrality
 							traits = {
 								anti_democrat
 								imperial_connections				
@@ -26860,7 +26860,7 @@ focus_tree = {
 				add_country_leader_role = {
 					country_leader = {
 						expire = "1990.1.1"
-						ideology = despotism
+						ideology = neutrality
 						traits = {
 							GER_oberste_heeresleitung_trait				
 						}
@@ -29478,7 +29478,7 @@ focus_tree = {
 							desc = "POLITICS_VITTORIO_EMANUELE_III_DESC"
 							picture = "GFX_portrait_italy_vittorio_emanuele_iii"
 							expire = "1965.1.1"
-							ideology = despotism
+							ideology = neutrality
 							traits = {
 								the_soldier_king
 							}
@@ -32094,7 +32094,7 @@ focus_tree = {
 							character =  FIN_prince_wolfgang_von_hesse
 							promote_leader = yes
 							country_leader = {
-								ideology = despotism
+								ideology = neutrality
 								expire = "1965.1.1.1"
 								traits = { }
 							}
@@ -36574,7 +36574,7 @@ focus_tree = {
 							desc = "POLITICS_VITTORIO_EMANUELE_III_DESC"
 							picture = "GFX_portrait_italy_vittorio_emanuele_iii"
 							expire = "1965.1.1"
-							ideology = despotism
+							ideology = neutrality
 							traits = {
 								the_soldier_king
 							}

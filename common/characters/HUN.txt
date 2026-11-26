@@ -20,7 +20,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = oligarchism
+				ideology = neutrality
 				traits = { fascist_sympathies anti_communist }
 				expire = "1965.1.1.1"
 				id = 500
@@ -47,7 +47,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = oligarchism
+				ideology = neutrality
 				expire = "1965.1.1.1"
 				id = 500
 			}
@@ -76,7 +76,7 @@ characters = {
 			}
 
 			country_leader = {
-				ideology = oligarchism
+				ideology = neutrality
 				traits = { fascist_sympathies anti_communist HUN_the_regent }
 				expire = "1965.1.1.1"
 				id = 500
@@ -167,7 +167,7 @@ characters = {
 			}
 			
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				traits = { HUN_the_habsburg_prince }
 				expire = "1965.1.1.1"
 				id = -1
@@ -193,7 +193,7 @@ characters = {
 			}
 
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				traits = { HUN_the_habsburg_prince }
 				expire = "1965.1.1.1"
 				id = -1
@@ -241,7 +241,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = despotism
+		#	ideology = neutrality
 		#	traits = { HUN_the_old_warden }
 		#	expire = "1965.1.1.1"
 		#	id = -1
@@ -277,7 +277,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = despotism
+		#	ideology = neutrality
 		#	traits = { dislikes_germany HUN_popular_aviator }
 		#	expire = "1965.1.1.1"
 		#	id = -1
@@ -455,7 +455,7 @@ characters = {
 			}
 
 			country_leader = {
-				ideology = socialism
+				ideology = democratic
 				expire = "1965.1.1.1"
 				id = -1
 			}
@@ -476,7 +476,7 @@ characters = {
 			}
 			
 			country_leader = {
-				ideology = socialism
+				ideology = democratic
 				traits = { HUN_socialist_bulwark }
 				expire = "1965.1.1.1"
 				id = -1
@@ -496,7 +496,7 @@ characters = {
 		}
 		
 		#country_leader = {
-		#	ideology = conservatism
+		#	ideology = democratic
 		#	traits = { HUN_veteran_president }
 		#	expire = "1965.1.1.1"
 		#	id = -1
@@ -515,7 +515,7 @@ characters = {
 		}
 		
 		#country_leader = {
-		#	ideology = liberalism
+		#	ideology = democratic
 		#	traits = { HUN_christian_academic }
 		#	expire = "1965.1.1.1"
 		#	id = -1
@@ -538,7 +538,7 @@ characters = {
 		}
 		
 		#country_leader = {
-		#	ideology = liberalism
+		#	ideology = democratic
 		#	traits = { HUN_duke_of_sormland_king_of_hungarians }
 		#	expire = "1965.1.1.1"
 		#	id = -1
@@ -590,7 +590,7 @@ characters = {
 			}
 
 			#country_leader = {
-			#	ideology = despotism
+			#	ideology = neutrality
 			#	traits = { HUN_duke_and_king_of_mecklenburg }
 			#	expire = "1965.1.1"
 			#}
@@ -4008,7 +4008,7 @@ characters = {
 
 			# Can become leader after the focus wuw_HUN_the_march_on_budapest
 			#country_leader = {
-			#	ideology = despotism
+			#	ideology = neutrality
 			#	traits = { HUN_popular_among_paramilitaries }
 			#	expire = "1965.1.1.1"
 			#	id = -1

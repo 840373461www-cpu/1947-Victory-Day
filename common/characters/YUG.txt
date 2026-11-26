@@ -7,7 +7,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			id=-1
 		}
@@ -33,7 +33,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=liberalism
+			ideology=democratic
 			expire="1965.1.1.1"
 			id=-1
 		}
@@ -46,13 +46,13 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			traits={ underage_monarch }
 			expire="1965.1.1.1"
 			id=-1
 		}
 		country_leader={
-			ideology=conservatism
+			ideology=democratic
 			traits={ underage_monarch }
 			expire="1965.1.1.1"
 			id=-1

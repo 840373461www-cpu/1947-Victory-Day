@@ -34,7 +34,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = despotism
+		#	ideology = neutrality
 		#	expire = "1989.1.1.1"
 		#	id = -1
 		#}
@@ -63,7 +63,7 @@ characters = {
 		#}
 
 		#country_leader = {
-		#	ideology = japan_militarism_ideology
+		#	ideology = neutrality
 		#	traits = {}
 		#	expire = "1989.1.1.1"
 		#	id = 700
@@ -109,7 +109,7 @@ characters = {
 		#}
 
 		#country_leader = {
-		#	ideology = japan_militarism_ideology
+		#	ideology = neutrality
 		#	traits = {}
 		#	expire = "1989.1.1.1"
 		#	id = 700
@@ -259,7 +259,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = liberalism
+			ideology = democratic
 			expire = "1989.1.1.1"
 			id = -1
 			traits = { resolute_social_democrat }
@@ -279,7 +279,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = liberalism
+		#	ideology = democratic
 		#	expire = "1989.1.1.1"
 		#	id = -1
 		#}
@@ -298,7 +298,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = liberalism
+		#	ideology = democratic
 		#	expire = "1989.1.1.1"
 		#	id = -1
 		#}
@@ -317,7 +317,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = liberalism
+		#	ideology = democratic
 		#	expire = "1989.1.1.1"
 		#	id = -1
 		#}
@@ -336,7 +336,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = japan_militarism_ideology
+			ideology = neutrality
 			traits = { JAP_moderate_politician_neu }
 			expire = "1952.1.1.1"
 			id = -1
@@ -356,7 +356,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = japan_militarism_ideology
+		#	ideology = neutrality
 		#	traits = {  }
 		#	expire = "1952.1.1.1"
 		#	id = -1
@@ -376,7 +376,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = japan_militarism_ideology
+		#	ideology = neutrality
 		#	traits = {  }
 		#	expire = "1952.1.1.1"
 		#	id = -1
@@ -399,7 +399,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = japan_militarism_ideology
+		#	ideology = neutrality
 		#	traits = {  }
 		#	expire = "1952.1.1.1"
 		#	id = -1
@@ -440,7 +440,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = japan_militarism_ideology
+		#	ideology = neutrality
 		#	traits = {  }
 		#	expire = "1952.1.1.1"
 		#	id = -1
@@ -460,7 +460,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = liberalism
+		#	ideology = democratic
 		#	expire = "1989.1.1.1"
 		#	id = -1
 		#}
@@ -1539,7 +1539,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = japan_militarism_ideology
+		#	ideology = neutrality
 		#	traits = { JAP_military_prime_minister }
 		#	expire = "1952.1.1.1"
 		#	id = -1
@@ -3334,7 +3334,7 @@ characters = {
 
 			# Potential Democratic Country Leader
 			#country_leader = {
-			#	ideology = conservatism
+			#	ideology = democratic
 			#	expire = "1989.1.1.1"
 			#	id = -1
 			#}

@@ -33,7 +33,7 @@ characters={
 			}
 
 			country_leader={
-				ideology=liberalism
+				ideology=democratic
 				expire="1965.1.1.1"
 				id=-1
 			}
@@ -214,7 +214,7 @@ characters={
 			}
 			
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				expire = "1965.1.1.1"
 				id = -1
 			}
@@ -280,7 +280,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=centrism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			id=-1
 			traits = {
@@ -317,7 +317,7 @@ characters={
 				}
 			}
 			country_leader={
-				ideology=socialism
+				ideology=democratic
 				expire="1965.1.1.1"
 				id=-1
 			}
@@ -2009,7 +2009,7 @@ characters={
 			}
 		}
 		#country_leader={
-		#	ideology=conservatism
+		#	ideology=democratic
 		#	expire="1965.1.1.1"
 		#	traits = { SWE_minor_opposition_party_in_power SWE_rearnament_proponent } 
 		#	id=-1
@@ -2057,7 +2057,7 @@ characters={
 			}
 		}
 		#country_leader = {
-		#	ideology = despotism
+		#	ideology = neutrality
 		#	traits = { RAJ_heir_of_the_empire }
 		#	expire = "1965.1.1.1"
 		#	id = -1
@@ -2073,7 +2073,7 @@ characters={
 			}
 		}
 		#country_leader = {
-		#	ideology = despotism
+		#	ideology = neutrality
 		#	traits = { RAJ_khudai_khidmatgar_leader }
 		#	expire = "1965.1.1.1"
 		#	id = -1
@@ -2097,7 +2097,7 @@ characters={
 			}
 
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				traits = { RAJ_GOE_patron_of_education }
 				expire = "1965.1.1.1"
 				id = -1
@@ -2158,7 +2158,7 @@ characters={
 			}
 
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				traits = { RAJ_GOE_visionary_maharaja }
 				expire = "1965.1.1.1"
 				id = -1
@@ -2219,7 +2219,7 @@ characters={
 			}
 
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				traits = { RAJ_GOE_baluchistans_soverign }
 				expire = "1965.1.1.1"
 				id = -1
@@ -2280,7 +2280,7 @@ characters={
 			}
 
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				traits = { RAJ_GOE_the_bengal_advocate }
 				expire = "1965.1.1.1"
 				id = -1
@@ -2341,7 +2341,7 @@ characters={
 			}
 
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				traits = { RAJ_GOE_the_reformer_maharaja }
 				expire = "1965.1.1.1"
 				id = -1
@@ -2398,7 +2398,7 @@ characters={
 			}
 
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				traits = { RAJ_GOE_guardian_of_the_hills }
 				expire = "1965.1.1.1"
 				id = -1
@@ -2459,7 +2459,7 @@ characters={
 			}
 
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				traits = { RAJ_GOE_financial_strategist }
 				expire = "1965.1.1.1"
 				id = -1
@@ -2520,7 +2520,7 @@ characters={
 			}
 
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				traits = { RAJ_GOE_financial_strategist }
 				expire = "1965.1.1.1"
 				id = -1
@@ -2581,7 +2581,7 @@ characters={
 			}
 
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				traits = { RAJ_GOE_scholar_king }
 				expire = "1965.1.1.1"
 				id = -1

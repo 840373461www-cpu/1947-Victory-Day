@@ -10,7 +10,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=oligarchism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			id=-1
 		}
@@ -131,7 +131,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=conservatism
+			ideology=democratic
 			traits = { BEL_determined_prime_minister }
 			expire="1965.1.1.1"
 			id=-1

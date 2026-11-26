@@ -190,7 +190,7 @@ create_country_leader = {
 	desc = ""
 	picture = GFX_portrait_Draza_Mihailovic
 	expire = "1965.1.1"
-	ideology = conservatism
+	ideology = democratic
 	traits = {
 		#
 	}
@@ -212,7 +212,7 @@ create_country_leader = {
 	desc = ""
 	picture = GFX_portrait_Peter_Karadordevic
 	expire = "1965.1.1"
-	ideology = Despotism
+	ideology = neutrality
 	traits = {
 		#
 	}

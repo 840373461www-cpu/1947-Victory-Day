@@ -1082,7 +1082,7 @@ focus_tree = {
                     character = RAJ_abdul_ghaffar_khan
                     promote_leader = yes
                     country_leader = {
-                        ideology = despotism
+                        ideology = neutrality
                         expire = "1988.1.1.1"
                         traits = { RAJ_khudai_khidmatgar_leader } 
                     }
@@ -2267,7 +2267,7 @@ focus_tree = {
                             set_nationality = RAJ
                             remove_country_leader_role = {
                                 character = RAJ_mir_osman_ali_khan
-                                ideology = despotism
+                                ideology = neutrality
                             }
                         }
                     }
@@ -2283,7 +2283,7 @@ focus_tree = {
                             set_nationality = RAJ
                             remove_country_leader_role = {
                                 character = RAJ_chithira_thirunal_balarma_varma
-                                ideology = despotism
+                                ideology = neutrality
                             }
                         }
                     }
@@ -2299,7 +2299,7 @@ focus_tree = {
                             set_nationality = RAJ
                             remove_country_leader_role = {
                                 character = RAJ_ahmad_yar_khan
-                                ideology = despotism
+                                ideology = neutrality
                             }
                         }
                     }
@@ -2315,7 +2315,7 @@ focus_tree = {
                             set_nationality = RAJ
                             remove_country_leader_role = {
                                 character = RAJ_huseyn_shaheed_suhrawardy
-                                ideology = despotism
+                                ideology = neutrality
                             }
                         }
                     }
@@ -2331,7 +2331,7 @@ focus_tree = {
                             set_nationality = RAJ
                             remove_country_leader_role = {
                                 character = RAJ_maharaja_hari_singh
-                                ideology = despotism
+                                ideology = neutrality
                             }
                         }
                     }
@@ -2347,7 +2347,7 @@ focus_tree = {
                             set_nationality = RAJ
                             remove_country_leader_role = {
                                 character = RAJ_bodh_chandra_singh
-                                ideology = despotism
+                                ideology = neutrality
                             }
                         }
                     }
@@ -2363,7 +2363,7 @@ focus_tree = {
                             set_nationality = RAJ
                             remove_country_leader_role = {
                                 character = RAJ_umed_singh
-                                ideology = despotism
+                                ideology = neutrality
                             }
                         }
                     }
@@ -2380,7 +2380,7 @@ focus_tree = {
                             hidden_effect = {
                                 remove_country_leader_role = {
                                     character = RAJ_pratap_singh_rao_gaekwad
-                                    ideology = despotism
+                                    ideology = neutrality
                                 }
                             }
                         }
@@ -3630,7 +3630,7 @@ focus_tree = {
             #     character =  RAJ_GOE_subcontinent_chaos # optional if inside character scope
             #     promote_leader = yes
             #     country_leader = {
-            #         ideology = centrism
+            #         ideology = neutrality
             #         traits = { government_exodus } 
             #     }
             # }
@@ -3764,7 +3764,7 @@ focus_tree = {
                 add_country_leader_role = {
                     promote_leader = yes
                     country_leader = {
-                        ideology = oligarchism
+                        ideology = neutrality
                     }
                 }
             }
@@ -9650,7 +9650,7 @@ focus_tree = {
                         add_country_leader_role = {
                             promote_leader = yes
                             country_leader = {
-                                ideology = centrism
+                                ideology = neutrality
                                 traits = { father_of_pakistan } 
                             }
                         }
@@ -12683,7 +12683,7 @@ focus_tree = {
                         add_country_leader_role = {
                             promote_leader = yes
                             country_leader = {
-                                ideology = conservatism
+                                ideology = democratic
                             }
                         }
                     }
@@ -12700,7 +12700,7 @@ focus_tree = {
                         character = RAJ_subhas_chanda_bose
                         promote_leader = yes
                         country_leader={
-                            ideology=centrism
+                            ideology=neutrality
                             expire="1965.1.1.1"
                             traits = { nationalistic_freedom_fighter }
                             id=-1
@@ -12712,7 +12712,7 @@ focus_tree = {
                         character = RAJ_subhas_chanda_bose
                         promote_leader = yes
                         country_leader = {
-                            ideology = centrism
+                            ideology = neutrality
                             expire = "1965.1.1.1"
                             traits = { in_prison }
                             id = -1
@@ -13520,7 +13520,7 @@ focus_tree = {
             add_trait = {
                 character = RAJ_subhas_chanda_bose # optional if inside character scope
                 trait = netaji
-                ideology = centrism #Only required for updating country leader 
+                ideology = neutrality #Only required for updating country leader 
             }
             set_country_flag = RAJ_allow_release_states
         }
@@ -15808,7 +15808,7 @@ focus_tree = {
                     add_country_leader_role = {
                         promote_leader = yes
                         country_leader = {
-                            ideology = liberalism
+                            ideology = democratic
                             expire = "1965.1.1"
                             traits = { death } 
                         }
@@ -17466,7 +17466,7 @@ focus = {
 						character =  RAJ_freeman_freeman_thomas
 						promote_leader = yes
 						country_leader = {
-							ideology = conservatism
+							ideology = democratic
 							expire = 1965.1.1
 							traits = { seasoned_administrator staunch_imperialist_alt_consult } 
 						}
@@ -17477,7 +17477,7 @@ focus = {
 						character =  RAJ_freeman_freeman_thomas
 						promote_leader = yes
 						country_leader = {
-							ideology = conservatism
+							ideology = democratic
 							expire = 1965.1.1
 							traits = { seasoned_administrator staunch_imperialist_alt } 
 						}
@@ -17506,7 +17506,7 @@ focus = {
 						character =  RAJ_lord_linlithgow
 						promote_leader = yes
 						country_leader = {
-							ideology = conservatism
+							ideology = democratic
 							expire = 1965.1.1
 							traits = { aloof_authority_alt_consult } 
 						}
@@ -17520,7 +17520,7 @@ focus = {
 						character =  RAJ_lord_linlithgow
 						promote_leader = yes
 						country_leader = {
-							ideology = conservatism
+							ideology = democratic
 							expire = 1965.1.1
 							traits = { aloof_authority_alt belligerent_viceroy } 
 						}
@@ -17531,7 +17531,7 @@ focus = {
 						character =  RAJ_lord_linlithgow
 						promote_leader = yes
 						country_leader = {
-							ideology = conservatism
+							ideology = democratic
 							expire = 1965.1.1
 							traits = { aloof_authority_alt } 
 						}
@@ -19067,7 +19067,7 @@ focus = {
 				}
 				RAJ_lord_linlithgow = {
 					add_country_leader_trait = {
-						ideology = centrism
+						ideology = neutrality
 						trait = belligerent_viceroy
 					}
 				}
@@ -19076,7 +19076,7 @@ focus = {
 				add_country_leader_role = {
 					character =  RAJ_lord_linlithgow
 					country_leader = {
-						ideology = centrism
+						ideology = neutrality
 						expire = 1965.1.1
 						traits = { belligerent_viceroy } 
 					}
@@ -19086,7 +19086,7 @@ focus = {
 		hidden_effect = {
 			RAJ_lord_linlithgow = {
 				add_country_leader_trait = {
-					ideology = centrism
+					ideology = neutrality
 					trait = belligerent_viceroy
 				}
 				#Add trait to the democratic role too if necessary (granted by RAJ_the_integrity_of_india_act)
@@ -19095,7 +19095,7 @@ focus = {
 						has_ideology_group = democratic
 					}
 					add_country_leader_trait = {
-						ideology = conservatism
+						ideology = democratic
 						trait = belligerent_viceroy
 					}
 				}
@@ -19178,7 +19178,7 @@ focus = {
 				swap_country_leader_traits = {
 					remove = staunch_imperialist_alt
 					add = staunch_imperialist_alt_consult
-					ideology = centrism
+					ideology = neutrality
 				}
 			}
 
@@ -19190,7 +19190,7 @@ focus = {
 					swap_country_leader_traits = {
 						remove = staunch_imperialist_alt
 						add = staunch_imperialist_alt_consult
-						ideology = conservatism
+						ideology = democratic
 					}
 				}
 			}
@@ -19206,7 +19206,7 @@ focus = {
 				swap_country_leader_traits = {
 					remove = aloof_authority_alt
 					add = aloof_authority_alt_consult
-					ideology = centrism
+					ideology = neutrality
 				}
 			}
 
@@ -19218,7 +19218,7 @@ focus = {
 					swap_country_leader_traits = {
 						remove = aloof_authority_alt
 						add = aloof_authority_alt_consult
-						ideology = conservatism
+						ideology = democratic
 					}
 				}
 			}

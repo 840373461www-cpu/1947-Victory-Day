@@ -13,7 +13,7 @@ characters = {
 			}
 			
 			country_leader = {
-				ideology = oligarchism
+				ideology = neutrality
 				expire = "1965.1.1.1"
 				id = -1
 			}
@@ -32,7 +32,7 @@ characters = {
 			}
 
 			#country_leader = {
-			#	ideology = oligarchism
+			#	ideology = neutrality
 			#	expire = "1965.1.1.1"
 			#	id = -1
 			#}
@@ -93,7 +93,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = centrism
+		#	ideology = neutrality
 		#	traits = {
 		#		
 		#	}
@@ -116,7 +116,7 @@ characters = {
 			}
 			
 			country_leader = {
-				ideology = oligarchism
+				ideology = neutrality
 				expire = "1965.1.1.1"
 				id = -1
 			}
@@ -133,7 +133,7 @@ characters = {
 				}
 			}
 			#country_leader = {
-			#	ideology = oligarchism
+			#	ideology = neutrality
 			# traits = {
 			# 	TAOG_liberal_colonial_leader
 			#}
@@ -162,7 +162,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = oligarchism
+			ideology = neutrality
 			traits = {
 				INS_staunch_imperialist
 			}
@@ -171,7 +171,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = conservatism
+			ideology = democratic
 			traits = {
 				INS_staunch_imperialist
 			}
@@ -272,7 +272,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = moderatism
+				ideology = neutrality
 				traits = {
 					
 				}
@@ -292,7 +292,7 @@ characters = {
 				}
 			}
 			#country_leader = {
-			#	ideology = moderatism
+			#	ideology = neutrality
 			#	traits = {
 			#		
 			#	}
@@ -2844,7 +2844,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			traits = {
 				INS_lord_of_the_nine_kingdoms
 			}
@@ -2891,7 +2891,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			traits = {
 				INS_sultan_in_the_hills
 			}
@@ -2900,7 +2900,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = liberalism
+			ideology = democratic
 			traits = {
 				INS_sultan_in_the_hills
 			}
@@ -2947,7 +2947,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			traits = {
 				INS_sultan_of_the_kapuas_mouth
 			}
@@ -2994,7 +2994,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			traits = {
 				INS_heir_to_the_rooster_of_the_east
 			}
@@ -3041,7 +3041,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			traits = {
 				INS_kolano_of_the_spice_sea
 			}
@@ -3088,7 +3088,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			traits = {
 				INS_the_king_who_gave_his_crown
 			}

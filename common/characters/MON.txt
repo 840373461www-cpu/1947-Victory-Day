@@ -20,7 +20,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=liberalism
+			ideology=democratic
 			traits={ silent_workhorse dealbroker }
 			expire="1945.1.1.12"
 			id=-1
@@ -47,7 +47,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=oligarchism
+			ideology=neutrality
 			traits={ armaments_organizer }
 			expire="1948.1.1.12"
 			id=-1

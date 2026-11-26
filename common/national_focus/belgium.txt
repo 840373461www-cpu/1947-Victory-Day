@@ -2390,7 +2390,7 @@ focus_tree = {
 				    character = BEL_paul_emile_janson
 				    promote_leader = yes
 				    country_leader = {
-				        ideology = conservatism
+				        ideology = democratic
 				        expire = "1965.1.1.1"
 				        traits = { BEL_royal_appointee }
 				    }
@@ -4346,7 +4346,7 @@ focus = {
 			    character = BEL_hubert_pierlot
 			    promote_leader = yes
 			    country_leader = {
-			        ideology = conservatism
+			        ideology = democratic
 			        expire = "1965.1.1.1"
 			        traits = { BEL_determined_prime_minister }
 			    }
@@ -6456,13 +6456,13 @@ focus = {
 		completion_reward = {
 			promote_character = {
 			 	character = BEL_king_leopold_iii 
-			 	ideology = despotism 
+			 	ideology = neutrality 
 			}
 
 			BEL_king_leopold_iii = {
 				add_trait = {
 				 trait = BEL_leopold_prisoner_king
-				 ideology = despotism
+				 ideology = neutrality
 				}
 			}
 
@@ -6674,7 +6674,7 @@ focus = {
 					character = BEL_charles_count_of_flanders_person
 					promote_leader = yes
 					country_leader = {
-						ideology = conservatism
+						ideology = democratic
 						expire = 1965.1.1.1
 						traits = { BEL_charles_king_of_belgians} 
 					}
@@ -6687,7 +6687,7 @@ focus = {
 					character = BEL_charles_count_of_flanders_person
 					promote_leader = yes
 					country_leader = {
-						ideology = conservatism
+						ideology = democratic
 						expire = 1965.1.1.1
 						traits = { BEL_royal_regent } 
 					}
@@ -6726,7 +6726,7 @@ focus = {
 				character = BEL_king_leopold_iii
 				promote_leader = yes
 				country_leader = {
-					ideology = conservatism
+					ideology = democratic
 					expire = 1965.1.1.1
 					traits = { BEL_leopold_unknown_sympathies } 
 				}

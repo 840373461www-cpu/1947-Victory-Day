@@ -11,7 +11,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = liberalism
+				ideology = democratic
 				traits = { JUNO_unpopular_economist }
 				expire = "1965.1.1.1"
 				id = -1
@@ -30,7 +30,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				expire = "1965.1.1.1"
 				id = -1
 			}
@@ -110,7 +110,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = socialism
+			ideology = democratic
 			traits = { ideological_crusader }
 			expire = "1944.1.1.12"
 			id = -1
@@ -439,7 +439,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = centrism
+				ideology = neutrality
 				traits = { JUNO_military_socialist }
 				expire = "1965.1.1.1"
 				id = -1

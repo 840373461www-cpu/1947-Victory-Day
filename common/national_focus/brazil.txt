@@ -262,7 +262,7 @@ focus_tree = {
 				BRA_getulio_vargas = { 
 					add_country_leader_role = {
 						country_leader = {
-							ideology = despotism
+							ideology = neutrality
 							expire = "1965.1.1.1"
 							traits = {
 								BRA_authoritarian_populist
@@ -786,7 +786,7 @@ focus_tree = {
 			BRA_eurico_gaspar_dutra = {
 				add_country_leader_role = {
 					country_leader = {
-						ideology = moderatism
+						ideology = neutrality
 						expire = "1965.1.1.1"
 						traits = { war_industrialist }
 					}
@@ -4654,7 +4654,7 @@ focus_tree = {
 				BRA_armando_de_sales_oliveira = {
 					add_country_leader_role = {
 						country_leader = {
-							ideology = liberalism
+							ideology = democratic
 							expire = "1965.1.1.1"
 							traits = { democratic_reformer }
 						}
@@ -6956,7 +6956,7 @@ focus_tree = {
 			    character = BRA_arlindo_veiga_dos_santos
 			    promote_leader = yes
 			    country_leader = {
-			        ideology = conservatism
+			        ideology = democratic
 			        expire = "1965.1.1.1"
 			        traits = { staunch_monarchist }
 			    }
@@ -7242,7 +7242,7 @@ focus_tree = {
 				BRA_pedro_henrique = {
 					add_country_leader_role = {
 						country_leader = {
-							ideology = despotism
+							ideology = neutrality
 							expire = "1965.1.1.1"
 							traits = { BRA_politically_educated }
 						}
@@ -7259,7 +7259,7 @@ focus_tree = {
 				BRA_pedro_de_alcantara = {
 					add_country_leader_role = {
 						country_leader = {
-							ideology = despotism
+							ideology = neutrality
 							expire = "1965.1.1.1"
 							traits = { BRA_the_white_dove }
 						}
@@ -7760,7 +7760,7 @@ focus_tree = {
 		completion_reward = {
 			add_country_leader_trait = { 
 				#character = BRA_getulio_vargas
-				#ideology = despotism
+				#ideology = neutrality
 				trait = BRA_sugar_king
 			}
 			ETH_add_random_civ_factory_effect = yes
@@ -7787,7 +7787,7 @@ focus_tree = {
 		completion_reward = {
 			add_country_leader_trait = { 
 				#character = BRA_getulio_vargas
-				#ideology = despotism
+				#ideology = neutrality
 				trait = BRA_father_of_the_poor 
 			}
 			every_owned_state = {

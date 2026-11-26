@@ -10304,7 +10304,7 @@ focus_tree = {
 				promote_leader = yes 
 				add_country_leader_role = {
 					country_leader = {
-						ideology = despotism
+						ideology = neutrality
 						expire = "1965.1.1.1"
 						traits = {
 							supreme_leader

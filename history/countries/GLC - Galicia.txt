@@ -85,7 +85,7 @@ create_country_leader = {
 	name = "Alfonso Daniel Castelao"
 	picture = GFX_portrait_Alfonso_Daniel_Castelao
 	expire = "1965.1.1"
-	ideology = liberalism
+	ideology = democratic
 }
 
 create_country_leader = {
@@ -99,5 +99,5 @@ create_country_leader = {
 	name = "Santiago Casares Quiroga"
 	picture = GFX_portrait_Santiago_Casares_Quiroga
 	expire = "1965.1.1"
-	ideology = centrism
+	ideology = neutrality
 }

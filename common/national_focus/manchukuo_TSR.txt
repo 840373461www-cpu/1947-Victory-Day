@@ -4357,7 +4357,7 @@ focus_tree = {
 			add_trait = {
 				character = MAN_aisin_gioro_puyi
 				trait = MAN_figurehead_emperor
-				ideology = despotism
+				ideology = neutrality
 			}
 
 		}

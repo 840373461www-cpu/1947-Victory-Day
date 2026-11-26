@@ -301,7 +301,7 @@ DEN_socialdemokratiet_takes_over = {
 				add_country_leader_role = {
 					promote_leader = yes
 					country_leader = {
-						ideology = socialism
+						ideology = democratic
 						expire = "1965.1.1.1"
 						traits = { DEN_socialdemokrat }
 					}
@@ -319,7 +319,7 @@ DEN_socialdemokratiet_takes_over = {
 				add_country_leader_role = {
 					promote_leader = yes
 					country_leader = {
-						ideology = socialism
+						ideology = democratic
 						expire = "1965.1.1.1"
 						traits = { DEN_socialdemokrat }
 					}
@@ -345,7 +345,7 @@ DEN_socialdemokratiet_takes_over = {
 				add_country_leader_role = {
 					promote_leader = yes
 					country_leader = {
-						ideology = socialism
+						ideology = democratic
 						expire = "1965.1.1.1"
 						traits = { DEN_socialdemokrat }
 					}
@@ -363,7 +363,7 @@ DEN_socialdemokratiet_takes_over = {
 				add_country_leader_role = {
 					promote_leader = yes
 					country_leader = {
-						ideology = socialism
+						ideology = democratic
 						expire = "1965.1.1.1"
 						traits = { DEN_socialdemokrat }
 					}
@@ -388,7 +388,7 @@ DEN_venstre_takes_over = {
 			add_country_leader_role = {
 				promote_leader = yes
 				country_leader = {
-					ideology = liberalism
+					ideology = democratic
 					traits = { DEN_venstre }
 					expire = "1965.1.1.1"
 				}
@@ -409,7 +409,7 @@ DEN_venstre_takes_over = {
 			add_country_leader_role = {
 				promote_leader = yes
 				country_leader = {
-					ideology = liberalism
+					ideology = democratic
 					traits = { DEN_venstre }
 					expire = "1965.1.1.1"
 				}
@@ -446,7 +446,7 @@ DEN_konservative_takes_over = {
 			add_country_leader_role = {
 				promote_leader = yes
 				country_leader = {
-					ideology = conservatism
+					ideology = democratic
 					traits = { DEN_konservativ }
 					expire = "1965.1.1.1"
 				}
@@ -467,7 +467,7 @@ DEN_konservative_takes_over = {
 			add_country_leader_role = {
 				promote_leader = yes
 				country_leader = {
-					ideology = conservatism
+					ideology = democratic
 					traits = { DEN_konservativ }
 					expire = "1965.1.1.1"
 				}
@@ -519,7 +519,7 @@ DEN_erik_scavenius_takes_over = {
 			add_country_leader_role = {
 				promote_leader = yes
 				country_leader = {
-					ideology = liberalism
+					ideology = democratic
 					traits = { DEN_venstre }
 					expire = "1965.1.1.1"
 				}
@@ -540,7 +540,7 @@ DEN_erik_scavenius_takes_over = {
 			add_country_leader_role = {
 				promote_leader = yes
 				country_leader = {
-					ideology = liberalism
+					ideology = democratic
 					traits = { DEN_venstre }
 					expire = "1965.1.1.1"
 				}
@@ -567,7 +567,7 @@ DEN_the_king_takes_over = {
 				add_country_leader_role = {
 					promote_leader = yes
 					country_leader = {
-						ideology = despotism
+						ideology = neutrality
 						expire = "1965.1.1.1"
 						traits = { DEN_the_king }
 					}
@@ -584,7 +584,7 @@ DEN_the_king_takes_over = {
 				add_country_leader_role = {
 					promote_leader = yes
 					country_leader = {
-						ideology = despotism
+						ideology = neutrality
 						expire = "1965.1.1.1"
 						traits = { DEN_the_king }
 					}
@@ -608,7 +608,7 @@ DEN_the_king_takes_over = {
 				add_country_leader_role = {
 					promote_leader = yes
 					country_leader = {
-						ideology = despotism
+						ideology = neutrality
 						expire = "1965.1.1.1"
 						traits = { DEN_the_king }
 					}
@@ -626,7 +626,7 @@ DEN_the_king_takes_over = {
 				add_country_leader_role = {
 					promote_leader = yes
 					country_leader = {
-						ideology = despotism
+						ideology = neutrality
 						expire = "1965.1.1.1"
 						traits = { DEN_the_king }
 					}
@@ -645,7 +645,7 @@ DEN_freedom_council_takes_over = {
 	}
 	promote_character = {
 		character = DEN_freedom_council
-		ideology = centrism
+		ideology = neutrality
 	}
 }
 
@@ -666,7 +666,7 @@ DEN_remove_democratic_leader = {
 		}
 		DEN_thorvald_stauning  = {
 			remove_country_leader_role = {
-			ideology = socialism
+			ideology = democratic
 			}
 		}
 	}
@@ -679,7 +679,7 @@ DEN_remove_democratic_leader = {
 		}
 		remove_country_leader_role = {
 			character = DEN_vilhelm_buhl
-			ideology = socialism
+			ideology = democratic
 		}
 	}
 	else_if = {
@@ -691,7 +691,7 @@ DEN_remove_democratic_leader = {
 		}
 		remove_country_leader_role = {
 			character = DEN_knud_kristensen
-			ideology = liberalism
+			ideology = democratic
 		}
 	}
 	else_if = {
@@ -703,7 +703,7 @@ DEN_remove_democratic_leader = {
 		}
 		remove_country_leader_role = {
 			character = DEN_christmas_moller
-			ideology = conservatism
+			ideology = democratic
 		}
 	}
 }
@@ -718,7 +718,7 @@ DEN_remove_neutral_leader = {
 		}
 		DEN_knud_bach  = {
 			remove_country_leader_role = {
-				ideology = oligarchism
+				ideology = neutrality
 			}
 		}
 	}
@@ -731,7 +731,7 @@ DEN_remove_neutral_leader = {
 		}
 		DEN_knud_bach_2  = {
 			remove_country_leader_role = {
-				ideology = oligarchism
+				ideology = neutrality
 			}
 		}
 	}
@@ -744,7 +744,7 @@ DEN_remove_neutral_leader = {
 		}
 		DEN_knud_bach_3  = {
 			remove_country_leader_role = {
-				ideology = oligarchism
+				ideology = neutrality
 			}
 		}
 	}
@@ -757,7 +757,7 @@ DEN_remove_neutral_leader = {
 		}
 		remove_country_leader_role = {
 			character = DEN_freedom_council
-			ideology = centrism
+			ideology = neutrality
 		}
 	}
 }
@@ -4039,7 +4039,7 @@ DEN_create_the_plenipotentiary = { #This is set up in an event and will create a
 			create_country_leader = {
 				picture = GFX_portrait_Europe_Generic_1
 				expire = "1965.1.1"
-				ideology = despotism
+				ideology = neutrality
 				traits = {
 					DEN_plenipotentiary
 				}	
@@ -4057,7 +4057,7 @@ DEN_create_the_plenipotentiary = { #This is set up in an event and will create a
 			create_country_leader = {
 				picture = GFX_portrait_Europe_Generic_1
 				expire = "1965.1.1"
-				ideology = conservatism
+				ideology = democratic
 				traits = {
 					DEN_plenipotentiary
 				}	

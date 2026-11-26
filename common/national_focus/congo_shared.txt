@@ -9895,7 +9895,7 @@
 						character =  COG_pedro_vii_alfonso
 						promote_leader = yes
 						country_leader = {
-							ideology = despotism
+							ideology = neutrality
 							expire = "1969.1.1.1"
 							traits = { manikongo_of_kongo } 
 						}

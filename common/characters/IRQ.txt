@@ -15,7 +15,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				expire = "1965.1.1.1"
 				traits = {
 					IRQ_bismarck_of_the_arabs
@@ -34,7 +34,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				expire = "1965.1.1.1"
 				id = -1
 			}
@@ -54,7 +54,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				expire = "1965.1.1.1"
 				id = -1
 			}
@@ -97,7 +97,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				expire = "1965.1.1.1"
 				id = -1
 			}
@@ -117,7 +117,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				expire = "1949.1.1.12"
 				id = -1
 			}
@@ -161,7 +161,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				expire = "1949.1.1.12"
 				id = -1
 			}
@@ -178,7 +178,7 @@ characters = {
 		}
 
 		#country_leader = {
-		#	ideology = despotism
+		#	ideology = neutrality
 		#	expire = "1965.1.1.1"
 		#	id = -1
 		#}
@@ -233,7 +233,7 @@ characters = {
 			}
 		}
 		#country_leader = {
-		#	ideology = despotism
+		#	ideology = neutrality
 		#	expire = "1965.1.1.1"
 		#	id = -1
 		#}
@@ -440,7 +440,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = conservatism
+				ideology = democratic
 				traits = { IRQ_pro_western_iraqi_nationalist }
 				expire = "1949.1.1.12"
 				id = -1
@@ -458,7 +458,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = conservatism
+				ideology = democratic
 				expire = "1949.1.1.12"
 				id = -1
 			}
@@ -537,7 +537,7 @@ characters = {
 			}
 		}
 		country_leader={
-			ideology=conservatism
+			ideology=democratic
 			expire="1949.1.1.12"
 			id=-1
 		}

@@ -7,7 +7,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=liberalism
+			ideology=democratic
 			expire="1965.1.1.1"
 			id=-1
 		}
@@ -47,7 +47,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=moderatism
+			ideology=neutrality
 			traits={ compassionate_gentleman }
 			expire="1948.1.1.12"
 			id=-1
@@ -61,7 +61,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=liberalism
+			ideology=democratic
 			expire="1965.1.1.1"
 			id=-1
 		}

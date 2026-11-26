@@ -24,7 +24,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=socialism
+			ideology=democratic
 			traits={ stout_defender }
 			expire="1965.1.1.1"
 			id=-1
@@ -39,7 +39,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=centrism
+			ideology=neutrality
 			traits={ editor eager_collaborator }
 			expire="1949.1.1.12"
 			id=-1
@@ -1450,7 +1450,7 @@ characters={
 			}
 		}
 		country_leader = {
-			ideology = centrism
+			ideology = neutrality
 			traits = { editor monarchist_media_mogul }
 			expire = "1949.1.1.12"
 			id = -1

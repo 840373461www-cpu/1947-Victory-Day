@@ -10,7 +10,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = despotism
+			ideology = neutrality
 			traits = { king_of_luang_prabang }
 			expire = "1960.1.1.1"
 			id = -1
@@ -38,7 +38,7 @@ characters = {
 			
 		}
 		country_leader = {
-			ideology = conservatism
+			ideology = democratic
 			traits = { champion_of_the_lao_issara }
 			expire = "1960.1.1.1"
 			id = -1

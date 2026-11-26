@@ -9,7 +9,7 @@ characters={
 
 		}
 		country_leader = {
-			ideology = liberalism
+			ideology = democratic
 			traits = { ICE_hot_tempered_reformer }
 			expire = "1965.1.1"
 			id = -1
@@ -186,7 +186,7 @@ characters={
 
 		}
 		country_leader = {
-			ideology = conservatism
+			ideology = democratic
 			traits = { ICE_transportation_enthusiast }
 			expire = "1965.1.1"
 			id = -1

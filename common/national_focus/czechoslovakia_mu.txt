@@ -5514,7 +5514,7 @@ focus_tree = {
 					}
 					remove_country_leader_role = { #You're not invite to our new cool club
     					character = CZE_edvard_benesh
-    					ideology = conservatism
+    					ideology = democratic
 					}
 				}
 			}

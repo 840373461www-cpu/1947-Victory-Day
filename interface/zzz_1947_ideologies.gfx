@@ -84,4 +84,28 @@ spriteTypes = {
 		texturefile = "gfx/interface/ideologies/marxism_leninism_group.dds"
 	}
 
+
+
+
+
+
+
+
+	spriteType = {
+		name = "GFX_ideology_conservative_liberal_group"
+		texturefile = "gfx/interface/ideologies/conservative_liberal_group.dds"
+	}
+
+	spriteType = {
+		name = "GFX_ideology_social_nationalism_group"
+		texturefile = "gfx/interface/ideologies/social_nationalism_group.dds"
+	}
+	spriteType = {
+		name = "GFX_ideology_neutrality_group"
+		texturefile = "gfx/interface/ideologies/social_nationalism_group.dds"
+	}
+	spriteType = {
+		name = "GFX_ideology_democratic_group"
+		texturefile = "gfx/interface/ideologies/conservative_liberal_group.dds"
+	}
 }

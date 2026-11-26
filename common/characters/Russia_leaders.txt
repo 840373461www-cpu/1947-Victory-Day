@@ -36,7 +36,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_VALIDI_TUGAN_DESC"
 			expire = "1999.1.1"
-			ideology = despotism
+			ideology = neutrality
 			traits = { }
 			id = -1
 		}
@@ -55,7 +55,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_MIKHAIL_ANTIPIN_DESC"
 			expire = "1999.1.1.1"
-			ideology = despotism
+			ideology = neutrality
 			traits = { the_militant_shepherd }
 			id = -1
 		}
@@ -102,7 +102,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_NIKOLAI_VOZNESENSKY_DESC"
 			expire = "1999.1.1"
-			ideology = socialism
+			ideology = democratic
 			traits = { controversial_populist }
 			id = -1
 		}
@@ -120,7 +120,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_VLADIMIR_KIRPICHNIKOV_DESC"
 			expire = "1999.1.1"
-			ideology = despotism
+			ideology = neutrality
 		}
 		field_marshal = {
 			traits = { infantry_officer politically_connected }
@@ -172,7 +172,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_ANDREY_VLASOV_DESC"
 			expire = "1999.1.1"
-			ideology = despotism
+			ideology = neutrality
 			traits = { }
 			id = -1
 		}
@@ -214,7 +214,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_ABDULLA_ALIS_DESC"
 			expire = "1999.1.1.1"
-			ideology = oligarchism
+			ideology = neutrality
 			id = -1
 		}
 	}
@@ -232,7 +232,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_VASILY_IVANOV_DESC"
 			expire = "1999.1.1"
-			ideology = oligarchism
+			ideology = neutrality
 			traits = { }
 			id = -1
 		}
@@ -263,14 +263,14 @@ characters = {
 		}
 		country_leader = {
 			desc = "POLITICS_TSAR_VLADIMIR_DESC"
-			ideology = despotism
+			ideology = neutrality
 			traits = { the_rightful_heir }
 			expire = "1999.1.1.1"
 			id = -1
 		}
 		country_leader = {
 			desc = "POLITICS_TSAR_VLADIMIR_DESC"
-			ideology = liberalism
+			ideology = democratic
 			traits = { the_rightful_heir }
 			expire = "1999.1.1.1"
 			id = -1
@@ -325,7 +325,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_TROFIM_LYSENKO_DESC"
 			expire = "1999.1.1"
-			ideology = despotism
+			ideology = neutrality
 			id = -1
 		}
 	}
@@ -353,7 +353,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_JANIS_MENDRIKS_DESC"
 			expire = "1999.1.1"
-			ideology = despotism
+			ideology = neutrality
 			id = -1
 		}
 	}
@@ -385,7 +385,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_DMITRY_KARBYSHEV_DESC"
 			expire = "1999.1.1"
-			ideology = despotism
+			ideology = neutrality
 			traits = { the_caged_general }
 			id = -1
 		}
@@ -413,7 +413,7 @@ characters = {
 			desc = "POLITICS_KONSTANTIN_ROKOSSOVSKY_DESC"
 			traits = { the_lion_of_siberia }
 			expire = "1999.1.1"
-			ideology = despotism
+			ideology = neutrality
 			id = -1
 		}
 		field_marshal = {
@@ -480,7 +480,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_JABA_IOSELIANI_DESC"
 			expire = "1999.1.1"
-			ideology = despotism
+			ideology = neutrality
 			id = -1
 		}
 		field_marshal = {
@@ -503,7 +503,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_YEVGENY_DRAGUNOV_DESC"
 			expire = "1999.1.1.1"
-			ideology = liberalism
+			ideology = democratic
 			traits = { the_merchant_of_death }
 			id = -1
 		}
@@ -517,7 +517,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_IVAN_ZAVOLOKO_DESC"
 			expire = "1999.1.1"
-			ideology = despotism
+			ideology = neutrality
 			traits = { }
 			id = -1
 		}
@@ -535,7 +535,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_RURIK_II_DESC"
 			expire = "1999.1.1"
-			ideology = despotism
+			ideology = neutrality
 			traits = {  }
 			id = -1
 		}
@@ -562,7 +562,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_NIKOLAI_ANDREEV_DESC"
 			expire = "1999.1.1"
-			ideology = despotism
+			ideology = neutrality
 			id = -1
 		}
 		country_leader = {
@@ -574,7 +574,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_NIKOLAI_ANDREEV_DESC"
 			expire = "1999.1.1"
-			ideology = conservatism
+			ideology = democratic
 			id = -1
 		}
 		country_leader = {
@@ -605,7 +605,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_ALEXANDER_POKRYSHKIN_DESC"
 			expire = "1999.1.1"
-			ideology = oligarchism
+			ideology = neutrality
 			traits = { the_siberian_falcon }
 			id = -1
 		}
@@ -630,7 +630,7 @@ characters = {
 		}
 		country_leader = {
 			desc = "POLITICS_NO_AUTHORITY_SIBERIA_DESC"
-			ideology = anarchism
+			ideology = neutrality
 			expire = "1999.1.1.1"
 			id = -1
 		}
@@ -679,7 +679,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_BORIS_PASTERNAK_DESC"
 			expire = "1999.1.1"
-			ideology = conservatism
+			ideology = democratic
 			traits = { }
 			id = -1
 		}
@@ -722,7 +722,7 @@ characters = {
 		}
 		country_leader = {
 			desc = "POLITICS_TSAR_MIKHAIL_DESC"
-			ideology = despotism
+			ideology = neutrality
 			traits = { the_reluctant_tsar }
 			expire = "1999.1.1.1"
 			id = -1
@@ -798,7 +798,7 @@ characters = {
 		}
 		country_leader = {
 			desc = "POLITICS_NO_AUTHORITY_SIBERIA_DESC"
-			ideology = anarchism
+			ideology = neutrality
 			expire = "1999.1.1.1"
 			id = -1
 		}
@@ -823,7 +823,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_GEORGIY_BASHARIN_DESC"
 			expire = "1999.1.1.1"
-			ideology = liberalism
+			ideology = democratic
 			id = -1
 		}
 	}

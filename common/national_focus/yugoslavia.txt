@@ -2649,8 +2649,8 @@ focus_tree = {
 		completion_reward = {
 			retire_country_leader = yes
 			YUG_peter_ii = {
-				promote_character = {ideology = despotism }
-				promote_character = {ideology = conservatism }
+				promote_character = {ideology = neutrality }
+				promote_character = {ideology = democratic }
 			}
 			if = {
 				limit = {

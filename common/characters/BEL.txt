@@ -44,7 +44,7 @@ characters={
 				}
 			}
 #			country_leader={
-#				ideology=conservatism
+#				ideology=democratic
 #				expire=1965.1.1.1
 #				id = -1
 #				traits={ BEL_determined_prime_minister }
@@ -85,7 +85,7 @@ characters={
 				}
 			}
 			country_leader={
-				ideology=conservatism
+				ideology=democratic
 				expire=1965.1.1.1
 				id=-1
 			}
@@ -105,7 +105,7 @@ characters={
 				}
 			}
 			country_leader={
-				ideology = conservatism
+				ideology = democratic
 				expire = 1965.1.1.1
 				id = -1
 				traits={ BEL_corrupt_old_guard }
@@ -149,7 +149,7 @@ characters={
 			}
 
 #			country_leader = {
-#				ideology = conservatism
+#				ideology = democratic
 #				expire = 1965.1.1.1
 #				id = -1
 #				traits={ BEL_royal_appointee }
@@ -171,7 +171,7 @@ characters={
 				}
 			}
 #			country_leader = {
-#				ideology = socialism
+#				ideology = democratic
 #				expire = 1965.1.1.1
 #				id = -1
 #				traits={ BEL_diplomatic_titan }
@@ -280,7 +280,7 @@ characters={
 				}
 			}
 			#country_leader = {
-			#	ideology = socialism
+			#	ideology = democratic
 			#	expire = 1965.1.1.1
 			#	id = -1
 			#	traits={ BEL_man_with_a_plan_leader }
@@ -319,7 +319,7 @@ characters={
 				}
 			}
 			country_leader = {
-				ideology = despotism
+				ideology = neutrality
 				expire = 1965.1.1.1
 				id = -1
 			}
@@ -353,7 +353,7 @@ characters={
 				}
 			}
 #			country_leader = {
-#				ideology = despotism
+#				ideology = neutrality
 #				expire = 1965.1.1.1
 #				id = -1
 #				traits = { BEL_royal_regent }
@@ -1683,7 +1683,7 @@ characters={
 				}
 			}
 			country_leader={
-				ideology=centrism
+				ideology=neutrality
 				traits={ financial_expert }
 				expire=1945.1.1.12
 				id=-1

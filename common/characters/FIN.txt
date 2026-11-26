@@ -18,7 +18,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = moderatism #National Coalition Party
+			ideology = neutrality #National Coalition Party
 			expire = "1965.1.1.1"
 			id = -1
 			traits = { member_of_the_suojeluskunta conservative_nationalist personal_agenda_svinhufvud }
@@ -33,7 +33,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = centrism #Agrarian League
+			ideology = neutrality #Agrarian League
 			expire = "1965.1.1.1"
 			id = -1
 			traits = { anti_communist backed_by_political_coalition personal_agenda_kallio }
@@ -97,7 +97,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = oligarchism # no party
+			ideology = neutrality # no party
 			expire = "1965.1.1.1"
 			id = -1
 			traits = { sotamarsalkka personal_agenda_mannerheim }
@@ -1510,7 +1510,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = centrism #National Progressive Party
+			ideology = neutrality #National Progressive Party
 			expire = "1965.1.1.1"
 			id = -1
 			traits = { white_liberal_leader personal_agenda_ryti }
@@ -1926,7 +1926,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = socialism # SDP
+				ideology = democratic # SDP
 				expire = "1965.1.1.1"
 				id = -1
 				traits = { pragmatic_socialist personal_agenda_tanner }
@@ -1963,7 +1963,7 @@ characters = {
 				}
 			}
 			country_leader = {
-				ideology = socialism # SDP
+				ideology = democratic # SDP
 				expire = "1965.1.1.1"
 				id = -1
 				traits = { appeaser }

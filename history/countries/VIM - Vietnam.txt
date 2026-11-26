@@ -111,13 +111,13 @@ create_country_leader = {
 	name = "吴廷琰"
 	picture = GFX_portrait_Ngo_Đinh_Diem
 	expire = "1953.3.1"
-	ideology = conservatism
+	ideology = democratic
 }
 create_country_leader = {
 	name = "阮祥三"
 	picture = GFX_portrait_Nguyen_Tuong_Tam
 	expire = "1953.3.1"
-	ideology = moderatism
+	ideology = neutrality
 }
 
 

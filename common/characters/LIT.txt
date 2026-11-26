@@ -7,7 +7,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=oligarchism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			id=-1
 		}
@@ -21,7 +21,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			expire="1928.1.1.1" #dead at game start
 			id=-1
 			traits = {  }
@@ -36,7 +36,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			id=-1
 			traits = {
@@ -260,7 +260,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=socialism
+			ideology=democratic
 			expire="1965.1.1.1"
 			id=-1
 			traits = { democratic_crusader }
@@ -323,7 +323,7 @@ characters={
 		}
 
 		country_leader={
-			ideology=oligarchism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			id=-1
 			traits = {  }
@@ -338,7 +338,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=liberalism
+			ideology=democratic
 			traits={ war_industrialist reluctant_interventionist }
 			expire="1942.1.1.12"
 			id=-1

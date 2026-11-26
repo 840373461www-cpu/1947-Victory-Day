@@ -391,7 +391,7 @@ focus_tree = {
 					character = MEX_plutarco_calles
 					country_leader = {
 						expire = "1965.1.1"
-						ideology = despotism
+						ideology = neutrality
 						traits = {
 							el_jefe_maximo
 						}
@@ -419,7 +419,7 @@ focus_tree = {
 					character = MEX_plutarco_calles
 					country_leader = {
 						expire = "1965.1.1"
-						ideology = despotism
+						ideology = neutrality
 						traits = {
 							el_jefe_maximo
 						}
@@ -2375,7 +2375,7 @@ focus_tree = {
 					character = MEX_lazaro_cardenas
 					country_leader = {
 						expire = "1965.1.1"
-						ideology = socialism
+						ideology = democratic
 						traits = {
 							refounder_of_mexico
 						}	
@@ -2385,7 +2385,7 @@ focus_tree = {
 				add_country_leader_role = {
 					character = MEX_plutarco_calles
 					country_leader = {
-						ideology = despotism
+						ideology = neutrality
 						traits = {
 							el_jefe_maximo
 						}
@@ -3078,7 +3078,7 @@ focus_tree = {
 				character = MEX_luis_maria_martinez
 				country_leader = {
 					expire = "1965.1.1"
-					ideology = socialism
+					ideology = democratic
 					traits = {
 						primate_of_mexico
 					}

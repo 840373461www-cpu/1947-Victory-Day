@@ -2519,7 +2519,7 @@ focus_tree = {
 				add_country_leader_role = {
 					character = "POL_walery_slawek"
 					country_leader = {
-						ideology=oligarchism
+						ideology=neutrality
 						traits = { left_sanationist_minister }
 						expire="1965.1.1.1"
 					}
@@ -2726,7 +2726,7 @@ focus_tree = {
 				add_country_leader_role = {
 					character = "POL_edward_rydzsmigly"
 					country_leader = {
-						ideology=oligarchism
+						ideology=neutrality
 						traits = { sanation_militarist }
 						expire="1965.1.1.1"
 					}
@@ -8870,7 +8870,7 @@ focus_tree = {
 					desc = "POLITICS_MICHAEL_I_DESC"
 					picture = GFX_portrait_Michał_II
 					expire = "1965.1.1"
-					ideology = despotism
+					ideology = neutrality
 					traits = {
 					}
 				}

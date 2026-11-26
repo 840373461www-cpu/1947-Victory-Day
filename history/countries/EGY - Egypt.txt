@@ -98,7 +98,7 @@ create_country_leader = {
 	name = "Muhammad Naguib"
 	desc = ""
 	picture = GFX_portrait_Muhammad_Naguib
-	ideology = liberalism
+	ideology = democratic
 	traits = {
 		#
 	}
@@ -118,7 +118,7 @@ create_country_leader = {
 	name = "Farouk Muhammad Ali"
 	desc = ""
 	picture = "GFX_portrait_egy_faud_i"
-	ideology = despotism
+	ideology = neutrality
 	traits = {
 		#
 	}

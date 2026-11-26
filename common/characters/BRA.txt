@@ -8,12 +8,12 @@ characters={
 		}
 		# Vanilla - Needs DLC checks
 		#country_leader={
-		#	ideology=despotism
+		#	ideology=neutrality
 		#	expire="1965.1.1.1"
 		#	id=-1
 		#}
 		country_leader = {
-			ideology = populism
+			ideology = democratic
 			expire = "1965.1.1"
 			id=-1
 			traits = {
@@ -31,7 +31,7 @@ characters={
 		}
 		country_leader = {
 			expire = "1954.8.24"
-			ideology = despotism
+			ideology = neutrality
 			id=-1
 			traits = {
 				staunch_monarchist
@@ -125,7 +125,7 @@ characters={
 	#		}
 	#	}
 	#	#country_leader={
-	#	#	ideology=conservatism
+	#	#	ideology=democratic
 	#	#	expire="1965.1.1.1"
 	#	#	id=-1
 	#	#}
@@ -139,7 +139,7 @@ characters={
 			}
 		}
 		#country_leader = {
-		#	ideology = despotism
+		#	ideology = neutrality
 		#	expire = "1965.1.1"
 		#	id=-1
 		#	traits = {
@@ -156,7 +156,7 @@ characters={
 			}
 		}
 		#country_leader = {
-		#	ideology = moderatism
+		#	ideology = neutrality
 		#	expire = "1965.1.1"
 		#	id=-1
 		#	traits = {
@@ -173,7 +173,7 @@ characters={
 			}
 		}
 		#country_leader = {
-		#	ideology = moderatism
+		#	ideology = neutrality
 		#	expire = "1965.1.1"
 		#	id=-1
 		#	traits = {
@@ -1044,7 +1044,7 @@ characters={
 		}
 		#country_leader = {
 		#	expire = "1965.1.1"
-		#	ideology = liberalism
+		#	ideology = democratic
 		#	id=-1
 		#	traits = {
 		#		BRA_anti_authoritarian
@@ -1100,7 +1100,7 @@ characters={
 		}
 		#country_leader = {
 		#	expire = "1965.1.1"
-		#	ideology = liberalism
+		#	ideology = democratic
 		#	id=-1
 		#	traits = {
 		#		BRA_education_pioneer
@@ -1132,7 +1132,7 @@ characters={
 			}
 		}
 		country_leader = {
-			ideology = liberalism
+			ideology = democratic
 			expire = "1965.1.1.1"
 			traits = { democratic_reformer }
 		}
@@ -1163,7 +1163,7 @@ characters={
 		}
 		#country_leader = {
 		#	expire = "1965.1.1"
-		#	ideology = liberalism
+		#	ideology = democratic
 		#	id=-1
 		#	traits = {
 		#		ICE_trade_unionist

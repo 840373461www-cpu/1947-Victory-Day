@@ -315,7 +315,7 @@ IF = {
 		desc = ""
 		picture = GFX_portrait_Sveinn_Bjornsson
 		expire = "1965.1.1"
-		ideology = conservatism
+		ideology = democratic
 		traits = {
 			#
 		}
@@ -337,7 +337,7 @@ IF = {
 		desc = ""
 		picture = GFX_portrait_Haraldur_Gudmunsson
 		expire = "1965.1.1"
-		ideology = centrism
+		ideology = neutrality
 		traits = {
 			#
 		}

@@ -1938,7 +1938,7 @@ focus_tree = {
 				desc = "POLITICS_CAROL_II_DESC"
 				picture = GFX_Portrait_romania_Carol_II				
 				expire = "1965.1.1"
-				ideology = despotism
+				ideology = neutrality
 				traits = {
 					hedonist
 				}
@@ -2938,7 +2938,7 @@ focus_tree = {
 					ideology = democratic
 					popularity = 50
 				}
-				promote_character = { character = ROM_king_michael ideology = liberalism }
+				promote_character = { character = ROM_king_michael ideology = democratic }
 			}
 			if = {
 				limit = {

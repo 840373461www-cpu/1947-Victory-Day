@@ -7,7 +7,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=socialism
+			ideology=democratic
 			expire="1965.1.1.1"
 			traits = { NZL_social_welfare_architect_trait }
 			id=-1
@@ -68,7 +68,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=socialism
+			ideology=democratic
 			expire="1965.1.1.1"
 			traits = { BRA_education_pioneer }
 			id=-1

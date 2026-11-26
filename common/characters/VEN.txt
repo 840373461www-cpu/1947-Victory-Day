@@ -33,7 +33,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=liberalism
+			ideology=democratic
 			expire="1953.1.1.12"
 			id=-1
 		}
@@ -46,7 +46,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			traits={ armaments_organizer financial_expert }
 			expire="1945.1.1.12"
 			id=-1

@@ -97,7 +97,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=conservatism
+			ideology=democratic
 			traits={ captain_of_industry compassionate_gentleman }
 			expire="1952.1.1.12"
 			id=-1
@@ -127,7 +127,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=centrism
+			ideology=neutrality
 			traits={ financial_expert }
 			expire="1947.1.1.12"
 			id=-1
@@ -577,7 +577,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			traits = { YUN_king_of_yunnan }
 			expire="1965.1.1.1"
 			id=-1
@@ -648,7 +648,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=conservatism
+			ideology=democratic
 			traits={ editor financial_expert }
 			expire="1956.1.1.12"
 			id=-1
@@ -1067,7 +1067,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			id=-1
 		}
@@ -1231,7 +1231,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=socialism
+			ideology=democratic
 			traits={ national_integralist }
 			expire="1941.1.1.12"
 			id=-1
@@ -1333,7 +1333,7 @@ characters={
 				}
 			}
 			country_leader={
-				ideology=despotism
+				ideology=neutrality
 				traits = { NXM_king_of_ningxia }
 				expire="1965.1.1.1"
 				id=-1
@@ -1407,7 +1407,7 @@ characters={
 			}
 
 			country_leader={
-				ideology=despotism
+				ideology=neutrality
 				traits = { GSM_staunch_anti_communist }
 				expire="1965.1.1.1"
 				id=-1
@@ -1703,7 +1703,7 @@ characters={
 		}
 
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			traits = { XSM_devout_leader }
 			expire="1965.1.1.1"
 			id=-1
@@ -1742,7 +1742,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			traits = { SHX_model_governor }
 			expire="1965.1.1.1"
 			id=-1
@@ -1795,7 +1795,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=socialism
+			ideology=democratic
 			traits={ quartermaster_general financial_expert }
 			expire="1943.1.1.12"
 			id=-1
@@ -2208,7 +2208,7 @@ characters={
 		}
 
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			traits={ GXC_fierce_leader }
 			id=-1
@@ -2286,7 +2286,7 @@ characters={
 			}
 
 			country_leader={
-				ideology=despotism
+				ideology=neutrality
 				traits={ GDC_king_of_the_southern_skies }
 				expire="1965.1.1.1"
 				id=-1
@@ -2354,7 +2354,7 @@ characters={
 		}
 
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			id=-1
 			traits = { CHI_the_northern_bastion_trait }
@@ -2369,7 +2369,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=conservatism
+			ideology=democratic
 			traits={ editor ideological_crusader }
 			expire="1943.1.1.12"
 			id=-1
@@ -2793,7 +2793,7 @@ characters={
 		}
 
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			traits = { SIC_reckless_commander }
 			expire="1965.1.1.1"
 			id=-1
@@ -2823,7 +2823,7 @@ characters={
 		}
 
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			traits = { CHI_taoist_devotee_trait }
 			expire="1965.1.1.1"
 			id=-1
@@ -2876,7 +2876,7 @@ characters={
 		}
 
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			traits = { SND_unreliable_opportunist }
 			expire="1965.1.1.1"
 			id=-1
@@ -2908,7 +2908,7 @@ characters={
 		}
 
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			traits = { KHM_padishah }
 			expire="1965.1.1.1"
 			id=-1
@@ -2981,7 +2981,7 @@ characters={
 		}
 
 		country_leader={
-			ideology=despotism
+			ideology=neutrality
 			expire="1965.1.1.1"
 			id=-1
 			traits = { KUM_wild_horse }

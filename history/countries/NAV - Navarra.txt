@@ -85,5 +85,5 @@ create_country_leader = {
 	name = "Luis Urrengoetxea"
 	picture = GFX_portrait_Luis_Urrengoetxea
 	expire = "1965.1.1"
-	ideology = liberalism
+	ideology = democratic
 }

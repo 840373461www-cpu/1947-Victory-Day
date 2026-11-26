@@ -16,7 +16,7 @@ has_anarchist_government = {
 		tooltip = has_anarchist_government_tt
 		OR = {
 			has_country_leader_ideology = marxism_leninism 
-			has_country_leader_ideology = anarchism 
+			has_country_leader_ideology = neutrality 
 		}
 	}	
 }
