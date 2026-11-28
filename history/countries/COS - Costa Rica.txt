@@ -1,4 +1,4 @@
-﻿capital = 316
+capital = 316
 
 oob = "COS_1936"
 
@@ -29,6 +29,9 @@ recruit_character = COS_jose_figueres_ferrer
 recruit_character = COS_roberto_brenes_mesen
 recruit_character = COS_julio_acosta_garcia
 recruit_character = COS_chico_orlich_bolmarich
+# ★ 1947 领袖
+recruit_character = COS_otilio_ulate_blanco
+recruit_character = COS_rafael_angel_calderon_guardia
 
 
 set_country_flag = monroe_doctrine
@@ -91,8 +94,25 @@ set_politics = {
 }
 
 set_popularities = {
-	democratic = 98
-	fascism = 2
+	democratic = 55
+	communism = 0
+	fascism = 0
+	neutrality = 45
+	radical_socialist = 0
+	reformist_socialist = 0
+	social_democrat = 0
+	social_liberal = 0
+	social_conservative = 0
+	market_liberal = 0
+	national_populist = 0
+	military_republicanism = 0
+	authoritarian_democrat = 0
+	paternal_autocrat = 0
+	monarchism = 0
+	corporatism = 0
+	third_positionism = 0
+	national_socialism = 0
+	theocracy = 0
 }
 
 1939.1.1 = {
@@ -103,9 +123,26 @@ set_popularities = {
 		elections_allowed = yes
 	}
 
-	set_popularities = {
-		democratic = 95
-		communism = 5
+		set_popularities = {
+		democratic = 55
+		communism = 0
+		fascism = 0
+		neutrality = 45
+		radical_socialist = 0
+		reformist_socialist = 0
+		social_democrat = 0
+		social_liberal = 0
+		social_conservative = 0
+		market_liberal = 0
+		national_populist = 0
+		military_republicanism = 0
+		authoritarian_democrat = 0
+		paternal_autocrat = 0
+		monarchism = 0
+		corporatism = 0
+		third_positionism = 0
+		national_socialism = 0
+		theocracy = 0
 	}
 
 	recruit_character = COS_leon_cortes_castro

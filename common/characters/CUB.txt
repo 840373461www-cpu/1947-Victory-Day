@@ -19,12 +19,13 @@ characters={
 				large=GFX_portrait_Guillermo_Cabral
 			}
 		}
-		country_leader={
-			ideology=marxism_leninism
-			traits={ reluctant_interventionist }
-			expire="1941.1.1.12"
-			id=-1
-		}
+# ★ 1947（让位）
+#		country_leader={
+#			ideology=marxism_leninism
+#			traits={ reluctant_interventionist }
+#			expire="1941.1.1.12"
+#			id=-1
+#		}
 	}
 	CUB_wenceslao_carmona={
 		name="Wenceslao Carmona"
@@ -258,11 +259,22 @@ characters={
 				}
 		}
 # TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
-		name="Fulgencio Batista"
+		name=CUB_fulgencio_batista
 		portraits={
+			civilian = {
+				large = GFX_portrait_CUB_Fulgencio_Batista_1947
+				small = GFX_portrait_CUB_Fulgencio_Batista_1947_small
+			}
 			army={
 				small="GFX_idea_generic_army_south_america_5"
 			}
+		}
+	
+
+		country_leader = {
+			ideology = authoritarian_democrat_subtype
+			expire = "1965.1.1"
+			id = -1
 		}
 	}
 	CUB_rodrigo_a_fuentes={
@@ -444,6 +456,36 @@ characters={
 			army={
 				small="GFX_idea_generic_political_advisor_south_america_2"
 			}
+		}
+	}
+
+	CUB_carlos_prio_socarras={
+		name=CUB_carlos_prio_socarras
+		portraits={
+			civilian={
+				large=GFX_portrait_CUB_Carlos_Prio_Socarras_1947
+				small=GFX_portrait_CUB_Carlos_Prio_Socarras_1947_small
+			}
+		}
+		country_leader={
+			ideology=social_democrat_subtype
+			expire="1965.1.1"
+			id=-1
+		}
+	}
+
+	CUB_blas_roca={
+		name=CUB_blas_roca
+		portraits={
+			civilian={
+				large=GFX_portrait_CUB_Blas_Roca_1947
+				small=GFX_portrait_CUB_Blas_Roca_1947_small
+			}
+		}
+		country_leader={
+			ideology=marxism_leninism
+			expire="1965.1.1"
+			id=-1
 		}
 	}
 }

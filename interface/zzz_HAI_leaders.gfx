@@ -1,0 +1,13 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_portrait_HAI_Paul_Magloire_1947"
+		texturefile = "gfx/leaders/HAI/Paul_Magloire.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_HAI_Paul_Magloire_1947_small"
+		texturefile = "gfx/leaders/HAI/Paul_Magloire.dds"
+	}
+
+}

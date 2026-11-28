@@ -1,0 +1,33 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_portrait_CUB_Carlos_Prio_Socarras_1947"
+		texturefile = "gfx/leaders/CUB/Carlos_Prio_Socarras.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_CUB_Carlos_Prio_Socarras_1947_small"
+		texturefile = "gfx/leaders/CUB/Carlos_Prio_Socarras.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_CUB_Blas_Roca_1947"
+		texturefile = "gfx/leaders/CUB/Blas_Roca.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_CUB_Blas_Roca_1947_small"
+		texturefile = "gfx/leaders/CUB/Blas_Roca.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_CUB_Fulgencio_Batista_1947"
+		texturefile = "gfx/leaders/CUB/Fulgencio_Batista.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_CUB_Fulgencio_Batista_1947_small"
+		texturefile = "gfx/leaders/CUB/Fulgencio_Batista.dds"
+	}
+
+}

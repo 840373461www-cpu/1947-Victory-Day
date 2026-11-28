@@ -6,21 +6,23 @@ characters={
 				large=GFX_portrait_Juan_Bautista_Sacasa
 			}
 		}
-		country_leader={
-			ideology=democratic
-			expire="1965.1.1.1"
-			id=-1
-		}
+# ★ 1947（让位）
+#		country_leader={
+#			ideology=democratic
+#			expire="1965.1.1.1"
+#			id=-1
+#		}
 	}
 	NIC_anastasio_somoza_garcía={
-		name="Anastasio Somoza García"
+		name="安纳斯塔西奥·索摩查·加西亚"
 		portraits={
 			civilian={
-				large="GFX_portrait_nicaragua_portrait_anastasio_somoza_garcia"
+				large = GFX_portrait_NIC_Anastasio_Somoza_Garcia_1947
+				small = GFX_portrait_NIC_Anastasio_Somoza_Garcia_1947_small
 			}
 		}
 		country_leader={
-			ideology=neutrality
+			ideology=authoritarian_democrat_subtype
 			expire="1965.1.1.1"
 			id=-1
 		}
@@ -429,6 +431,21 @@ characters={
 			army={
 				small="GFX_idea_generic_political_advisor_south_america_3"
 			}
+		}
+	}
+
+	NIC_emiliano_chamorro_vargas={
+		name=NIC_emiliano_chamorro_vargas
+		portraits={
+			civilian={
+				large=GFX_portrait_NIC_Emiliano_Chamorro_Vargas_1947
+				small=GFX_portrait_NIC_Emiliano_Chamorro_Vargas_1947_small
+			}
+		}
+		country_leader={
+			ideology=conservative_liberal
+			expire="1965.1.1"
+			id=-1
 		}
 	}
 }

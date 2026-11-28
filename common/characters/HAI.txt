@@ -167,11 +167,22 @@ characters={
 				}
 		}
 # TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
-		name="Paul Magloire"
+		name=HAI_paul_magloire
 		portraits={
+			civilian = {
+				large = GFX_portrait_HAI_Paul_Magloire_1947
+				small = GFX_portrait_HAI_Paul_Magloire_1947_small
+			}
 			army={
 				small="GFX_idea_generic_army_african_5"
 			}
+		}
+	
+
+		country_leader = {
+			ideology = paternal_autocrat_subtype
+			expire = "1965.1.1"
+			id = -1
 		}
 	}
 	HAI_georges_leger={

@@ -47,12 +47,13 @@ characters={
 				large=GFX_portrait_Aniceto_Andino
 			}
 		}
-		country_leader={
-			ideology=neutrality
-			traits={ eager_collaborator retired_officer }
-			expire="1942.1.1.12"
-			id=-1
-		}
+# ★ 1947（让位）
+#		country_leader={
+#			ideology=neutrality
+#			traits={ eager_collaborator retired_officer }
+#			expire="1942.1.1.12"
+#			id=-1
+#		}
 	}
 	PAN_juan_demostenes_arosemena={
 		name="Juan Demóstenes Arosemena"
@@ -485,6 +486,21 @@ characters={
 			army={
 				small="GFX_idea_generic_political_advisor_south_america_3"
 			}
+		}
+	}
+
+	PAN_arnulfo_arias_madrid={
+		name=PAN_arnulfo_arias_madrid
+		portraits={
+			civilian={
+				large=GFX_portrait_PAN_Arnulfo_Arias_Madrid_1947
+				small=GFX_portrait_PAN_Arnulfo_Arias_Madrid_1947_small
+			}
+		}
+		country_leader={
+			ideology=social_nationalism
+			expire="1965.1.1"
+			id=-1
 		}
 	}
 }

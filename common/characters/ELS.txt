@@ -45,11 +45,12 @@ characters={
 				large=GFX_portrait_Bartolome_Vasconcelos
 			}
 		}
-		country_leader={
-			ideology=neutrality
-			expire="1951.1.1.12"
-			id=-1
-		}
+# ★ 1947（让位）
+#		country_leader={
+#			ideology=neutrality
+#			expire="1951.1.1.12"
+#			id=-1
+#		}
 	}
 	ELS_hector_escobar_serrano={
 		advisor={
@@ -455,6 +456,21 @@ characters={
 			army={
 				small="GFX_idea_generic_political_advisor_south_america_3"
 			}
+		}
+	}
+
+	ELS_oscar_osorio={
+		name=ELS_oscar_osorio
+		portraits={
+			civilian={
+				large=GFX_portrait_ELS_Oscar_Osorio_1947
+				small=GFX_portrait_ELS_Oscar_Osorio_1947_small
+			}
+		}
+		country_leader={
+			ideology=social_nationalism
+			expire="1965.1.1"
+			id=-1
 		}
 	}
 }

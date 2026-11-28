@@ -1,0 +1,13 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_portrait_ELS_Oscar_Osorio_1947"
+		texturefile = "gfx/leaders/ELS/Oscar_Osorio.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_ELS_Oscar_Osorio_1947_small"
+		texturefile = "gfx/leaders/ELS/Oscar_Osorio.dds"
+	}
+
+}

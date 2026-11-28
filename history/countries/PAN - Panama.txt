@@ -1,4 +1,4 @@
-﻿capital = 304
+capital = 304
 
 oob = "PAN_1936"
 
@@ -29,6 +29,8 @@ recruit_character = PAN_manuel_rios_urribe
 recruit_character = PAN_victor_pareja
 recruit_character = PAN_nicolas_ardito_barletta
 recruit_character = PAN_jose_pezet
+# ★ 1947 领袖
+recruit_character = PAN_arnulfo_arias_madrid
 
 
 set_country_flag = monroe_doctrine
@@ -84,18 +86,36 @@ set_grand_doctrine = new_strategic_destruction
 }
 
 set_politics = {
-	ruling_party = democratic
+	ruling_party = neutrality
 	last_election = "1932.6.5"
 	election_frequency = 48
 	elections_allowed = yes
 }
 set_popularities = {
-	democratic = 100
+	democratic = 0
+	communism = 0
+	fascism = 0
+	neutrality = 60
+	radical_socialist = 0
+	reformist_socialist = 0
+	social_democrat = 0
+	social_liberal = 40
+	social_conservative = 0
+	market_liberal = 0
+	national_populist = 0
+	military_republicanism = 0
+	authoritarian_democrat = 0
+	paternal_autocrat = 0
+	monarchism = 0
+	corporatism = 0
+	third_positionism = 0
+	national_socialism = 0
+	theocracy = 0
 }
 
 1939.1.1 = {
 	set_politics = {
-		ruling_party = democratic
+		ruling_party = neutrality
 		last_election = "1936.6.7"
 		election_frequency = 48
 		elections_allowed = yes

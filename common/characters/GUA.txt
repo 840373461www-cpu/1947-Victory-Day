@@ -364,11 +364,22 @@ characters={
 				}
 		}
 # TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
-		name="Juan Arevalo Bermejo"
+		name=GUA_juan_arevalo_bermejo
 		portraits={
+			civilian = {
+				large = GFX_portrait_GUA_Juan_Jose_Arevalo_1947
+				small = GFX_portrait_GUA_Juan_Jose_Arevalo_1947_small
+			}
 			army={
 				small="GFX_idea_generic_political_advisor_south_america_3"
 			}
+		}
+	
+
+		country_leader = {
+			ideology = reformist_socialist_subtype
+			expire = "1965.1.1"
+			id = -1
 		}
 	}
 	GUA_eduardo_villagran_ariza={
@@ -407,6 +418,21 @@ characters={
 			army={
 				small="GFX_idea_generic_political_advisor_south_america_2"
 			}
+		}
+	}
+
+	GUA_carlos_castillo_armas={
+		name=GUA_carlos_castillo_armas
+		portraits={
+			civilian={
+				large=GFX_portrait_GUA_Carlos_Castillo_Armas_1947
+				small=GFX_portrait_GUA_Carlos_Castillo_Armas_1947_small
+			}
+		}
+		country_leader={
+			ideology=paternal_autocrat_subtype
+			expire="1965.1.1"
+			id=-1
 		}
 	}
 }

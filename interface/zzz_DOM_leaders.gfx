@@ -1,0 +1,13 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_portrait_DOM_Rafael_Trujillo_1947"
+		texturefile = "gfx/leaders/DOM/Rafael_Trujillo.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_DOM_Rafael_Trujillo_1947_small"
+		texturefile = "gfx/leaders/DOM/Rafael_Trujillo.dds"
+	}
+
+}

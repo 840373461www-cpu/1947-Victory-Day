@@ -1,0 +1,23 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_portrait_GUA_Carlos_Castillo_Armas_1947"
+		texturefile = "gfx/leaders/GUA/Carlos_Castillo_Armas.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_GUA_Carlos_Castillo_Armas_1947_small"
+		texturefile = "gfx/leaders/GUA/Carlos_Castillo_Armas.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_GUA_Juan_Jose_Arevalo_1947"
+		texturefile = "gfx/leaders/GUA/Juan_Jose_Arevalo.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_GUA_Juan_Jose_Arevalo_1947_small"
+		texturefile = "gfx/leaders/GUA/Juan_Jose_Arevalo.dds"
+	}
+
+}

@@ -1,4 +1,4 @@
-﻿capital = 313
+capital = 313
 
 oob = "GUA_1936"
 
@@ -35,6 +35,8 @@ recruit_character = GUA_francisco_javier_arana
 recruit_character = GUA_juan_arevalo_bermejo
 recruit_character = GUA_eduardo_villagran_ariza
 recruit_character = GUA_manuel_arroyo
+# ★ 1947 领袖
+recruit_character = GUA_carlos_castillo_armas
 
 
 set_country_flag = monroe_doctrine
@@ -90,12 +92,29 @@ set_grand_doctrine = new_strategic_destruction
 }
 
 set_politics = {
-	ruling_party = neutrality
+	ruling_party = reformist_socialist
 	last_election = "1931.2.8"
 	election_frequency = 48
 	elections_allowed = no
 }
 set_popularities = {
-	democratic = 30
-	neutrality = 70
+	democratic = 0
+	communism = 0
+	fascism = 0
+	neutrality = 0
+	radical_socialist = 0
+	reformist_socialist = 65
+	social_democrat = 0
+	social_liberal = 0
+	social_conservative = 0
+	market_liberal = 0
+	national_populist = 0
+	military_republicanism = 0
+	authoritarian_democrat = 0
+	paternal_autocrat = 35
+	monarchism = 0
+	corporatism = 0
+	third_positionism = 0
+	national_socialism = 0
+	theocracy = 0
 }

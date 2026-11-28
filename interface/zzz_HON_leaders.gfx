@@ -1,0 +1,13 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_portrait_HON_Juan_Manuel_Galvez_1947"
+		texturefile = "gfx/leaders/HON/Juan_Manuel_Galvez.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_HON_Juan_Manuel_Galvez_1947_small"
+		texturefile = "gfx/leaders/HON/Juan_Manuel_Galvez.dds"
+	}
+
+}
