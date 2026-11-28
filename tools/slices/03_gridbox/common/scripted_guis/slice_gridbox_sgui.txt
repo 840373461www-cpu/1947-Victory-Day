@@ -1,0 +1,32 @@
+scripted_gui = {
+	vd_gridbox_panel_ui = {
+		context_type = player_context
+		window_name = "vd_gridbox_panel_window"
+		dirty = vd_ui_dirty
+
+		visible = {
+			has_country_flag = vd_gridbox_open
+		}
+
+		dynamic_lists = {
+			vd_gridbox_list = {
+				array = vd_list_array
+				value = v
+				index = i
+				change_scope = no
+				entry_container = "vd_gridbox_row_entry"
+			}
+		}
+
+		effects = {
+			close_button_click = {
+				clr_country_flag = vd_gridbox_open
+				add_to_variable = { vd_ui_dirty = 1 }
+			}
+			row_select_btn_click = {
+				set_variable = { vd_selected_item = v }
+				add_to_variable = { vd_ui_dirty = 1 }
+			}
+		}
+	}
+}

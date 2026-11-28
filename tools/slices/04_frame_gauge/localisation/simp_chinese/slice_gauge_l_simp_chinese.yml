@@ -1,0 +1,3 @@
+﻿l_simp_chinese:
+ VD_GAUGE_LABEL:0 "当前指数: [?vd_gauge_frame|0]%"
+ VD_GAUGE_TT:0 "由变量 vd_gauge_frame (1-100 帧) 驱动。"

@@ -1,0 +1,13 @@
+scripted_gui = {
+	vd_frame_gauge_ui = {
+		context_type = decision_category
+		window_name = "vd_frame_gauge_window"
+		dirty = vd_ui_dirty
+
+		properties = {
+			gauge_meter_icon = {
+				frame = vd_gauge_frame
+			}
+		}
+	}
+}

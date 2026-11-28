@@ -7,19 +7,13 @@
     "dist",
     "tools",
     "modkit",
-    "stages",
-    "constraints",
     "docs",
     "assessment"
   ],
   "export_exclude_files": [
-    "现状评估.md",
-    "架构梳理.md",
-    "架构梳理-文件分类.tsv",
     "上传.bat",
     "下载.bat",
     ".gitignore",
-    "constraints.html",
     "MODKIT.md",
     "modkit.conf.json"
   ],

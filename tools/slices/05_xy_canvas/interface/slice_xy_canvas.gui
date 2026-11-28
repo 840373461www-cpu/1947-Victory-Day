@@ -1,0 +1,55 @@
+guiTypes = {
+	containerWindowType = {
+		name = "vd_xy_canvas_window"
+		position = { x = -220 y = -180 }
+		size = { width = 440 height = 360 }
+		orientation = center
+		moveable = yes
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_1b_border"
+		}
+
+		buttonType = {
+			name = "close_button"
+			position = { x = -42 y = 14 }
+			orientation = upper_right
+			quadTextureSprite = "GFX_closebutton"
+			clicksound = click_close
+		}
+
+		containerWindowType = {
+			name = "canvas_area"
+			position = { x = 20 y = 50 }
+			size = { width = 400 height = 280 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_mini_bg"
+			}
+
+			gridboxtype = {
+				name = "xy_nodes_list"
+				position = { x = 0 y = 0 }
+				size = { width = 400 height = 280 }
+				slotsize = { width = 1 height = 1 }
+				max_slots_horizontal = 1
+				format = "UPPER_LEFT"
+			}
+		}
+	}
+
+	containerWindowType = {
+		name = "vd_xy_node_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 1 height = 1 }
+
+		iconType = {
+			name = "node_marker_icon"
+			spriteType = "GFX_icon_occupied_territories"
+			position = { x = 0 y = 0 }
+			pdx_tooltip = "VD_XY_NODE_TT"
+		}
+	}
+}

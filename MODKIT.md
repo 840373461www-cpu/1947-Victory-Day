@@ -26,8 +26,7 @@ modkit 只与原版比（默认取 `modkit.conf.json` 里的 `vanilla` 路径）
 | `same-pending` 同原版·待改 | `modkit mark <路径>` | `prune` 永远不碰，`check` 不拦 |
 | `same-allowed` 同原版·必发 | 手工写进 `modkit/allow-same.tsv` | 会进发布包（例如目录被 `replace_path` 整体替换时） |
 
-> 与 `架构梳理.md` 的口径差异：那份文档认六个上游（原版/KR/临界坍塌/Xin Order…），
-> modkit 只认原版。差额就是"来自其他 mod 的文件"，它们在这里一律算 `modified` 或 `new`，
+> 注意：modkit 只与原版比。来自其他模组的文件在这里一律算 `modified` 或 `new`，
 > 不影响"要不要导出"的判断。
 
 ## 2 第一次使用

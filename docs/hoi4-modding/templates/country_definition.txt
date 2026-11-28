@@ -1,5 +1,0 @@
-# 路径：common/countries/Testland.txt
-# 主键来自 country_tags 里写的文件名。
-graphical_culture = middle_eastern_gfx
-graphical_culture_2d = middle_eastern_2d
-color = { 64 160 167 }

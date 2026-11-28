@@ -1,0 +1,115 @@
+{
+  "mod_prefix": "VD47",
+  "localisation_lang": "simp_chinese",
+  "assertions": [
+    {
+      "type": "state_coastal",
+      "state": "@state:613",
+      "expected": true
+    },
+    {
+      "type": "states_adjacent",
+      "a": "@state:613",
+      "b": "@state:596"
+    }
+  ],
+  "characters": [
+    {
+      "id": "VD47_sample_minister",
+      "tag": "NJR",
+      "name": "示例经济部长",
+      "portrait_large": "GFX_portrait_VD47_sample_minister",
+      "advisor": {
+        "slot": "political_advisor",
+        "idea_token": "vd47_sample_advisor_token",
+        "cost": 150,
+        "traits": ["captain_of_industry"]
+      }
+    }
+  ],
+  "ideas": [
+    {
+      "id": "vd47_reconstruction_drive",
+      "category": "country",
+      "name": "战后重建计划",
+      "desc": "集中统筹战后工业恢复与铁路修复。",
+      "picture": "generic_production_bonus",
+      "modifier": {
+        "production_speed_buildings_factor": 0.1,
+        "consumer_goods_factor": -0.05
+      }
+    }
+  ],
+  "focus_trees": [
+    {
+      "id": "vd47_sample_focus_tree",
+      "country_tag": "NJR",
+      "default": false,
+      "focuses": [
+        {
+          "id": "vd47_nanjing_recovery",
+          "name": "统筹南京重建",
+          "desc": "启动首都工业恢复工程。",
+          "icon": "GFX_focus_generic_industry_1",
+          "x": 4,
+          "y": 0,
+          "cost": 5,
+          "completion_reward": "add_political_power = 50\nadd_ideas = vd47_reconstruction_drive"
+        },
+        {
+          "id": "vd47_shanghai_port_expansion",
+          "name": "扩建上海港",
+          "desc": "提升沪宁沿线基础设施与港口容量。",
+          "icon": "GFX_focus_generic_industry_2",
+          "parent": "vd47_nanjing_recovery",
+          "dx": 0,
+          "dy": 1,
+          "cost": 5,
+          "completion_reward": "@state:613 = {\n\tadd_building_construction = {\n\t\ttype = infrastructure\n\t\tlevel = 1\n\t\tinstant_build = yes\n\t}\n}\ncountry_event = { id = vd47_sample.1 days = 1 }"
+        }
+      ]
+    }
+  ],
+  "decisions": {
+    "categories": [
+      {
+        "id": "vd47_econ_category",
+        "name": "战后经济调控",
+        "desc": "管理重建预算与物价。",
+        "icon": "GFX_decision_category_generic_economy",
+        "priority": 80,
+        "allowed": { "original_tag": "NJR" }
+      }
+    ],
+    "items": [
+      {
+        "id": "vd47_emergency_subsidy",
+        "category": "vd47_econ_category",
+        "name": "发放紧急工业补贴",
+        "desc": "短期提高民用建造速度。",
+        "icon": "GFX_decision_generic_industry",
+        "cost": 25,
+        "days_remove": 90,
+        "allowed": { "original_tag": "NJR" },
+        "modifier": {
+          "production_speed_industrial_complex_factor": 0.1
+        }
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "vd47_sample.1",
+      "type": "country_event",
+      "title": "沪宁重建阶段性汇报",
+      "desc": "工程队已进驻目标省份。",
+      "is_triggered_only": true,
+      "options": [
+        {
+          "name": "继续推进",
+          "effect": "add_stability = 0.02"
+        }
+      ]
+    }
+  ]
+}

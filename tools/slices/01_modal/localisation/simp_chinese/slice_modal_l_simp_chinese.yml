@@ -1,0 +1,5 @@
+﻿l_simp_chinese:
+ VD_MODAL_TITLE:0 "系统管理面板"
+ VD_MODAL_TREASURY_TEXT:0 "当前储备: [?vd_treasury|2Y]"
+ VD_MODAL_INVEST_BTN:0 "拨款改革 (-25)"
+ VD_MODAL_INVEST_TT:0 "消耗 25 单位储备换取 +15 政治点数。"
