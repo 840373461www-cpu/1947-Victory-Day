@@ -289,12 +289,12 @@ def parse_scripted_gui_spec(vanilla: Path) -> dict[str, list[str]]:
         return {}
     text = read_text(doc_path)
     tokens: list[str] = []
-    m_tok = re.search(r'# token must be one of the following:\s*\n#\s*(.+)', text)
+    m_tok = re.search(r'# token must be one of the following:[ \t]*\r?\n[ \t]*#\s*(.+)', text)
     if m_tok:
         tokens = [t.strip() for t in m_tok.group(1).split(",") if t.strip()]
     ctx_types = re.findall(r'#\s*([a-z_]+(?:_context|_category|_action|_mapicon))\s*#', text)
     ai_scopes: list[str] = []
-    m_ai = re.search(r'# possible values are:\s*\n#\s*(.+)', text)
+    m_ai = re.search(r'# possible values are:[ \t]*\r?\n[ \t]*#\s*(.+)', text)
     if m_ai:
         ai_scopes = [t.strip() for t in m_ai.group(1).split(",") if t.strip()]
     return {

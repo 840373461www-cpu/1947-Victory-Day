@@ -48,6 +48,46 @@ SCOPE_TRANSITIONS: dict[str, str] = {
     "any_of_scopes": "ANY",
 }
 
+CONTAINER_PARAMETERS = {
+    "for_each_loop": {"array", "value", "index", "break"},
+    "for_each_scope_loop": {"array", "break", "tooltip"},
+    "for_loop_effect": {"start", "end", "compare", "add", "value", "break"},
+    "while_loop_effect": {"break"},
+    "random": {"chance", "seed"},
+    "custom_override_tooltip": {"tooltip"},
+    "custom_trigger_tooltip": {"tooltip"},
+    "all_of": {"array", "value", "index"},
+    "any_of": {"array", "value", "index"},
+    "all_of_scopes": {"array", "tooltip"},
+    "any_of_scopes": {"array", "tooltip"},
+    "count_triggers": {"amount"},
+    "calc_true_if": {"amount"},
+}
+# History-only commands are documented by their original country-history uses.
+HISTORY_COMMANDS = {"capital", "oob", "set_oob", "set_air_oob", "set_naval_oob",
+                    "starting_train_buffer", "set_convoys"}
+# Current execution scope, as opposed to the ROOT event target.
+ON_ACTION_SCOPE = {
+    "on_startup": "GLOBAL", "on_daily": "GLOBAL", "on_weekly": "GLOBAL",
+    "on_monthly": "GLOBAL", "on_state_control_changed": "COUNTRY",
+    "on_naval_invasion": "STATE", "on_paradrop": "STATE",
+    "on_units_paradropped_in_state": "STATE",
+}
+
+
+def container_body(block: BlockNode, name: str) -> BlockNode:
+    parameters = CONTAINER_PARAMETERS.get(name, set())
+    return BlockNode(items=[x for x in block.items
+                           if not isinstance(x, AssignmentNode) or x.key.lower() not in parameters],
+                     line=block.line, col=block.col)
+
+
+def verify_weight_modifier(block, scope, ctx, path, issues):
+    for sub in block.assignments():
+        if sub.key.lower() not in {"factor", "add", "base"}:
+            verify_trigger_statement(sub, scope, ctx, path, issues)
+
+
 ITERATOR_PREFIXES = ("every_", "random_", "any_", "all_")
 
 
@@ -279,15 +319,18 @@ class GroundingContext:
             return True
         if kl.startswith(("custom_modifier_tooltip", "hidden_modifier")):
             return True
-        # Match expanded templates e.g. <Ideology>_drift, <Building>_max_level, state_resource_<Resource>
-        for pfx, sfx in self.template_prefixes_suffixes:
-            if kl.startswith(pfx) and kl.endswith(sfx) and len(kl) > len(pfx) + len(sfx):
+        domains = {"Ideology": self.ideologies, "Building": self.buildings,
+                   "Resource": self.resources}
+        for template in self.modifier_templates:
+            match = re.search(r"<([^>]+)>", template["pattern"])
+            values = set(template.get("modified_types", [])) | domains.get(match.group(1), set())
+            if kl in {f"{template['prefix']}{value}{template['suffix']}".lower() for value in values}:
                 return True
         return False
 
 
 def check_fixed_point(node: BareValueNode, key: str, path: str, issues: list[Issue]) -> None:
-    if key in ("id", "manpower", "days", "hours", "x", "y", "province", "provinces", "base_cost", "cost", "state", "priority", "date"):
+    if key in ("id", "manpower", "days", "hours", "x", "y", "province", "provinces", "base_cost", "cost", "state", "priority", "date", "state_population", "add_manpower"):
         return
     val_s = node.value
     if re.fullmatch(r"-?\d+(?:\.\d+)?", val_s):
@@ -333,38 +376,6 @@ def verify_effect_block(
     in_global_on_daily: bool = False,
 ) -> None:
     for item in block.assignments():
-        key = item.key
-        low = key.lower()
-        if key.startswith("@"):
-            continue
-
-        # 1. Container control-flow blocks
-        if low in EFFECT_CONTAINERS:
-            if isinstance(item.value, BlockNode):
-                if low == "random_list":
-                    for sub in item.value.assignments():
-                        if isinstance(sub.value, BlockNode):
-                            verify_effect_block(sub.value, scope, ctx, path, issues, in_global_on_daily)
-                elif low in ("if", "else_if", "while_loop_effect"):
-                    for sub in item.value.assignments():
-                        if sub.key.lower() == "limit" and isinstance(sub.value, BlockNode):
-                            verify_trigger_block(sub.value, scope, ctx, path, issues)
-                        else:
-                            # Direct effect statement inside if/else_if/while
-                            verify_effect_statement(sub, scope, ctx, path, issues, in_global_on_daily)
-                else:
-                    verify_effect_block(item.value, scope, ctx, path, issues, in_global_on_daily)
-            continue
-
-        if low == "random_list" and isinstance(item.value, BlockNode):
-            for sub in item.value.assignments():
-                if isinstance(sub.value, BlockNode):
-                    verify_effect_block(sub.value, scope, ctx, path, issues, in_global_on_daily)
-            continue
-
-        if low == "custom_effect_tooltip":
-            continue
-
         verify_effect_statement(item, scope, ctx, path, issues, in_global_on_daily)
 
 
@@ -384,24 +395,29 @@ def verify_effect_statement(
     # Nested container control-flow (e.g. IF inside IF/limit block)
     if low in EFFECT_CONTAINERS:
         if isinstance(item.value, BlockNode):
-            if low == "random_list":
-                for sub in item.value.assignments():
-                    if isinstance(sub.value, BlockNode):
-                        verify_effect_block(sub.value, scope, ctx, path, issues, in_global_on_daily)
-            elif low in ("if", "else_if", "while_loop_effect"):
-                for sub in item.value.assignments():
+            body = container_body(item.value, low)
+            if low in ("if", "else_if", "while_loop_effect"):
+                for sub in body.assignments():
                     if sub.key.lower() == "limit" and isinstance(sub.value, BlockNode):
                         verify_trigger_block(sub.value, scope, ctx, path, issues)
                     else:
                         verify_effect_statement(sub, scope, ctx, path, issues, in_global_on_daily)
             else:
-                verify_effect_block(item.value, scope, ctx, path, issues, in_global_on_daily)
+                verify_effect_block(body, scope, ctx, path, issues, in_global_on_daily)
         return
 
     if low == "random_list" and isinstance(item.value, BlockNode):
         for sub in item.value.assignments():
+            if sub.key.lower() in {"log", "seed"}:
+                continue
             if isinstance(sub.value, BlockNode):
-                verify_effect_block(sub.value, scope, ctx, path, issues, in_global_on_daily)
+                for child in sub.value.assignments():
+                    if child.key.lower() == "modifier" and isinstance(child.value, BlockNode):
+                        verify_weight_modifier(child.value, scope, ctx, path, issues)
+                    elif child.key.lower() == "trigger" and isinstance(child.value, BlockNode):
+                        verify_trigger_block(child.value, scope, ctx, path, issues)
+                    else:
+                        verify_effect_statement(child, scope, ctx, path, issues, in_global_on_daily)
         return
 
     if low == "custom_effect_tooltip":
@@ -410,7 +426,7 @@ def verify_effect_statement(
     # Scope transitions (built-in or dynamic TAG/state/character/mio/var/ROOT/PREV/FROM)
     if low in SCOPE_TRANSITIONS and isinstance(item.value, BlockNode):
         new_scope = SCOPE_TRANSITIONS[low]
-        verify_effect_block(item.value, new_scope, ctx, path, issues, in_global_on_daily)
+        verify_effect_block(container_body(item.value, low), new_scope, ctx, path, issues, in_global_on_daily)
         return
 
     ref_scope = is_scope_ref_token(key, ctx.tags, ctx.characters)
@@ -530,19 +546,20 @@ def verify_trigger_statement(
 
     if low in TRIGGER_CONTAINERS:
         if isinstance(item.value, BlockNode):
+            body = container_body(item.value, low)
             if low in ("if", "else_if"):
-                for sub in item.value.assignments():
+                for sub in body.assignments():
                     if sub.key.lower() == "limit" and isinstance(sub.value, BlockNode):
                         verify_trigger_block(sub.value, scope, ctx, path, issues)
                     else:
                         verify_trigger_statement(sub, scope, ctx, path, issues)
             elif low == "count_triggers":
-                for sub in item.value.assignments():
+                for sub in body.assignments():
                     if sub.key.lower() == "amount":
                         continue
                     verify_trigger_statement(sub, scope, ctx, path, issues)
             else:
-                verify_trigger_block(item.value, scope, ctx, path, issues)
+                verify_trigger_block(body, scope, ctx, path, issues)
         return
 
     if low == "calc_true_if" and isinstance(item.value, BlockNode):
@@ -562,7 +579,7 @@ def verify_trigger_statement(
         return
 
     if low in SCOPE_TRANSITIONS and isinstance(item.value, BlockNode):
-        verify_trigger_block(item.value, SCOPE_TRANSITIONS[low], ctx, path, issues)
+        verify_trigger_block(container_body(item.value, low), SCOPE_TRANSITIONS[low], ctx, path, issues)
         return
 
     ref_scope = is_scope_ref_token(key, ctx.tags, ctx.characters)
@@ -676,7 +693,25 @@ def verify_pdx_semantic(rel: str, root: BlockNode, ctx: GroundingContext, issues
                 if isinstance(id_n, BareValueNode):
                     focus_ids.add(id_n.value)
 
-            # Build resolved coordinates (if no relative_position_id, x/y are absolute)
+            positions = {}
+            pending = list(focuses)
+            for _ in focuses:
+                next_pending = []
+                for fblk in pending:
+                    anchor = fblk.get("relative_position_id")
+                    if isinstance(anchor, BareValueNode) and anchor.value not in positions:
+                        next_pending.append(fblk)
+                        continue
+                    xn, yn = fblk.get("x"), fblk.get("y")
+                    fid = fblk.get("id")
+                    if isinstance(fid, BareValueNode) and isinstance(xn, BareValueNode) and isinstance(yn, BareValueNode):
+                        try:
+                            ax, ay = positions.get(getattr(anchor, "value", ""), (0, 0))
+                            positions[fid.value] = (ax + int(xn.value), ay + int(yn.value))
+                        except ValueError:
+                            pass
+                pending = next_pending
+            # Check final positions, including relative focuses.
             for fblk in focuses:
                 id_n = fblk.get("id")
                 fid = id_n.value if isinstance(id_n, BareValueNode) else "?"
@@ -693,11 +728,11 @@ def verify_pdx_semantic(rel: str, root: BlockNode, ctx: GroundingContext, issues
                     issues.append(
                         Issue(rel, rel_n.line, rel_n.col, "MISSING_FOCUS_REF", f"relative_position_id '{rel_n.value}' not found in focus_tree")
                     )
-                if rel_n is None:
+                if fid in positions:
                     xn, yn = fblk.get("x"), fblk.get("y")
                     if isinstance(xn, BareValueNode) and isinstance(yn, BareValueNode):
                         try:
-                            xy = (int(float(xn.value)), int(float(yn.value)))
+                            xy = positions[fid]
                             if xy in coords:
                                 prev_id, prev_line = coords[xy]
                                 issues.append(
@@ -835,7 +870,7 @@ def verify_pdx_semantic(rel: str, root: BlockNode, ctx: GroundingContext, issues
                         Issue(rel, hook.line, hook.col, "UNKNOWN_ON_ACTION", f"Unknown on_action hook '{hkey}' (not in 1.19.2 on_actions)")
                     )
                 if isinstance(hook.value, BlockNode):
-                    hook_scope = "STATE" if "state" in hkey else ("CHARACTER" if "leader" in hkey or "operative" in hkey else "COUNTRY")
+                    hook_scope = ON_ACTION_SCOPE.get(hkey, "CHARACTER" if "leader" in hkey or "operative" in hkey else "COUNTRY")
                     for eff_blk in hook.value.get_all("effect"):
                         if isinstance(eff_blk.value, BlockNode):
                             verify_effect_block(eff_blk.value, hook_scope, ctx, rel, issues, in_global_on_daily=(hkey == "on_daily"))
@@ -869,6 +904,10 @@ def verify_pdx_semantic(rel: str, root: BlockNode, ctx: GroundingContext, issues
                     issues.append(
                         Issue(rel, pt.line, pt.col, "INVALID_SGUI_PARENT", f"Invalid parent_window_token '{pt.value}'")
                     )
+                for field in gb.get_all("ai_test_scopes"):
+                    if isinstance(field.value, BareValueNode) and field.value.value not in ctx.sgui_spec.get("ai_test_scopes", []):
+                        issues.append(Issue(rel, field.line, field.col, "INVALID_SGUI_AI_SCOPE",
+                                            f"Unknown ai_test_scopes '{field.value.value}'"))
                 if gb.get("dirty") is None:
                     issues.append(
                         Issue(rel, gui.line, gui.col, "MISSING_SGUI_DIRTY", f"scripted_gui '{gui.key}' has no 'dirty = <var>' flag (runs every tick, hurts FPS)", severity="warning")
@@ -892,8 +931,8 @@ def verify_pdx_semantic(rel: str, root: BlockNode, ctx: GroundingContext, issues
     elif norm.startswith("history/countries/"):
         for item in root.assignments():
             if re.match(r"^\d{4}\.\d+\.\d+", item.key) and isinstance(item.value, BlockNode):
-                verify_effect_block(item.value, "COUNTRY", ctx, rel, issues)
-            else:
+                verify_pdx_semantic(rel, item.value, ctx, issues)
+            elif item.key not in HISTORY_COMMANDS:
                 verify_effect_statement(item, "COUNTRY", ctx, rel, issues)
 
     elif norm.startswith("common/characters/"):

@@ -94,7 +94,7 @@ def parse_states(state_files: list[tuple[Path, str]], mod_root: Path) -> tuple[d
     for path, origin in state_files:
         root, perrs = parse_pdx_file(str(path))
         if perrs:
-            errors.append({"code": "STATE_PARSE_ERROR", "file": str(path), "message": perrs[0].message})
+            errors.append({"severity": "error", "code": "STATE_PARSE_ERROR", "file": str(path), "message": perrs[0].message})
         st_blk = root.get("state")
         if not isinstance(st_blk, BlockNode):
             continue
@@ -144,6 +144,7 @@ def parse_states(state_files: list[tuple[Path, str]], mod_root: Path) -> tuple[d
         for vp_pid, pts in vps.items():
             if vp_pid not in prov_set:
                 errors.append({
+                    "severity": "error",
                     "code": "VP_OUTSIDE_STATE",
                     "state_id": sid,
                     "province_id": vp_pid,
@@ -898,6 +899,7 @@ def main() -> int:
     ap.add_argument("--no-inspector", action="store_true")
     ap.add_argument("--no-topology", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--strict", action="store_true", help="Return 1 when any error is found")
     args = ap.parse_args()
 
     res = run_map_check(
@@ -918,7 +920,7 @@ def main() -> int:
             print(f"  Exported: {TOPOLOGY_OUT.relative_to(REPO)}")
         if not args.no_inspector:
             print(f"  Generated Inspector UI: {INSPECTOR_OUT.relative_to(REPO)}")
-    return 0
+    return int(args.strict and any(i["severity"] == "error" for i in res["issues"]))
 
 
 if __name__ == "__main__":

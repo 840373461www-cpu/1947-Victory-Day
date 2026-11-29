@@ -1,6 +1,6 @@
 # HOI4 1.19.2 引擎能力地图与硬边界手册
 
-> 单一事实源：本机 `Operation Postern v1.19.2.0.a729 (d245)`（`/mnt/windows_e/Hearts of Iron IV/documentation/*.md` 与 `common/`、`interface/`），已完整抽取为机器可读索引 [api_1.19.2.json](file:///home/c6h4o2/dev/1947-Victory-Day/docs/hoi4-modding/api_1.19.2.json)。
+> 单一事实源：本机 `Operation Postern v1.19.2.0.a729 (d245)`（`/mnt/windows_e/Hearts of Iron IV/documentation/*.md` 与 `common/`、`interface/`），已完整抽取为机器可读索引 [api_1.19.2.json](api_1.19.2.json)。
 > 查任意接口精确参数时运行：`python3 tools/hoi4_grounding.py query <关键词> [--kind effect|trigger|modifier|dynvar|on_action|enum] [--scope COUNTRY]`。
 
 ---
@@ -108,8 +108,8 @@ HOI4（Clausewitz 引擎）不是通用编程语言，而是**“数据库声明
 改用**契约 + 切片 + IR + 校验门禁**的指令格式：
 
 1. **内容型任务（走 L1 IR 编译器）**：
-   > “阅读 [CONTRACTS.md](file:///home/c6h4o2/dev/1947-Victory-Day/docs/hoi4-modding/CONTRACTS.md) 和 [world_topology.json](file:///home/c6h4o2/dev/1947-Victory-Day/docs/hoi4-modding/world_topology.json)，编写一份 IR JSON（参考 [sample_1947_china.ir.json](file:///home/c6h4o2/dev/1947-Victory-Day/tools/ir_examples/sample_1947_china.ir.json)），包含 8 个国策、2 个民族精神和 3 个事件；所有州引用使用 `@state:<id>` 并写明接壤/沿海断言；用 `python3 tools/hoi4_ir_compiler.py <ir.json> --out-dir dist/<name>` 编译并确保静态校验 0 error。”
+   > “阅读 [CONTRACTS.md](CONTRACTS.md) 和 [world_topology.json](world_topology.json)，编写一份 IR JSON（参考 [sample_1947_china.ir.json](../../tools/ir_examples/sample_1947_china.ir.json)），包含 8 个国策、2 个民族精神和 3 个事件；所有州引用使用 `@state:<id>` 并写明接壤/沿海断言；用 `python3 tools/hoi4_ir_compiler.py <ir.json> --out-dir dist/<name>` 编译并确保静态校验 0 error。”
 2. **机制与 UI 任务（走 L2 原语 + 黄金切片）**：
-   > “基于 [tools/slices/00_primitives](file:///home/c6h4o2/dev/1947-Victory-Day/tools/slices/00_primitives)、[01_modal](file:///home/c6h4o2/dev/1947-Victory-Day/tools/slices/01_modal) 和 [04_frame_gauge](file:///home/c6h4o2/dev/1947-Victory-Day/tools/slices/04_frame_gauge)，实现通胀率月度结算系统：数值统一以‘百分比 0-100’表示，通过 `dynamic_modifier` 桥接 `consumer_goods_factor`，通过 `dirty` 变量刷新 UI。完成后运行 `python3 tools/hoi4_verify.py --strict` 确保 0 error。”
+   > “基于 [tools/slices/00_primitives](../../tools/slices/00_primitives)、[01_modal](../../tools/slices/01_modal) 和 [04_frame_gauge](../../tools/slices/04_frame_gauge)，实现通胀率月度结算系统：数值统一以‘百分比 0-100’表示，通过 `dynamic_modifier` 桥接 `consumer_goods_factor`，通过 `dirty` 变量刷新 UI。完成后运行 `python3 tools/hoi4_verify.py --strict` 确保 0 error。”
 3. **地图修改后（走 L3 拓扑检查器）**：
-   > “运行 `python3 tools/hoi4_map_check.py`，清零所有 `UNREGISTERED_RGB`、`COASTAL_MISMATCH`、`VP_OUTSIDE_STATE` 和 `DISCONNECTED_RAILWAY` 后，再导出 [world_topology.json](file:///home/c6h4o2/dev/1947-Victory-Day/docs/hoi4-modding/world_topology.json) 与 [map-inspector.html](file:///home/c6h4o2/dev/1947-Victory-Day/assessment/map-inspector.html)。”
+   > “运行 `python3 tools/hoi4_map_check.py`，清零所有 `UNREGISTERED_RGB`、`COASTAL_MISMATCH`、`VP_OUTSIDE_STATE` 和 `DISCONNECTED_RAILWAY` 后，再导出 [world_topology.json](world_topology.json) 与 [map-inspector.html](../../assessment/map-inspector.html)。”

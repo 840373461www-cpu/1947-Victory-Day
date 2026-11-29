@@ -333,7 +333,7 @@ def cmd_status(conf: dict, args) -> int:
     print(f"已改原版文件     {counts['modified']}")
     print(f"原版素材改名     {counts['renamed']}")
     print(f"新增（原版没有） {counts['new']}")
-    print(f"需要进发布包     {total - same}")
+    print(f"需要进发布包     {total - same + counts['same-allowed']}")
     print(f"待改标记         {len(pending_set())} 条（modkit/pending.tsv）")
     print("口径：只与原版比；来自 KR/临界坍塌/Xin Order 的文件计入已改或新增，来源见 架构梳理.md")
 
@@ -493,7 +493,7 @@ def cmd_check(conf: dict, args) -> int:
     result = classify(conf, rename=False)
     pending = pending_set()
     allowed = allow_set()
-    same_all = [rel for rel, info in sorted(result.items()) if info["status"].startswith("same")]
+    same_all = [rel for rel, info in sorted(result.items()) if info["status"] == "same"]
     n_pending = sum(1 for info in result.values() if info["status"] == "same-pending")
     n_allowed = sum(1 for info in result.values() if info["status"] == "same-allowed")
 
@@ -512,7 +512,7 @@ def cmd_check(conf: dict, args) -> int:
         print("校验通过")
         return 0
 
-    print(f"全仓库与原版相同的文件：{len(same_all)}")
+    print(f"全仓库未处理的同原版文件：{len(same_all)}")
     print(f"  已标记待改：{n_pending}")
     print(f"  已声明必发：{n_allowed}")
     if args.strict and same_all:

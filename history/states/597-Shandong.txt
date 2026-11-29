@@ -19,11 +19,6 @@ state = {
 		victory_points = {
 			1104 2 # Yantai
 		}
-
-		victory_points = {
-			4205 1 # Weihaiwei
-		}
-
 		buildings = {
 			infrastructure = 2
 

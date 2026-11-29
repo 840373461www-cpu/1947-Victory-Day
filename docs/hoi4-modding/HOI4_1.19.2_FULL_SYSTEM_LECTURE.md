@@ -198,7 +198,7 @@ Clausewitz 所有变量底层是 **32 位有符号定点数（固定 3 位小数
 
 ### 5.3 UI（`.gui` + `scripted_gui`）的真实能力与死墙
 - **9 种 `context_type`**：`player_context`、`selected_country_context`、`selected_state_context`、`diplomacy_target_context`、`decision_category`、`diplomatic_action`、`national_focus_context`、`country_mapicon`、`state_mapicon`。
-- **29 个原版可挂载 `parent_window_token`**：`top_bar`、`decision_tab`、`politics_tab`、`technology_tab`、`trade_tab`、`construction_tab`、`production_tab`、`deployment_tab`、`logistics_tab`、`diplomacy_tab`、`national_focus`、`selected_country_view`、`selected_state_view`、`*_ledger` 及各科技页签等。
+- **30 个原版可挂载 `parent_window_token`**：`top_bar`、`decision_tab`、`politics_tab`、`technology_tab`、`trade_tab`、`construction_tab`、`production_tab`、`deployment_tab`、`logistics_tab`、`diplomacy_tab`、`national_focus`、`selected_country_view`、`selected_state_view`、`*_ledger` 及各科技页签等。
 - **可组合的 5 大黄金视图原语**（本仓库已在 `tools/slices/` 调通并校验）：
   1. 独立弹窗（`containerWindowType` + `moveable = yes`）
   2. 顶栏常驻按钮/数值条（`parent_window_token = top_bar`）
@@ -221,11 +221,11 @@ Clausewitz 所有变量底层是 **32 位有符号定点数（固定 3 位小数
 
 本仓库采用 **三层非循环校验** 来保证工具链本身不自说自话：
 
-1. **第一层（单源抽取）**：所有白名单与 Enum 均由 [hoi4_grounding.py](file:///home/c6h4o2/dev/1947-Victory-Day/tools/hoi4_grounding.py) 直接解析游戏自带 `documentation/*.md` 与 `common/` 原版文件生成，禁止手工抄写 API 列表。
-2. **第二层（对标原版 1.19.2 语料回归测试）**：用 [hoi4_verify.py](file:///home/c6h4o2/dev/1947-Victory-Day/tools/hoi4_verify.py) 直接扫描 Paradox 官方 1.19.2 原版全量脚本（`national_focus`、`dynamic_modifiers`、`scripted_guis` 等）。事实上，正是靠这一步才抓出了校验器早期漏掉的 `IF` 嵌套、`mio:` 作用域、`country_tag_aliases`（如 `SOU`）、`COUNTRY` 级建筑数量检查与 `prioritize` 语法。**对原版语料持续回归压测，是校验器唯一靠谱的“外部标尺”。**
+1. **第一层（单源抽取）**：所有白名单与 Enum 均由 [hoi4_grounding.py](../../tools/hoi4_grounding.py) 直接解析游戏自带 `documentation/*.md` 与 `common/` 原版文件生成，禁止手工抄写 API 列表。
+2. **第二层（对标原版 1.19.2 语料回归测试）**：用 [hoi4_verify.py](../../tools/hoi4_verify.py) 直接扫描 Paradox 官方 1.19.2 原版全量脚本（`national_focus`、`dynamic_modifiers`、`scripted_guis` 等）。事实上，正是靠这一步才抓出了校验器早期漏掉的 `IF` 嵌套、`mio:` 作用域、`country_tag_aliases`（如 `SOU`）、`COUNTRY` 级建筑数量检查与 `prioritize` 语法。**对原版语料持续回归压测，是校验器唯一靠谱的“外部标尺”。**
 3. **第三层（真实引擎运行态终审）**：静态检查能提前拦截 90%+ 的语法、作用域、API 幻觉、跨文件断链、BOM 与定点数溢出，但 C++ 引擎内部逻辑（如图片尺寸、GUI 坐标遮挡、运行期数值平衡）**必须由游戏 `-debug` 模式 + `error.log` 做最终签收**（即模块 5 运行态探针回路）。
 
 ### 你的日常指挥流程（不再写“许愿式 Prompt”）
 1. **构思前先查边界**：读本讲义 + `python3 tools/hoi4_grounding.py query <关键词>` 确认机制是否存在于 1.19.2。
-2. **下发声明式任务**：指定采用 **L1 IR 编译器**（[hoi4_ir_compiler.py](file:///home/c6h4o2/dev/1947-Victory-Day/tools/hoi4_ir_compiler.py) + [world_topology.json](file:///home/c6h4o2/dev/1947-Victory-Day/docs/hoi4-modding/world_topology.json)）或 **L2 黄金切片**（[tools/slices/](file:///home/c6h4o2/dev/1947-Victory-Day/tools/slices/README.md)），并附带 [CONTRACTS.md](file:///home/c6h4o2/dev/1947-Victory-Day/docs/hoi4-modding/CONTRACTS.md)。
+2. **下发声明式任务**：指定采用 **L1 IR 编译器**（[hoi4_ir_compiler.py](../../tools/hoi4_ir_compiler.py) + [world_topology.json](world_topology.json)）或 **L2 黄金切片**（[tools/slices/](../../tools/slices/README.md)），并附带 [CONTRACTS.md](CONTRACTS.md)。
 3. **强制机器门禁验收**：要求 Agent 交差前运行 `hoi4_verify.py --strict`（与改地图时的 `hoi4_map_check.py`），**静态 0 报错后再开游戏实测**。

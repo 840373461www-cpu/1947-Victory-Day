@@ -16,7 +16,10 @@ scripted_gui = {
 			action_invest_button_click = {
 				set_temp_variable = { tmp_cost = 25 }
 				prim_try_spend_treasury = yes
-				add_political_power = 15
+				if = {
+					limit = { check_variable = { tmp_tx_ok = 1 } }
+					add_political_power = 15
+				}
 			}
 		}
 

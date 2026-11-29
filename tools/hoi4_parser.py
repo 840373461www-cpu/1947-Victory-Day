@@ -7,6 +7,8 @@ nested blocks, mixed arrays) and strict UTF-8-BOM localisation validation.
 """
 from __future__ import annotations
 
+import re
+
 from dataclasses import dataclass, field
 from typing import Iterator, Union
 
@@ -354,8 +356,9 @@ def parse_loc_yml(raw: bytes, path: str = "<string>") -> tuple[str | None, dict[
             continue
         if lang is None:
             # Expect l_<language>:
-            if stripped.endswith(":") and stripped[:-1].startswith("l_") and " " not in stripped[:-1]:
-                lang = stripped[:-1]
+            header = re.fullmatch(r"(l_[A-Za-z_]+):", stripped)
+            if header:
+                lang = header.group(1)
                 continue
             errors.append(
                 ParseError(
