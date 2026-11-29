@@ -1,2 +1,2 @@
 ﻿l_simp_chinese:
- VD_XY_NODE_TT:0 "[THIS.GetName] (X:[?vd_node_x|0], Y:[?vd_node_y|0])"
+ VD_XY_NODE_TT:0 "节点 [?i|0] (X:[?vd_node_x_array^i|0], Y:[?vd_node_y_array^i|0])"

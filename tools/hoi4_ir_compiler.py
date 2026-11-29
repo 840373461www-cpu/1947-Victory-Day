@@ -26,6 +26,8 @@ from typing import Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hoi4_verify import verify_paths
+from hoi4_parser import parse_pdx
+from jsonschema import Draft202012Validator
 
 REPO = Path(__file__).resolve().parent.parent
 API_JSON = REPO / "docs" / "hoi4-modding" / "api_1.19.2.json"
@@ -50,7 +52,7 @@ def format_pdx_value(val: Any, indent: int = 0) -> str:
             return s
         if re.fullmatch(r"[A-Za-z0-9_.\-:]+", s):
             return s
-        return f'"{s}"'
+        return json.dumps(s, ensure_ascii=False)
     if isinstance(val, list):
         if all(not isinstance(x, (dict, list)) for x in val):
             inner = " ".join(format_pdx_value(x) for x in val)
@@ -75,10 +77,18 @@ def format_pdx_value(val: Any, indent: int = 0) -> str:
 
 def format_raw_or_dict_block(spec: Any, indent: int) -> str:
     pad = "\t" * indent
+    if isinstance(spec, list):
+        spec = "\n".join(spec)
     if isinstance(spec, str):
+        body = spec.strip()
+        if body.startswith("{") and body.endswith("}"):
+            body = body[1:-1].strip()
+        _, errors = parse_pdx(body)
+        if errors:
+            first = errors[0]
+            raise IRCompileError(f"Invalid script body at {first.line}:{first.col}: {first.message}")
         lines = ["{"]
-        for line in spec.strip().splitlines():
-            lines.append(f"{pad}\t{line.strip()}")
+        lines.extend(f"{pad}\t{line}" for line in body.splitlines())
         lines.append(f"{pad}}}")
         return "\n".join(lines)
     if isinstance(spec, dict):
@@ -89,13 +99,14 @@ def format_raw_or_dict_block(spec: Any, indent: int) -> str:
 class SymbolResolver:
     def __init__(self, topology: dict | None):
         self.states = topology.get("states", {}) if topology else {}
-        self.by_name: dict[str, list[int]] = {}
+        self.by_name: dict[str, set[int]] = {}
         for sid_str, st in self.states.items():
             sid = int(sid_str)
-            self.by_name.setdefault(st["name"].lower(), []).append(sid)
-            # Also index stripped STATE_ prefix if any
-            short = re.sub(r"^state_", "", st["name"].lower())
-            self.by_name.setdefault(short, []).append(sid)
+            aliases = {st["name"], sid_str, *st.get("aliases", [])}
+            for alias in aliases:
+                keys = {alias.casefold(), re.sub(r"[^\w]+", "_", alias.casefold()).strip("_")}
+                for key in keys:
+                    self.by_name.setdefault(key, set()).add(sid)
 
     def resolve_state(self, ref: str | int) -> int:
         if isinstance(ref, int):
@@ -109,33 +120,40 @@ class SymbolResolver:
                 raise IRCompileError(f"State ID {sid} not found in world_topology.json")
             return sid
         if s.startswith("@state:"):
-            token = s[7:].strip()
+            token = s[7:].strip().strip('"')
             if token.isdigit():
                 sid = int(token)
                 if self.states and str(sid) not in self.states:
                     raise IRCompileError(f"Symbol {s} -> ID {sid} not found in world_topology.json")
                 return sid
-            matches = self.by_name.get(token.lower(), [])
+            matches = self.by_name.get(token.casefold(), set())
             if len(matches) == 1:
-                return matches[0]
+                return next(iter(matches))
             if len(matches) > 1:
                 raise IRCompileError(f"Ambiguous state symbol '{s}': matches {matches}")
             raise IRCompileError(f"Unknown state symbol '{s}' (no match in world_topology.json)")
         raise IRCompileError(f"Invalid state reference '{ref}' (use integer ID or @state:<id_or_name>)")
 
     def resolve_text(self, obj: Any) -> Any:
+        """Resolve references only inside an explicitly selected script field."""
         if isinstance(obj, str):
-            def repl(m: re.Match) -> str:
-                return str(self.resolve_state(m.group(0)))
-            return re.sub(r"@state:[A-Za-z0-9_]+", repl, obj)
+            return re.sub(r'@state:(?:"[^"]+"|[\w-]+)',
+                          lambda m: str(self.resolve_state(m.group(0))), obj)
         if isinstance(obj, list):
             return [self.resolve_text(x) for x in obj]
         if isinstance(obj, dict):
-            return {k: self.resolve_text(v) for k, v in obj.items()}
+            return {self.resolve_text(k): self.resolve_text(v) for k, v in obj.items()}
         return obj
 
 
 def validate_ir_schema(ir: dict, api: dict) -> None:
+    schema = json.loads((REPO / "docs/hoi4-modding/ir_schema.json").read_text())
+    errors = sorted(Draft202012Validator(schema).iter_errors(ir),
+                    key=lambda error: str(list(error.absolute_path)))
+    if errors:
+        error = errors[0]
+        location = ".".join(str(part) for part in error.absolute_path) or "<root>"
+        raise IRCompileError(f"IR schema {location}: {error.message}")
     if not isinstance(ir, dict):
         raise IRCompileError("IR root must be a JSON object")
     prefix = ir.get("mod_prefix")
@@ -163,9 +181,6 @@ def validate_ir_schema(ir: dict, api: dict) -> None:
     for idea in ir.get("ideas", []):
         if not idea.get("id"):
             raise IRCompileError("Idea missing required field 'id'")
-        mod_blk = idea.get("modifier")
-        if mod_blk is not None and not isinstance(mod_blk, dict):
-            raise IRCompileError(f"Idea '{idea['id']}' modifier must be an object")
 
     for ft in ir.get("focus_trees", []):
         if not ft.get("id") or not ft.get("country_tag"):
@@ -177,7 +192,7 @@ def validate_ir_schema(ir: dict, api: dict) -> None:
         eid = ev.get("id", "")
         if "." not in eid:
             raise IRCompileError(f"Event '{eid}' id must be '<namespace>.<num>'")
-        if not ev.get("options"):
+        if not ev.get("hidden") and not ev.get("options"):
             raise IRCompileError(f"Event '{eid}' must define at least one option")
 
 
@@ -213,8 +228,19 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None) -> lis
     resolver = SymbolResolver(topology)
     run_topology_assertions(ir.get("assertions", []), resolver)
 
-    # Resolve @state:... tokens across entire IR copy
-    ir = resolver.resolve_text(ir)
+    # Transform only supported script fields. Localised prose is preserved verbatim.
+    ir = json.loads(json.dumps(ir))
+    script_fields = {"allowed", "available", "visible", "trigger", "bypass", "modifier",
+                     "completion_reward", "complete_effect", "remove_effect", "immediate",
+                     "effect", "ai_chance"}
+    def resolve_fields(value):
+        if isinstance(value, list):
+            return [resolve_fields(item) for item in value]
+        if isinstance(value, dict):
+            return {key: resolver.resolve_text(item) if key in script_fields else resolve_fields(item)
+                    for key, item in value.items()}
+        return value
+    ir = resolve_fields(ir)
 
     prefix = ir["mod_prefix"]
     lang = ir.get("localisation_lang", "simp_chinese")
@@ -252,7 +278,9 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None) -> lis
                 f"graphical_culture = {gc}\ngraphical_culture_2d = {gc2}\ncolor = {{ {color[0]} {color[1]} {color[2]} }}\n",
             )
             cap = resolver.resolve_state(t["capital"])
-            h_lines = [f"capital = {cap}", "oob = \"\""]
+            h_lines = [f"capital = {cap}"]
+            if t.get("oob"):
+                h_lines.append(f'oob = {json.dumps(t["oob"])}')
             if "research_slots" in t:
                 h_lines.append(f"set_research_slots = {int(t['research_slots'])}")
             if "stability" in t:
@@ -294,12 +322,14 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None) -> lis
                 register_sprite(ps, "gfx/interface/ideas/idea_unknown.dds")
                 lines.append("\t\tportraits = {")
                 lines.append(f"\t\t\tcivilian = {{ large = {pl} small = {ps} }}")
+                if "corps_commander" in ch:
+                    lines.append(f"\t\t\tarmy = {{ large = {pl} small = {ps} }}")
                 lines.append("\t\t}")
                 if "country_leader" in ch:
                     cl = ch["country_leader"]
                     lines.append("\t\tcountry_leader = {")
                     lines.append(f"\t\t\tideology = {cl['ideology']}")
-                    lines.append(f"\t\t\texpire = \"{cl.get('expire', '1965.1.1.1')}\"")
+                    lines.append("\t\t\texpire = " + json.dumps(cl.get("expire", "1965.1.1.1")))
                     if cl.get("traits"):
                         lines.append(f"\t\t\ttraits = {{ {' '.join(cl['traits'])} }}")
                     lines.append("\t\t}")
@@ -343,7 +373,9 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None) -> lis
                 loc_entries.append((f"{iid}_desc", idea.get("desc", f"{iid} description")))
                 lines.append(f"\t\t{iid} = {{")
                 if idea.get("picture"):
-                    lines.append(f"\t\t\tpicture = {idea['picture']}")
+                    picture = idea["picture"].removeprefix("GFX_idea_")
+                    register_sprite(f"GFX_idea_{picture}")
+                    lines.append(f"\t\t\tpicture = {picture}")
                 lines.append(f"\t\t\tremoval_cost = {idea.get('removal_cost', -1)}")
                 if "allowed" in idea:
                     lines.append(f"\t\t\tallowed = {format_raw_or_dict_block(idea['allowed'], 3)}")
@@ -352,7 +384,7 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None) -> lis
                 if "available" in idea:
                     lines.append(f"\t\t\tavailable = {format_raw_or_dict_block(idea['available'], 3)}")
                 if "modifier" in idea:
-                    lines.append(f"\t\t\tmodifier = {format_pdx_value(idea['modifier'], 3)}")
+                    lines.append(f"\t\t\tmodifier = {format_raw_or_dict_block(idea['modifier'], 3)}")
                 lines.append("\t\t}")
             lines.append("\t}")
         lines.append("}")
@@ -363,6 +395,42 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None) -> lis
         ft_id = ft["id"]
         ctag = ft["country_tag"]
         focuses = ft.get("focuses", [])
+        focus_by_id = {focus["id"]: focus for focus in focuses}
+        if len(focus_by_id) != len(focuses):
+            raise IRCompileError(f"Focus tree '{ft_id}' has duplicate focus IDs")
+        requirements = {}
+        exclusions = {fid: set() for fid in focus_by_id}
+        for focus in focuses:
+            fid = focus["id"]
+            parents = focus.get("parent", [])
+            parents = [parents] if isinstance(parents, str) else parents
+            if "prerequisites" in focus and parents:
+                raise IRCompileError(f"Focus '{fid}' must choose parent or prerequisites")
+            requirements[fid] = focus.get("prerequisites", [[parent] for parent in parents])
+            refs = [ref for group in requirements[fid] for ref in group]
+            refs += focus.get("mutually_exclusive", [])
+            if focus.get("relative_position_id"):
+                refs.append(focus["relative_position_id"])
+            for target in refs:
+                if target not in focus_by_id or target == fid:
+                    raise IRCompileError(f"Focus '{fid}' has invalid reference '{target}'")
+            for target in focus.get("mutually_exclusive", []):
+                exclusions[fid].add(target)
+                exclusions[target].add(fid)
+        visiting, visited = set(), set()
+        def check_prerequisites(fid):
+            if fid in visiting:
+                raise IRCompileError(f"Focus tree '{ft_id}' has a prerequisite cycle at '{fid}'")
+            if fid in visited:
+                return
+            visiting.add(fid)
+            for group in requirements[fid]:
+                for target in group:
+                    check_prerequisites(target)
+            visiting.remove(fid)
+            visited.add(fid)
+        for fid in focus_by_id:
+            check_prerequisites(fid)
         abs_pos: dict[str, tuple[int, int]] = {}
         occupied: dict[tuple[int, int], str] = {}
 
@@ -384,15 +452,15 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None) -> lis
                 else:
                     parents_list = []
 
-                if parents_list and parents_list[0] not in abs_pos:
+                anchor = f.get("relative_position_id") or (parents_list[0] if parents_list else None)
+                if anchor and anchor not in abs_pos:
                     next_pending.append(f)
                     continue
 
-                if parents_list and "x" not in f and "y" not in f:
-                    anchor = parents_list[0]
+                if anchor and (f.get("relative_position_id") or ("x" not in f and "y" not in f)):
                     px, py = abs_pos[anchor]
-                    dx = int(f.get("dx", 0))
-                    dy = int(f.get("dy", 1))
+                    dx = int(f.get("x", f.get("dx", 0)))
+                    dy = int(f.get("y", f.get("dy", 1)))
                     ax, ay = px + dx, py + dy
                     rel_parent = anchor
                 else:
@@ -437,21 +505,17 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None) -> lis
             lines.append(f"\t\ticon = {icon}")
             if rel_parent:
                 lines.append(f"\t\trelative_position_id = {rel_parent}")
-                lines.append(f"\t\tx = {int(f.get('dx', 0))}")
-                lines.append(f"\t\ty = {int(f.get('dy', 1))}")
+                lines.append(f"\t\tx = {int(f.get('x', f.get('dx', 0)))}")
+                lines.append(f"\t\ty = {int(f.get('y', f.get('dy', 1)))}")
             else:
                 lines.append(f"\t\tx = {ax}")
                 lines.append(f"\t\ty = {ay}")
             lines.append(f"\t\tcost = {f.get('cost', 5)}")
 
-            parents = f.get("parent")
-            if isinstance(parents, str):
-                lines.append(f"\t\tprerequisite = {{ focus = {parents} }}")
-            elif isinstance(parents, list):
-                for p in parents:
-                    lines.append(f"\t\tprerequisite = {{ focus = {p} }}")
-            for me in f.get("mutually_exclusive", []):
-                lines.append(f"\t\tmutually_exclusive = {{ focus = {me} }}")
+            for group in requirements[fid]:
+                lines.append("\t\tprerequisite = { " + " ".join(f"focus = {target}" for target in group) + " }")
+            if exclusions[fid]:
+                lines.append("\t\tmutually_exclusive = { " + " ".join(f"focus = {target}" for target in sorted(exclusions[fid])) + " }")
             if f.get("search_filters"):
                 lines.append(f"\t\tsearch_filters = {{ {' '.join(f['search_filters'])} }}")
             if "available" in f:
@@ -484,6 +548,8 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None) -> lis
                 clines.append(f"\tallowed = {format_raw_or_dict_block(c['allowed'], 1)}")
             if "visible" in c:
                 clines.append(f"\tvisible = {format_raw_or_dict_block(c['visible'], 1)}")
+            if c.get("scripted_gui"):
+                clines.append(f"\tscripted_gui = {c['scripted_gui']}")
             clines.append("}")
         emit(f"common/decisions/categories/{prefix}_decision_categories.txt", "\n".join(clines) + "\n")
 
@@ -516,7 +582,7 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None) -> lis
                     if ek in d:
                         dlines.append(f"\t\t{ek} = {format_raw_or_dict_block(d[ek], 2)}")
                 if "modifier" in d:
-                    dlines.append(f"\t\tmodifier = {format_pdx_value(d['modifier'], 2)}")
+                    dlines.append(f"\t\tmodifier = {format_raw_or_dict_block(d['modifier'], 2)}")
                 dlines.append("\t}")
             dlines.append("}")
         emit(f"common/decisions/{prefix}_decisions.txt", "\n".join(dlines) + "\n")
@@ -541,6 +607,9 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None) -> lis
                 register_sprite(ev["picture"], "gfx/event_pictures/report_event_generic_sign_treaty1.dds")
                 elines.append(f"\tpicture = {ev['picture']}")
             elines.append(f"\tis_triggered_only = {'yes' if ev.get('is_triggered_only', True) else 'no'}")
+            for flag in ("hidden", "major"):
+                if flag in ev:
+                    elines.append(f"\t{flag} = {format_pdx_value(ev[flag])}")
             if ev.get("fire_only_once"):
                 elines.append("\tfire_only_once = yes")
             if "trigger" in ev:
@@ -552,16 +621,13 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None) -> lis
                 loc_entries.append((okey, opt.get("name", f"Option {idx}")))
                 elines.append("\toption = {")
                 elines.append(f"\t\tname = {okey}")
+                if "ai_chance" in opt:
+                    elines.append(f"\t\tai_chance = {format_raw_or_dict_block(opt['ai_chance'], 2)}")
                 if "trigger" in opt:
                     elines.append(f"\t\ttrigger = {format_raw_or_dict_block(opt['trigger'], 2)}")
                 if "effect" in opt:
-                    eff_raw = opt["effect"].strip() if isinstance(opt["effect"], str) else None
-                    if eff_raw is not None:
-                        for ln in eff_raw.splitlines():
-                            elines.append(f"\t\t{ln.strip()}")
-                    elif isinstance(opt["effect"], dict):
-                        for ek, evv in opt["effect"].items():
-                            elines.append(f"\t\t{ek} = {format_pdx_value(evv, 2)}")
+                    body = format_raw_or_dict_block(opt["effect"], 2).splitlines()[1:-1]
+                    elines.extend(body)
                 elines.append("\t}")
             elines.append("}")
         emit(f"events/{prefix}_events.txt", "\n".join(elines) + "\n")
@@ -585,8 +651,8 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None) -> lis
             if k in seen_k:
                 continue
             seen_k.add(k)
-            esc = str(v).replace('"', '\\"')
-            yl.append(f' {k}:0 "{esc}"')
+            esc = json.dumps(str(v), ensure_ascii=False)
+            yl.append(f' {k}:0 {esc}')
         emit(f"localisation/{lang}/{prefix}_generated_l_{lang}.yml", "\n".join(yl) + "\n", bom=True)
 
     return written

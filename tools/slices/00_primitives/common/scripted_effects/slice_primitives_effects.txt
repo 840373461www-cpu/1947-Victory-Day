@@ -11,23 +11,12 @@ prim_clamp_scratch = {
     clamp_temp_variable = { var = tmp_out min = tmp_min max = tmp_max }
 }
 
-# Input tmp_base and tmp_pct in [-100, 100] -> tmp_out.
-# Small magnitudes multiply first to retain 0.001 precision.
-# Large magnitudes divide first to keep intermediates within fixed-point limits.
+# Input tmp_base, tmp_pct -> tmp_out. 1.19.2 a729 preserves 0.05/100*50 = 0.025.
+# Divide first to reduce the intermediate magnitude.
 prim_safe_pct_of = {
     set_temp_variable = { tmp_out = tmp_base }
-    if = {
-        limit = {
-            check_variable = { tmp_base > -20000 }
-            check_variable = { tmp_base < 20000 }
-        }
-        multiply_temp_variable = { tmp_out = tmp_pct }
-        divide_temp_variable = { var = tmp_out value = 100 if_zero = 0 }
-    }
-    else = {
-        divide_temp_variable = { var = tmp_out value = 100 if_zero = 0 }
-        multiply_temp_variable = { tmp_out = tmp_pct }
-    }
+    divide_temp_variable = { var = tmp_out value = 100 }
+    multiply_temp_variable = { tmp_out = tmp_pct }
 }
 
 # Call in the scope owning the dynamic modifier after an interactive change.

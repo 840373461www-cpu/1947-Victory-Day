@@ -23,7 +23,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hoi4_parser import BareValueNode, BlockNode, parse_pdx_file
+from hoi4_parser import BareValueNode, BlockNode, parse_pdx_file, parse_loc_file
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT_VANILLA = Path(os.environ.get("HOI4_VANILLA", "/mnt/windows_e/Hearts of Iron IV"))
@@ -45,13 +45,38 @@ def resolve_map_file(mod_root: Path, vanilla: Path | None, rel: str) -> tuple[Pa
 def load_merged_dir(mod_root: Path, vanilla: Path | None, rel_dir: str) -> list[tuple[Path, str]]:
     """HOI4 merges history/states and map/strategicregions by overriding identical filenames."""
     by_name: dict[str, tuple[Path, str]] = {}
-    if vanilla and (vanilla / rel_dir).is_dir():
+    descriptor = mod_root / "descriptor.mod"
+    replaced = False
+    if descriptor.is_file():
+        text = descriptor.read_text(encoding="utf-8-sig")
+        replacements = re.findall(r'replace_path\s*=\s*"([^"]+)"', text)
+        replaced = any(rel_dir == item.rstrip("/") or rel_dir.startswith(item.rstrip("/") + "/") for item in replacements)
+    if vanilla and not replaced and (vanilla / rel_dir).is_dir():
         for p in sorted((vanilla / rel_dir).glob("*.txt")):
             by_name[p.name] = (p, "vanilla")
     if (mod_root / rel_dir).is_dir():
         for p in sorted((mod_root / rel_dir).glob("*.txt")):
             by_name[p.name] = (p, "mod")
     return list(by_name.values())
+
+
+def state_aliases(mod_root: Path, vanilla: Path | None) -> dict[str, set[str]]:
+    """Read effective English/Chinese names, including replace localisation overlays."""
+    names: dict[str, set[str]] = collections.defaultdict(set)
+    for language in ("english", "simp_chinese"):
+        files = {}
+        for root in (vanilla, mod_root):
+            if root and (root / "localisation" / language).is_dir():
+                for path in sorted((root / "localisation" / language).rglob("*.yml")):
+                    files[str(path.relative_to(root / "localisation" / language))] = path
+        effective = {}
+        for rel, path in sorted(files.items(), key=lambda item: ("replace/" in item[0], item[0])):
+            _, entries, _ = parse_loc_file(str(path))
+            effective.update({key: value for key, (_, value) in entries.items()})
+        for key, value in effective.items():
+            if key.startswith("STATE_") and not any(marker in value for marker in ("$", "[", "§")):
+                names[key].add(value)
+    return names
 
 
 def parse_definition_csv(path: Path) -> tuple[dict[int, dict], dict[int, int]]:
@@ -824,6 +849,7 @@ def run_map_check(mod_root: Path, vanilla: Path | None, write_inspector: bool = 
                     state_adj[su].add(s_v[0])
                     state_adj[s_v[0]].add(su)
 
+        aliases = state_aliases(mod_root, vanilla)
         topo_states = {}
         for sid, st in sorted(states.items()):
             st_provs = st["provinces"]
@@ -835,6 +861,9 @@ def run_map_check(mod_root: Path, vanilla: Path | None, write_inspector: bool = 
             topo_states[str(sid)] = {
                 "id": sid,
                 "name": st["name"],
+                "aliases": sorted(aliases.get(st["name"], set()) | {
+                    re.sub(r"^\d+\s*-\s*", "", Path(st["file"]).stem)
+                }),
                 "owner": st["owner"],
                 "cores": st["cores"],
                 "manpower": st["manpower"],

@@ -17,7 +17,7 @@ import hoi4_map_check
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hoi4_ir_compiler import IRCompileError, compile_ir
+from hoi4_ir_compiler import IRCompileError, compile_ir, SymbolResolver, format_pdx_value, format_raw_or_dict_block
 from hoi4_verify import verify_paths, GroundingContext, verify_pdx_semantic
 from hoi4_parser import parse_pdx, parse_loc_yml
 from hoi4_grounding import parse_scripted_gui_spec
@@ -173,6 +173,12 @@ focus_tree = { id = test
     assert_code(parse_loc_yml(b'\xef\xbb\xbfl_simp_chinese: # comment\n KEY:0 "text"\n')[2],
                 "MISSING_LOC_HEADER", "1.19.2 rejects header comments in engine")
 
+    assert_code(semantic("common/scripted_triggers/regression.txt",
+                        "test = { check_variable = { treasury >= cost } }"),
+                "INVALID_VARIABLE_COMPARISON", "engine rejected >= shorthand")
+    assert not semantic("common/scripted_triggers/regression.txt",
+                        "test = { check_variable = { var = treasury value = cost compare = greater_than_or_equals } }")
+
     with patch.object(modkit, "pending_set", return_value={"pending"}), \
          patch.object(modkit, "allow_set", return_value={"allowed"}), \
          contextlib.redirect_stdout(io.StringIO()):
@@ -194,6 +200,69 @@ focus_tree = { id = test
         for issues, expected in (([], 0), ([{"severity": "error"}], 1)):
             with patch.object(hoi4_map_check, "run_map_check", return_value={"issues": issues}):
                 assert hoi4_map_check.main() == expected
+
+    resolver = SymbolResolver(topo)
+    assert resolver.resolve_state("@state:nanjing") == 1035
+    assert resolver.resolve_state("@state:南京") == 1035
+    assert resolver.resolve_state("@state:jiangsu") == 598
+    assert resolver.resolve_state("@state:江苏") == 598
+    assert not parse_pdx("name = " + format_pdx_value('a "quoted" name'))[1]
+    assert not parse_pdx(format_raw_or_dict_block("{ add_political_power = 1 }", 0)[1:-1])[1]
+
+    for source, codes in (
+        ("x = { 613 = { add_building_construction = { type = infra lvl = 1 } } }",
+         {"UNKNOWN_PARAMETER", "MISSING_PARAMETER", "UNKNOWN_BUILDING"}),
+        ("x = { country_event = { id = vd47_sample.1 day = 3 } }", {"UNKNOWN_PARAMETER"}),
+        ("x = { add_timed_idea = { idea = no_such_idea duration = 90 } }",
+         {"UNKNOWN_PARAMETER", "MISSING_PARAMETER", "UNKNOWN_IDEA"}),
+        ("x = { recruit_character = no_such_character }", {"UNKNOWN_CHARACTER"}),
+    ):
+        issues = semantic("common/scripted_effects/regression.txt", source)
+        for code in codes:
+            assert_code(issues, code, source)
+    assert not [i for i in semantic("common/scripted_effects/regression.txt",
+        "x = { country_event = { id = vd47_sample.1 months = 1 random = 5 } add_timed_idea = { idea = war_economy months = 1 } }")
+        if i.severity == "error"]
+
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        # A GUI callback must exist in its own window or a bound entry template.
+        (base / "interface").mkdir()
+        (base / "interface/test.gui").write_text('guiTypes = { containerWindowType = { name = "test_window" buttonType = { name = "real_button" } } }')
+        local_ctx = GroundingContext(api, base, VANILLA)
+        for button, expected in (("real_button", False), ("invented_button", True)):
+            root, errors = parse_pdx('scripted_gui = { test = { context_type = player_context window_name = "test_window" dirty = x effects = { '+button+'_click = { add_political_power = 1 } } } }')
+            issues = []
+            verify_pdx_semantic("common/scripted_guis/test.txt", root, local_ctx, issues)
+            assert bool([i for i in issues if i.code == "UNKNOWN_GUI_ELEMENT"]) == expected
+        minimal = {"mod_prefix": "TEST", "tags": [{"tag": "ZZZ", "capital": "@state:南京", "oob": "ZZZ_1951"}],
+                   "ideas": [{"id": "test_idea", "picture": "test_custom_icon", "desc": "原样 @state:613"}],
+                   "focus_trees": [{"id": "test_tree", "country_tag": "ZZZ", "focuses": [
+                       {"id": "a", "icon": "GFX_goal_unknown", "x": 0, "y": 0, "mutually_exclusive": ["b"]},
+                       {"id": "b", "icon": "GFX_goal_unknown", "x": 2, "y": 0},
+                       {"id": "c", "icon": "GFX_goal_unknown", "prerequisites": [["a", "b"]],
+                        "relative_position_id": "a", "dx": 0, "dy": 1,
+                        "completion_reward": ["if = { limit = { always = yes } add_political_power = 1 }",
+                                              "if = { limit = { always = yes } add_political_power = 2 }"]}]}]}
+        written = compile_ir(minimal, base / "valid", api, topo)
+        history = next(p for p in written if "history/countries" in str(p)).read_text()
+        assert 'oob = "ZZZ_1951"' in history and "capital = 1035" in history
+        tree = (base / "valid/common/national_focus/test_tree.txt").read_text()
+        assert "prerequisite = { focus = a focus = b }" in tree
+        assert tree.count("mutually_exclusive =") == 2
+        assert tree.count("if =") == 2
+        gfx = (base / "valid/interface/TEST_generated.gfx").read_text()
+        assert "GFX_idea_test_custom_icon" in gfx
+        loc = (base / "valid/localisation/simp_chinese/TEST_generated_l_simp_chinese.yml").read_text(encoding="utf-8-sig")
+        assert "原样 @state:613" in loc
+        for mutation in ({"scientist": {}}, {"focus_trees": [{"id": "t", "country_tag": "ZZZ", "focuses": [
+                {"id": "a", "icon": "GFX_goal_unknown", "x": 1}]}]},
+                {"events": [{"id": "test.1", "options": [{"ai_chanc": {"factor": 1}}]}]}):
+            try:
+                compile_ir({"mod_prefix": "TEST", **mutation}, base / "bad", api, topo)
+                raise AssertionError("Unknown/partial IR fields must be rejected")
+            except IRCompileError:
+                pass
 
     # Non-circular regression covers different original engine entry points.
     for rel in ("common/national_focus/afghanistan.txt", "common/national_focus/usa.txt",

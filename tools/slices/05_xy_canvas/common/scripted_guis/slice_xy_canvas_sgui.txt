@@ -13,15 +13,15 @@ scripted_gui = {
 				array = vd_xy_nodes_array
 				value = v
 				index = i
-				change_scope = yes
+				change_scope = no
 				entry_container = "vd_xy_node_entry"
 			}
 		}
 
 		properties = {
 			node_marker_icon = {
-				x = vd_node_x
-				y = vd_node_y
+				x = vd_node_x_array^i
+				y = vd_node_y_array^i
 			}
 		}
 

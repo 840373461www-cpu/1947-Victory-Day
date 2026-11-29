@@ -13,8 +13,10 @@ import re
 import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from functools import lru_cache
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hoi4_parameters import parameter_errors, reference_errors
 from hoi4_parser import AssignmentNode, BareValueNode, BlockNode, ParseError, parse_loc_file, parse_pdx_file
 
 REPO = Path(__file__).resolve().parent.parent
@@ -146,6 +148,17 @@ def is_scope_ref_token(key: str, known_tags: set[str], known_chars: set[str] | N
     return None
 
 
+@lru_cache(maxsize=512)
+def definition_root(path: str, mtime_ns: int, size: int):
+    # File identity invalidates cached read-only ASTs after an edit.
+    return parse_pdx_file(path)[0]
+
+
+def cached_definition(path: Path):
+    stat = path.stat()
+    return definition_root(str(path), stat.st_mtime_ns, stat.st_size)
+
+
 @dataclass
 class Issue:
     path: str
@@ -200,6 +213,12 @@ class GroundingContext:
                 continue
             seen_roots.add(rr)
             self._scan_db(r, is_vanilla=False)
+
+        # Overlay order matters. Use the original ordered root list.
+        self.database_roots = ([vanilla] if vanilla else []) + [r for r in roots if not vanilla or r.resolve() != vanilla.resolve()]
+        self.has_vanilla_root = vanilla is not None
+        self._gui_windows = None
+        self._load_reference_definitions(vanilla)
 
         self.modifiers_lower: set[str] = {m.lower() for m in self.modifiers} | {m.lower() for m in self.mod_defs}
         # Build regexes for template modifiers so mod-defined ideologies/buildings/resources work
@@ -312,6 +331,63 @@ class GroundingContext:
                     lang, entries, _ = parse_loc_file(str(p))
                     if lang:
                         self.loc_keys.setdefault(lang, set()).update(entries.keys())
+
+    def effective_files(self, directory: str, pattern: str):
+        files = {}
+        for index, root in enumerate(self.database_roots):
+            if root is None or (self.has_vanilla_root and index == 0 and self._is_replaced(directory)):
+                continue
+            base = root / directory
+            if base.is_dir():
+                for path in sorted(base.rglob(pattern)):
+                    files[str(path.relative_to(base))] = path
+        return list(files.values())
+
+    def _load_reference_definitions(self, vanilla):
+        if vanilla and vanilla.is_dir():
+            self.ideas = set()
+            self.characters = set()
+        for path in self.effective_files("common/ideas", "*.txt"):
+            ideas = cached_definition(path).get("ideas")
+            if isinstance(ideas, BlockNode):
+                for category in ideas.assignments():
+                    if isinstance(category.value, BlockNode):
+                        self.ideas.update(item.key for item in category.value.assignments())
+        for path in self.effective_files("common/characters", "*.txt"):
+            characters = cached_definition(path).get("characters")
+            if isinstance(characters, BlockNode):
+                for character in characters.assignments():
+                    self.characters.add(character.key)
+                    if isinstance(character.value, BlockNode):
+                        variants = [character.value] + [
+                            node.value for node in character.value.get_all("instance")
+                            if isinstance(node.value, BlockNode)]
+                        for variant in variants:
+                            for role in variant.get_all("advisor"):
+                                if isinstance(role.value, BlockNode):
+                                    token = role.value.get("idea_token")
+                                    if isinstance(token, BareValueNode):
+                                        self.ideas.add(token.value)
+
+    def gui_windows(self):
+        if self._gui_windows is not None:
+            return self._gui_windows
+        windows = {}
+        def collect(block):
+            names = set()
+            name = block.get("name")
+            if isinstance(name, BareValueNode):
+                names.add(name.value)
+            for node in block.assignments():
+                if isinstance(node.value, BlockNode):
+                    names.update(collect(node.value))
+            if isinstance(name, BareValueNode):
+                windows[name.value] = names
+            return names
+        for path in self.effective_files("interface", "*.gui"):
+            collect(cached_definition(path))
+        self._gui_windows = windows
+        return windows
 
     def is_valid_modifier(self, key: str) -> bool:
         kl = key.lower()
@@ -440,6 +516,10 @@ def verify_effect_statement(
 
     # Check 1.19.2 effects whitelist (case-insensitive)
     if low in ctx.effects_lower:
+        for node, code, message in parameter_errors(item, ctx):
+            issues.append(Issue(path, node.line, node.col, code, message))
+        for node, code, message in reference_errors(item, scope, ctx):
+            issues.append(Issue(path, node.line, node.col, code, message))
         eff_info = ctx.effects_lower[low]
         if not scope_compatible(eff_info["scopes"], scope):
             issues.append(
@@ -603,7 +683,17 @@ def verify_trigger_statement(
     if key in ctx.ideologies and scope_compatible(["COUNTRY"], scope):
         return
 
+    if low in ("check_variable", "check_temp_variable") and isinstance(item.value, BlockNode):
+        for parameter in item.value.assignments():
+            if parameter.op == ">=":
+                issues.append(Issue(path, parameter.line, parameter.col, "INVALID_VARIABLE_COMPARISON",
+                                    "1.19.2 rejects >= shorthand here; use var/value/compare = greater_than_or_equals"))
+
     if low in ctx.triggers_lower:
+        for node, code, message in parameter_errors(item, ctx):
+            issues.append(Issue(path, node.line, node.col, code, message))
+        for node, code, message in reference_errors(item, scope, ctx):
+            issues.append(Issue(path, node.line, node.col, code, message))
         trig_info = ctx.triggers_lower[low]
         if not scope_compatible(trig_info["scopes"], scope):
             issues.append(
@@ -675,6 +765,52 @@ def verify_modifier_block(
             )
         if isinstance(item.value, BareValueNode):
             check_fixed_point(item.value, item.key, path, issues)
+
+
+def verify_gui_bindings(gui, ctx, rel, issues):
+    windows = ctx.gui_windows()
+    window = gui.get("window_name")
+    if not isinstance(window, BareValueNode):
+        issues.append(Issue(rel, gui.line, gui.col, "MISSING_GUI_WINDOW", "scripted_gui requires window_name"))
+        return
+    if window.value not in windows:
+        issues.append(Issue(rel, window.line, window.col, "UNKNOWN_GUI_WINDOW", f"GUI window '{window.value}' not found"))
+        return
+    elements = set(windows[window.value])
+    lists = gui.get("dynamic_lists")
+    if isinstance(lists, BlockNode):
+        for entry in lists.assignments():
+            if entry.key not in elements:
+                issues.append(Issue(rel, entry.line, entry.col, "UNKNOWN_GUI_ELEMENT", f"Dynamic list '{entry.key}' not found in '{window.value}'"))
+            if isinstance(entry.value, BlockNode):
+                for field in entry.value.assignments():
+                    if field.key.endswith("entry_container") and isinstance(field.value, BareValueNode):
+                        name = field.value.value
+                        if name in windows:
+                            elements.update(windows[name])
+                        elif not ("[" in name or "$" in name):
+                            issues.append(Issue(rel, field.line, field.col, "UNKNOWN_GUI_WINDOW", f"List entry container '{name}' not found"))
+    for field in ("properties", "effects", "triggers"):
+        block = gui.get(field)
+        if not isinstance(block, BlockNode):
+            continue
+        for entry in block.assignments():
+            if field == "properties":
+                found = entry.key in elements
+            else:
+                found = False
+                for name in elements:
+                    if entry.key.startswith(name + "_"):
+                        suffix = entry.key[len(name) + 1:]
+                        if re.fullmatch(r"(?:(?:alt|control|shift)_)*(?:right_)?click(?:_enabled)?|visible|enabled", suffix):
+                            found = True
+                            break
+            if not found:
+                issues.append(Issue(rel, entry.line, entry.col, "UNKNOWN_GUI_ELEMENT",
+                                    f"{field} binding '{entry.key}' has no element in '{window.value}' or its list entries"))
+    parent = gui.get("parent_window_name")
+    if isinstance(parent, BareValueNode) and parent.value not in windows:
+        issues.append(Issue(rel, parent.line, parent.col, "UNKNOWN_GUI_PARENT", f"Parent window '{parent.value}' not found"))
 
 
 def verify_pdx_semantic(rel: str, root: BlockNode, ctx: GroundingContext, issues: list[Issue]) -> None:
@@ -894,6 +1030,7 @@ def verify_pdx_semantic(rel: str, root: BlockNode, ctx: GroundingContext, issues
                 if not isinstance(gui.value, BlockNode):
                     continue
                 gb = gui.value
+                verify_gui_bindings(gb, ctx, rel, issues)
                 ct = gb.get("context_type")
                 if isinstance(ct, BareValueNode) and valid_ctx and ct.value not in valid_ctx:
                     issues.append(

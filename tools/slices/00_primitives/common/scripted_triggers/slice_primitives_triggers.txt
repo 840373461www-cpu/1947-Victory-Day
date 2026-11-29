@@ -1,5 +1,5 @@
 # Paired atomic trigger for prim_try_spend_treasury
 # Expects temp_variable tmp_cost set by caller
 prim_can_spend_treasury = {
-	check_variable = { vd_treasury >= tmp_cost }
+	check_variable = { var = vd_treasury value = tmp_cost compare = greater_than_or_equals }
 }

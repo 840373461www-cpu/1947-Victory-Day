@@ -36,7 +36,7 @@
 ## 4. 数值量纲、性能与编码护栏
 
 - **32 位定点数安全区间**：合法范围 `[-2147483.648, +2147483.647]`。
-  - **量纲约定**：宏观经济/财政变量统一以 **百万（M）或十亿（B）** 为单位，单次乘法中间值禁止超过 `2,000,000`；百分比缩放优先使用 `tools/slices/00_primitives` 中的 `prim_safe_pct_of`（tmp_pct 范围为 [-100, 100]，|tmp_base| < 20000 时先乘后除，其余先除后乘；低于 0.001 的结果仍须考虑精度）。
+  - **量纲约定**：宏观经济/财政变量统一以 **百万（M）或十亿（B）** 为单位，单次乘法中间值禁止超过 `2,000,000`；百分比缩放优先使用 `tools/slices/00_primitives` 中的 `prim_safe_pct_of`（先除后乘；a729 实测能保留 0.05 / 100 * 50 = 0.025，精度及溢出边界应另行实测）。
 - **周期调度护栏**：禁止在全局 `on_daily` 中遍历国家或州列表；周期逻辑统一挂载 `on_monthly` / `on_weekly` 或带 `has_country_flag` 门控。
 - **UI 刷新护栏**：所有 `scripted_gui` 必须配置 `dirty = <var>`，并避免从零手写 `.gui`，优先实例化 `tools/slices/01_modal` ~ `05_xy_canvas`。
 - **本地化编码铁律**：所有 `localisation/<lang>/*_l_<lang>.yml` 必须为 **UTF-8 with BOM (`EF BB BF`)**，首行为 `l_<lang>:`，键值格式 ` key:0 "text"`。
@@ -72,3 +72,33 @@
 - 沿海标记按 Mod 现有位图修正。1148、1772、4233、11546、12040 已失去海岸，4131、8058、12650 现与海相邻。这八个定义行原先沿用原版，相关省份未配置港口设施。本次采用现有地图边界作为依据。
 - 原版地图基线与修复后的 Mod 地图均为零诊断。hoi4_map_check.py --strict 在任何 error 时返回 1，诊断必须带 severity。
 - 本地化小范围覆盖使用 localisation/<lang>/replace/*_l_<lang>.yml，仓库中英目录已有实例。新键仍放正常语言目录。
+
+
+## 7. 1.19.2 a729 真机签收（2026-11-29）
+
+本轮以独立临时 Mod 加载原版 1936 德国，在 1920×1080、DX11/Wine 下验收。临时包与截图、game.log、error.log 保存在 dist/runtime_probe 和 dist/probe_evidence。原版成就与 DLC 校验消息单独保留，以下结果均来自带 VDPROBE 的日志或前后画面对照。
+
+| 探针 | 实测结论与生成约束 |
+|---|---|
+| check_variable 的双等号 | 引擎对双等号报 unexpected token。保留单等号或 var/value/compare 写法。原语中的 >= 简写也被拒绝，已改成 compare = greater_than_or_equals。 |
+| 小量级百分比 | 原始先除后乘得到 0.025，先乘后除也得到 0.025。移除针对该例的量级分流。静态数值护栏是项目约定，不能用它推断所有指令的内部存储类型。 |
+| 动态修正按钮刷新 | 同一按钮回调中，总 political_power_factor 依次为 0.262、未强制时 0.262、强制后 0.612，游戏日期始终停在 1936.1.1.12。force_update_dynamic_modifier 在当前作用域立即刷新。 |
+| 决议仪表盘 | category 挂载成功，原版精灵确有 21 帧。帧 1 与帧 21 显示不同席位填充。初始化为 1，写入时 clamp 到 1..21，百分比值应先换算为帧值。 |
+| 坐标散点 | change_scope = no、平行 x/y 数组、array^i 和零宽高 slotsize 可用。20 个点沿固定 y 排列，横向间距 25。1×1 步长对照出现横向每点额外 1 像素，本例未出现纵向漂移。 |
+| 州面板 dirty | selected_state_context 可用 ROOT.vd_ui_dirty 跟踪国家变量，global.vd_ui_dirty 跟踪全局变量。写入必须对准同一作用域；控制台选中州后不带国家前缀的 set_var 会改州变量。通过显式 GER/global 写入并对照标记位置验证。 |
+| 按窗口名挂载与顶栏 | parent_window_name = "topbar" 成功挂载；其实际容器名为小写 topbar。x=960 的现有顶栏切片在本次 1080p 布局可见，未压住煤炭/市场入口。自定义 parent-name 探针标签故意位于按钮区，可见其叠放，不能据此承诺任意容器均适用。 |
+
+本地化表头行尾注释实测会报 Expected quotation mark，首行保持纯语言头。随包除法文档虽然列出 if_zero，除数为 0、if_zero=7 的样例实际仍得到 0。需要非零除零替代值时使用显式条件判断。
+
+
+## 8. P1-Must 输入与检查范围
+
+- IR 入口使用 [ir_schema.json](ir_schema.json) 严格校验。实现过的对象、角色和选项均拒绝未知字段。脚本正文允许原始字符串、有序字符串数组或指令对象；指令对象键由生成后校验器检查。运行依赖为 Pillow 与 jsonschema。
+- 国策保留旧 parent 写法。prerequisites 的外层为 AND、内层为 OR；relative_position_id 独立指定布局锚点。互斥关系先检查目标，再补双向边。单独设置 x 或 y、重复 ID、缺失引用、前置循环都会失败。
+- @state 支持现有本地化键、数字 ID、有效中英州名、州文件名后缀及下划线拼写。仅解析脚本和引用字段。自然语言名称和描述原样保留。重名需要改用明确 ID。当前南京为 1035、江苏为 598、上海为 613。
+- 常用参数表位于 tools/hoi4_parameters.py，共 17 条。逐条核对本机 effects/triggers 文档，建筑施工的四键另对照 4,587 个原版调用。变量和数组的文档简写、事件的 months/random、限时 Idea 的 years/months/days 都保留；复杂数学表达式内部仍由引擎终审。
+- Idea/角色引用按原版、Mod、overlay 的有效同路径文件与 replace_path 合并。顾问 idea_token 与 character instance 内的角色均纳入合法 Idea 来源。
+- scripted_gui 的 window_name、动态列表和条目容器、properties、effects、triggers 与有效 .gui 元素绑定。按窗口名挂载也检查父名称。此检查覆盖名称引用，实际布局和刷新行为按第 7 节真机验收。
+- scientist、joint_focus、mean_time_to_happen 等新增 IR 字段，复杂动态作用域链推断及 default.map 细节校验留待内容需求触发。第一批内容采用现有 1951.1.1 开局和法国 FRA。
+
+修正复跑的 transaction_fail 日志中政治点数为 2.324 → 2.324，扣款失败未发奖励。复跑前 vd_probe_double_equals.txt 内比较符已改成单等号，文件中遗留的 equals_double PASS 标签不代表双等号通过；原始拒绝日志与复跑源文件分别保存在 dist/probe_evidence。
