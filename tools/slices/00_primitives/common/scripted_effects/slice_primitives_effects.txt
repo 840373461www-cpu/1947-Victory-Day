@@ -1,5 +1,5 @@
 # Core Behavioral Primitives (HOI4 1.19.2 Verified)
-# Scale convention: 1 unit = 1M / 1B (never raw integers > 2,000,000 to avoid 32-bit fixed-point overflow ±2,147,483.647)
+# Scale convention: 1 unit = 1M / 1B (keep variable intermediates below the project numeric budget ±2,147,483.647)
 
 prim_mark_ui_dirty = {
 	add_to_variable = { vd_ui_dirty = 1 }

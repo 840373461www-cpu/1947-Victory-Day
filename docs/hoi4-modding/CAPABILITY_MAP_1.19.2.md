@@ -11,7 +11,7 @@ HOI4（Clausewitz 引擎）不是通用编程语言，而是**“数据库声明
 
 | 层级 | 包含内容 | 引擎本质 | 正确开发方式 |
 |---|---|---|---|
-| **L1 数据声明层** | 国家定义、州、人物、民族精神、国策树、决议、事件、OOB、本地化 | 往引擎数据库填静态记录，主键跨文件耦合 | **用 IR 编译器**（`tools/hoi4_ir_compiler.py`）自动算坐标、解析 `@state:`、生成 `.gfx` 与带 BOM 的 `.yml` |
+| **L1 数据声明层** | 国家定义、州、人物、民族精神、国策树、决议、事件、OOB、本地化 | 往引擎数据库填静态记录，主键跨文件耦合 | **已实现的六类使用严格 IR 编译器**（`tools/hoi4_ir_compiler.py`）自动算坐标、解析 `@state:`、生成 `.gfx` 与带 BOM 的 `.yml` |
 | **L2 脚本机制与 UI 层** | 自定义经济/内政/议会系统、`scripted_guis`、`dynamic_modifiers`、变量与数组、`on_actions` | 受限的状态机 + 坐标锚点 UI | **基于黄金切片 + 行为原语库**（`tools/slices/`）组合装配，不手写底层算术与 `.gui` 锚点 |
 | **L3 地图与拓扑层** | `provinces.bmp`、`definition.csv`、`history/states`、`strategicregions`、`railways.txt`、`adjacencies.csv` | 24 位无压缩 BMP 像素图 + 邻接图论约束 | **图像软件/Nudge 修改 + 拓扑断言 CLI & 只读检查器**（`tools/hoi4_map_check.py`） |
 | **L4 规则与 AI 调参层** | `defines`、`ai_strategy`、`ai_strategy_plans`、科技/装备数值、剧本 `bookmarks` | 全局常量表与 AI 权重修正 | 模板化配置 + `-debug` / `-hands_off` 运行态观测 |
@@ -20,7 +20,7 @@ HOI4（Clausewitz 引擎）不是通用编程语言，而是**“数据库声明
 
 ## 2. 1.19.2 真实系统版图（相对旧版 1.14–1.17 的核心变化）
 
-本机 1.19.2 实测共包含 **553 个唯一 Effect**（跨 10 个作用域）、**596 个唯一 Trigger**（跨 13 个作用域）、**4484 个具体 Modifier + 42 类模板 Modifier**、**375 个只读 Dynamic Variable**、**30 个 Math Expression 算子**、**126 个 `on_actions` 钩子**、**23058 个原版 Sprite**、**439 个原版国家标签**。
+本机 1.19.2 实测共包含 **553 个唯一 Effect**（跨 10 个作用域）、**596 个唯一 Trigger**（跨 13 个作用域）、**4484 个具体 Modifier + 42 类模板 Modifier**、**375 个只读 Dynamic Variable**、**30 个 Math Expression 算子**、**126 个 `on_actions` 钩子**、**23058 个原版 Sprite**、**460 个原版国家标签及别名**。
 
 尤其注意 **1.15–1.19 已重构或新增的系统目录**（勿让 AI 沿用旧版教程写法）：
 - `common/characters/`：**现代唯一推荐的角色系统**（同时承载国家领袖 `country_leader`、顾问 `advisor`、陆军将领 `corps_commander`/`field_marshal`、海军将领 `navy_leader`、特工、科学家），取代老旧 `create_country_leader` 散装写法。

@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hoi4_verify import verify_paths
+from hoi4_verify import verify_paths, GroundingContext
 from hoi4_parser import parse_pdx
 from jsonschema import Draft202012Validator
 
@@ -146,7 +146,7 @@ class SymbolResolver:
         return obj
 
 
-def validate_ir_schema(ir: dict, api: dict) -> None:
+def validate_ir_schema(ir: dict, api: dict, mod_root: Path = REPO) -> None:
     schema = json.loads((REPO / "docs/hoi4-modding/ir_schema.json").read_text())
     errors = sorted(Draft202012Validator(schema).iter_errors(ir),
                     key=lambda error: str(list(error.absolute_path)))
@@ -160,10 +160,9 @@ def validate_ir_schema(ir: dict, api: dict) -> None:
     if not prefix or not re.fullmatch(r"[A-Za-z0-9_]+", str(prefix)):
         raise IRCompileError("Missing or invalid 'mod_prefix' (must match ^[A-Za-z0-9_]+$)")
 
-    valid_ideologies = set(api.get("vanilla_db", {}).get("ideologies", {}).keys())
-    valid_sub_ideologies = {
-        s for subs in api.get("vanilla_db", {}).get("ideologies", {}).values() for s in subs
-    }
+    context = GroundingContext(api, mod_root, Path(api.get("vanilla_path", DEFAULT_VANILLA)))
+    valid_ideologies = context.ideologies
+    valid_sub_ideologies = context.sub_ideologies
     valid_slots = set(api.get("script_enums", {}).get("script_enum_advisor_slot_type", []))
 
     for ch in ir.get("characters", []):
@@ -223,8 +222,8 @@ def run_topology_assertions(assertions: list[dict], resolver: SymbolResolver) ->
             raise IRCompileError(f"Unknown assertion type '{atype}'")
 
 
-def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None) -> list[Path]:
-    validate_ir_schema(ir, api)
+def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None, mod_root: Path = REPO) -> list[Path]:
+    validate_ir_schema(ir, api, mod_root)
     resolver = SymbolResolver(topology)
     run_topology_assertions(ir.get("assertions", []), resolver)
 
@@ -675,7 +674,7 @@ def main() -> int:
     ir = json.loads(Path(args.ir_file).read_bytes().decode("utf-8"))
 
     out_dir = Path(args.out_dir).resolve()
-    written = compile_ir(ir, out_dir, api, topology)
+    written = compile_ir(ir, out_dir, api, topology, Path(args.mod_root).resolve())
     print(f"Compiled {len(written)} file(s) -> {out_dir}")
     for p in written:
         print(f"  + {p.relative_to(out_dir)}")

@@ -231,7 +231,7 @@ focus_tree = { id = test
         (base / "interface/test.gui").write_text('guiTypes = { containerWindowType = { name = "test_window" buttonType = { name = "real_button" } } }')
         local_ctx = GroundingContext(api, base, VANILLA)
         for button, expected in (("real_button", False), ("invented_button", True)):
-            root, errors = parse_pdx('scripted_gui = { test = { context_type = player_context window_name = "test_window" dirty = x effects = { '+button+'_click = { add_political_power = 1 } } } }')
+            root, errors = parse_pdx('scripted_gui = { test = { context_type = player_context window_name = "test_window" parent_window_token = top_bar ai_test_scopes = test_self_country dirty = x effects = { '+button+'_click = { add_political_power = 1 } } } }')
             issues = []
             verify_pdx_semantic("common/scripted_guis/test.txt", root, local_ctx, issues)
             assert bool([i for i in issues if i.code == "UNKNOWN_GUI_ELEMENT"]) == expected
@@ -255,7 +255,12 @@ focus_tree = { id = test
         assert "GFX_idea_test_custom_icon" in gfx
         loc = (base / "valid/localisation/simp_chinese/TEST_generated_l_simp_chinese.yml").read_text(encoding="utf-8-sig")
         assert "原样 @state:613" in loc
-        for mutation in ({"scientist": {}}, {"focus_trees": [{"id": "t", "country_tag": "ZZZ", "focuses": [
+        for mutation in ({"scientist": {}},
+                {"focus_trees": [{"id": "t", "country_tag": "ZZZ", "focuses": [
+                    {"id": "a", "icon": "GFX_goal_unknown", "x": 0, "y": 0, "mutually_exclusive": ["missing"]}]}]},
+                {"focus_trees": [{"id": "t", "country_tag": "ZZZ", "focuses": [
+                    {"id": "a", "icon": "GFX_goal_unknown", "x": 0, "y": 0},
+                    {"id": "b", "icon": "GFX_goal_unknown", "parent": ["a", "missing"]}]}]}, {"focus_trees": [{"id": "t", "country_tag": "ZZZ", "focuses": [
                 {"id": "a", "icon": "GFX_goal_unknown", "x": 1}]}]},
                 {"events": [{"id": "test.1", "options": [{"ai_chanc": {"factor": 1}}]}]}):
             try:
@@ -271,6 +276,12 @@ focus_tree = { id = test
         assert source.is_file(), source
         errors = [x for x in verify_paths([source], VANILLA, VANILLA, VANILLA, []) if x.severity == "error"]
         assert not errors, (rel, errors[:10])
+
+    with tempfile.TemporaryDirectory() as tmp:
+        compile_ir({"mod_prefix": "FRA_TEST", "characters": [{
+            "id": "FRA_test_corporatist", "tag": "FRA",
+            "country_leader": {"ideology": "corporatism_subtype"}
+        }]}, Path(tmp), api, topo)
 
     print("ALL INFRASTRUCTURE TESTS PASSED (negative + positive + vanilla 1.19.2 regression).")
     return 0

@@ -35,7 +35,7 @@
 
 ## 4. 数值量纲、性能与编码护栏
 
-- **32 位定点数安全区间**：合法范围 `[-2147483.648, +2147483.647]`。
+- **脚本变量的保守数值预算**：项目护栏范围 `[-2147483.648, +2147483.647]`。
   - **量纲约定**：宏观经济/财政变量统一以 **百万（M）或十亿（B）** 为单位，单次乘法中间值禁止超过 `2,000,000`；百分比缩放优先使用 `tools/slices/00_primitives` 中的 `prim_safe_pct_of`（先除后乘；a729 实测能保留 0.05 / 100 * 50 = 0.025，精度及溢出边界应另行实测）。
 - **周期调度护栏**：禁止在全局 `on_daily` 中遍历国家或州列表；周期逻辑统一挂载 `on_monthly` / `on_weekly` 或带 `has_country_flag` 门控。
 - **UI 刷新护栏**：所有 `scripted_gui` 必须配置 `dirty = <var>`，并避免从零手写 `.gui`，优先实例化 `tools/slices/01_modal` ~ `05_xy_canvas`。
@@ -99,6 +99,6 @@
 - 常用参数表位于 tools/hoi4_parameters.py，共 17 条。逐条核对本机 effects/triggers 文档，建筑施工的四键另对照 4,587 个原版调用。变量和数组的文档简写、事件的 months/random、限时 Idea 的 years/months/days 都保留；复杂数学表达式内部仍由引擎终审。
 - Idea/角色引用按原版、Mod、overlay 的有效同路径文件与 replace_path 合并。顾问 idea_token 与 character instance 内的角色均纳入合法 Idea 来源。
 - scripted_gui 的 window_name、动态列表和条目容器、properties、effects、triggers 与有效 .gui 元素绑定。按窗口名挂载也检查父名称。此检查覆盖名称引用，实际布局和刷新行为按第 7 节真机验收。
-- scientist、joint_focus、mean_time_to_happen 等新增 IR 字段，复杂动态作用域链推断及 default.map 细节校验留待内容需求触发。第一批内容采用现有 1951.1.1 开局和法国 FRA。
+- scientist、joint_focus、mean_time_to_happen 等新增 IR 字段，复杂动态作用域链推断及 default.map 细节校验留待内容需求触发。当前仅完善基础设施与临时探针；业务内容留待后续明确指令。
 
 修正复跑的 transaction_fail 日志中政治点数为 2.324 → 2.324，扣款失败未发奖励。复跑前 vd_probe_double_equals.txt 内比较符已改成单等号，文件中遗留的 equals_double PASS 标签不代表双等号通过；原始拒绝日志与复跑源文件分别保存在 dist/probe_evidence。

@@ -512,10 +512,9 @@ def build_api(vanilla: Path) -> dict:
         "version": version,
         "vanilla_path": str(vanilla),
         "fixed_point": {
-            "scale": 1000,
             "min": -2147483.648,
             "max": 2147483.647,
-            "note": "Clausewitz 32-bit signed fixed point with 3 decimal places",
+            "note": "Conservative project numeric budget. Engine precision and ranges depend on the command; a729 preserves 0.05/100*50 = 0.025.",
         },
         "counts": {
             "effects": len(effects),

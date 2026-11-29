@@ -1002,10 +1002,9 @@
   "full_version": "Operation Postern v1.19.2.0.a729 (d245)",
   "api_grounding_file": "docs/hoi4-modding/api_1.19.2.json",
   "fixed_point_limits": {
-    "scale": 1000,
     "min": -2147483.648,
     "max": 2147483.647,
-    "note": "Clausewitz 32-bit signed fixed point with 3 decimal places"
+    "note": "Conservative project numeric budget. Engine precision and ranges depend on the command; a729 preserves 0.05/100*50 = 0.025."
   },
   "enums_1_19_2": {
     "ideologies": {

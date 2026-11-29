@@ -421,7 +421,7 @@ def check_fixed_point(node: BareValueNode, key: str, path: str, issues: list[Iss
                     node.line,
                     node.col,
                     "FIXED_POINT_OVERFLOW",
-                    f"Numeric literal {val_s} for '{key}' exceeds 32-bit fixed-point limit (±{FIXED_POINT_MAX})",
+                    f"Numeric literal {val_s} for '{key}' exceeds project numeric budget (±{FIXED_POINT_MAX})",
                 )
             )
 
