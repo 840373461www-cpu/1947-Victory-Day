@@ -1,4 +1,4 @@
-﻿capital = 319
+capital = 319
 
 oob = "DOM_1936"
 
@@ -90,11 +90,30 @@ set_politics = {
 	elections_allowed = no
 }
 set_popularities = {
+	democratic = 0
+	communism = 0
 	fascism = 100
+	neutrality = 0
+	radical_socialist = 0
+	reformist_socialist = 0
+	social_democrat = 0
+	social_liberal = 0
+	social_conservative = 0
+	market_liberal = 0
+	national_populist = 0
+	military_republicanism = 0
+	authoritarian_democrat = 0
+	paternal_autocrat = 0
+	monarchism = 0
+	corporatism = 0
+	third_positionism = 0
+	national_socialism = 0
+	theocracy = 0
 }
 
 1939.1.1 = {
 	recruit_character = DOM_jacinto_peynado
 	promote_character = DOM_jacinto_peynado
-	retire_character = DOM_rafael_trujillo
+	# ★ 1947：不再退役特鲁希略（否则法西斯组没有领袖，游戏会刷随机领袖）
+	#retire_character = DOM_rafael_trujillo
 }

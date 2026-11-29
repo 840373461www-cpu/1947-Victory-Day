@@ -1,0 +1,23 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_portrait_COS_Otilio_Ulate_Blanco_1947"
+		texturefile = "gfx/leaders/COS/Otilio_Ulate_Blanco.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_COS_Otilio_Ulate_Blanco_1947_small"
+		texturefile = "gfx/leaders/COS/Otilio_Ulate_Blanco.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_COS_Rafael_Angel_Calderon_Guardia_1947"
+		texturefile = "gfx/leaders/COS/Rafael_Angel_Calderon_Guardia.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_COS_Rafael_Angel_Calderon_Guardia_1947_small"
+		texturefile = "gfx/leaders/COS/Rafael_Angel_Calderon_Guardia.dds"
+	}
+
+}

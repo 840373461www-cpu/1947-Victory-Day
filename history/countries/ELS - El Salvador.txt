@@ -1,4 +1,4 @@
-﻿capital = 314
+capital = 314
 
 oob = "ELS_1936"
 
@@ -36,6 +36,8 @@ recruit_character = ELS_humberto_costa
 recruit_character = ELS_oscar_a_bolanos
 recruit_character = ELS_salvador_castaneda_castro
 recruit_character = ELS_jose_maria_cuellar
+# ★ 1947 领袖
+recruit_character = ELS_oscar_osorio
 
 
 set_country_flag = monroe_doctrine
@@ -91,18 +93,36 @@ set_grand_doctrine = new_strategic_destruction
 }
 
 set_politics = {
-	ruling_party = fascism
+	ruling_party = neutrality
 	last_election = "1935.1.15"
 	election_frequency = 48
 	elections_allowed = yes
 }
 set_popularities = {
-	fascism = 100
+	democratic = 0
+	communism = 0
+	fascism = 0
+	neutrality = 100
+	radical_socialist = 0
+	reformist_socialist = 0
+	social_democrat = 0
+	social_liberal = 0
+	social_conservative = 0
+	market_liberal = 0
+	national_populist = 0
+	military_republicanism = 0
+	authoritarian_democrat = 0
+	paternal_autocrat = 0
+	monarchism = 0
+	corporatism = 0
+	third_positionism = 0
+	national_socialism = 0
+	theocracy = 0
 }
 
 1939.1.1 = {
 	set_politics = {
-		ruling_party = fascism
+		ruling_party = neutrality
 		last_election = "1939.1.3"
 		election_frequency = 48
 		elections_allowed = yes

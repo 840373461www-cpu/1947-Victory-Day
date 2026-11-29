@@ -1,4 +1,4 @@
-﻿capital = 312
+capital = 312
 
 oob = "HON_1936"
 
@@ -30,6 +30,8 @@ recruit_character = HON_roberto_michelleti_bain
 recruit_character = HON_orlando_rodriguez_jimino
 recruit_character = HON_abraham_williams_calderon
 recruit_character = HON_hernan_fernandez_silva
+# ★ 1947 领袖
+recruit_character = HON_juan_manuel_galvez
 
 
 set_country_flag = monroe_doctrine
@@ -85,18 +87,36 @@ set_grand_doctrine = new_strategic_destruction
 }
 
 set_politics = {
-	ruling_party = democratic
+	ruling_party = social_conservative
 	last_election = "1932.10.28"
 	election_frequency = 48
 	elections_allowed = yes
 }
 set_popularities = {
-	democratic = 100
+	democratic = 0
+	communism = 0
+	fascism = 0
+	neutrality = 0
+	radical_socialist = 0
+	reformist_socialist = 0
+	social_democrat = 0
+	social_liberal = 0
+	social_conservative = 100
+	market_liberal = 0
+	national_populist = 0
+	military_republicanism = 0
+	authoritarian_democrat = 0
+	paternal_autocrat = 0
+	monarchism = 0
+	corporatism = 0
+	third_positionism = 0
+	national_socialism = 0
+	theocracy = 0
 }
 
 1939.1.1 = {
 	set_politics = {
-		ruling_party = democratic
+		ruling_party = social_conservative
 		last_election = "1936.3.28"
 		election_frequency = 48
 		elections_allowed = yes

@@ -1,9 +1,10 @@
 characters={
 	DOM_rafael_trujillo={
-		name="Rafael Trujillo"
+		name=DOM_rafael_trujillo
 		portraits={
 			civilian={
-				large="GFX_portrait_dominca_rafael_trujillo"
+				large = GFX_portrait_DOM_Rafael_Trujillo_1947
+				small = GFX_portrait_DOM_Rafael_Trujillo_1947_small
 			}
 		}
 		country_leader={
@@ -61,11 +62,12 @@ characters={
 				large=GFX_portrait_Jacinto_Peynado
 			}
 		}
-		country_leader={
-			ideology=fascism_ideology
-			expire="1965.1.1.1"
-			id=-1
-		}
+# ★ 1947（让位）
+#		country_leader={
+#			ideology=fascism_ideology
+#			expire="1965.1.1.1"
+#			id=-1
+#		}
 	}
 	DOM_domingo_de_los_santos_ortiz={
 		advisor={

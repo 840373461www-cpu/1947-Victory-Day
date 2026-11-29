@@ -1,0 +1,13 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_portrait_PAN_Arnulfo_Arias_Madrid_1947"
+		texturefile = "gfx/leaders/PAN/Arnulfo_Arias.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_PAN_Arnulfo_Arias_Madrid_1947_small"
+		texturefile = "gfx/leaders/PAN/Arnulfo_Arias.dds"
+	}
+
+}

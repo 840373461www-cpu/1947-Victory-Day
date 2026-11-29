@@ -6,11 +6,12 @@ characters={
 				large="GFX_portrait_costa_rica_ricardo_jiminez_oreamuno"
 			}
 		}
-		country_leader={
-			ideology=democratic
-			expire="1965.1.1.1"
-			id=-1
-		}
+# ★ 1947（让位）
+#		country_leader={
+#			ideology=democratic
+#			expire="1965.1.1.1"
+#			id=-1
+#		}
 	}
 	COS_josé_maría_barahona={
 		name="José María Barahona"
@@ -46,12 +47,13 @@ characters={
 				large=GFX_portrait_Jorge_Peralta
 			}
 		}
-		country_leader={
-			ideology=neutrality
-			traits={ compassionate_gentleman }
-			expire="1948.1.1.12"
-			id=-1
-		}
+# ★ 1947（让位）
+#		country_leader={
+#			ideology=neutrality
+#			traits={ compassionate_gentleman }
+#			expire="1948.1.1.12"
+#			id=-1
+#		}
 	}
 	COS_leon_cortes_castro={
 		name="León Cortés Castro"
@@ -60,11 +62,12 @@ characters={
 				large=GFX_portrait_Leon_Cortes_Castro
 			}
 		}
-		country_leader={
-			ideology=democratic
-			expire="1965.1.1.1"
-			id=-1
-		}
+# ★ 1947（让位）
+#		country_leader={
+#			ideology=democratic
+#			expire="1965.1.1.1"
+#			id=-1
+#		}
 	}
 	COS_baptista_e_gutierrez={
 		advisor={
@@ -484,6 +487,36 @@ characters={
 			army={
 				small="GFX_idea_generic_political_advisor_south_america_2"
 			}
+		}
+	}
+
+	COS_otilio_ulate_blanco={
+		name=COS_otilio_ulate_blanco
+		portraits={
+			civilian={
+				large=GFX_portrait_COS_Otilio_Ulate_Blanco_1947
+				small=GFX_portrait_COS_Otilio_Ulate_Blanco_1947_small
+			}
+		}
+		country_leader={
+			ideology=conservative_liberal
+			expire="1965.1.1"
+			id=-1
+		}
+	}
+
+	COS_rafael_angel_calderon_guardia={
+		name=COS_rafael_angel_calderon_guardia
+		portraits={
+			civilian={
+				large=GFX_portrait_COS_Rafael_Angel_Calderon_Guardia_1947
+				small=GFX_portrait_COS_Rafael_Angel_Calderon_Guardia_1947_small
+			}
+		}
+		country_leader={
+			ideology=social_nationalism
+			expire="1965.1.1"
+			id=-1
 		}
 	}
 }

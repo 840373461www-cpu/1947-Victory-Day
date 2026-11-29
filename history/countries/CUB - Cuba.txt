@@ -1,4 +1,4 @@
-﻿capital = 315
+capital = 315
 
 oob = "CUB_1936"
 
@@ -39,6 +39,9 @@ recruit_character = CUB_julio_sanguily
 recruit_character = CUB_carlos_prio
 recruit_character = CUB_gerardo_machado
 recruit_character = CUB_eugenio_molinet_castro
+# ★ 1947 领袖
+recruit_character = CUB_carlos_prio_socarras
+recruit_character = CUB_blas_roca
 
 
 set_country_flag = monroe_doctrine
@@ -96,14 +99,31 @@ set_grand_doctrine = new_strategic_destruction
 }
 
 set_politics = {
-	ruling_party = democratic
+	ruling_party = social_democrat
 	last_election = "1936.1.10"
 	election_frequency = 48
 	elections_allowed = yes
 }
 set_popularities = {
-	democratic = 98
-	communism = 2
+	democratic = 0
+	communism = 7
+	fascism = 0
+	neutrality = 16
+	radical_socialist = 0
+	reformist_socialist = 0
+	social_democrat = 45
+	social_liberal = 30
+	social_conservative = 0
+	market_liberal = 0
+	national_populist = 0
+	military_republicanism = 0
+	authoritarian_democrat = 2
+	paternal_autocrat = 0
+	monarchism = 0
+	corporatism = 0
+	third_positionism = 0
+	national_socialism = 0
+	theocracy = 0
 }
 
 1939.1.1 = {

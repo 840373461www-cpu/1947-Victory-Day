@@ -1,0 +1,23 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_portrait_NIC_Emiliano_Chamorro_Vargas_1947"
+		texturefile = "gfx/leaders/NIC/Emiliano_Chamorro_Vargas.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_NIC_Emiliano_Chamorro_Vargas_1947_small"
+		texturefile = "gfx/leaders/NIC/Emiliano_Chamorro_Vargas.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_NIC_Anastasio_Somoza_Garcia_1947"
+		texturefile = "gfx/leaders/NIC/Anastasio_Somoza_Garcia.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_NIC_Anastasio_Somoza_Garcia_1947_small"
+		texturefile = "gfx/leaders/NIC/Anastasio_Somoza_Garcia.dds"
+	}
+
+}

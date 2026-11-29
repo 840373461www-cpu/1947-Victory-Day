@@ -1,4 +1,4 @@
-﻿capital = 317
+capital = 317
 
 oob = "NIC_1936"
 
@@ -38,6 +38,8 @@ recruit_character = NIC_victor_roman_y_reyes
 recruit_character = NIC_manuel_corovel_kirsch
 recruit_character = NIC_benjamin_lacayo_sacasa
 recruit_character = NIC_leonardo_arguello_vargas
+# ★ 1947 领袖
+recruit_character = NIC_emiliano_chamorro_vargas
 
 set_country_flag = monroe_doctrine
 set_war_support = 0.1
@@ -94,21 +96,36 @@ set_grand_doctrine = new_strategic_destruction
 }
 
 set_politics = {
-	ruling_party = neutrality
+	ruling_party = authoritarian_democrat
 	last_election = "1934.11.8"
 	election_frequency = 48
 	elections_allowed = no
 }
 set_popularities = {
-	democratic = 15
-	fascism = 5
-	communism = 10
-	neutrality = 70
+	democratic = 25
+	communism = 0
+	fascism = 0
+	neutrality = 0
+	radical_socialist = 0
+	reformist_socialist = 0
+	social_democrat = 0
+	social_liberal = 0
+	social_conservative = 0
+	market_liberal = 0
+	national_populist = 0
+	military_republicanism = 0
+	authoritarian_democrat = 75
+	paternal_autocrat = 0
+	monarchism = 0
+	corporatism = 0
+	third_positionism = 0
+	national_socialism = 0
+	theocracy = 0
 }
 
 1939.1.1 = {
 	set_politics = {
-		ruling_party = neutrality
+		ruling_party = authoritarian_democrat
 		last_election = "1936.12.8"
 		election_frequency = 48
 		elections_allowed = no

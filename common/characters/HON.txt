@@ -496,4 +496,19 @@ characters={
 			}
 		}
 	}
+
+	HON_juan_manuel_galvez={
+		name=HON_juan_manuel_galvez
+		portraits={
+			civilian={
+				large=GFX_portrait_HON_Juan_Manuel_Galvez_1947
+				small=GFX_portrait_HON_Juan_Manuel_Galvez_1947_small
+			}
+		}
+		country_leader={
+			ideology=social_conservative_subtype
+			expire="1965.1.1"
+			id=-1
+		}
+	}
 }
