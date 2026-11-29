@@ -70,8 +70,8 @@ HISTORY_COMMANDS = {"capital", "oob", "set_oob", "set_air_oob", "set_naval_oob",
                     "starting_train_buffer", "set_convoys"}
 # Current execution scope, as opposed to the ROOT event target.
 ON_ACTION_SCOPE = {
-    "on_startup": "GLOBAL", "on_daily": "GLOBAL", "on_weekly": "GLOBAL",
-    "on_monthly": "GLOBAL", "on_state_control_changed": "COUNTRY",
+    "on_startup": "GLOBAL", "on_daily": "COUNTRY", "on_weekly": "COUNTRY",
+    "on_monthly": "COUNTRY", "on_state_control_changed": "COUNTRY",
     "on_naval_invasion": "STATE", "on_paradrop": "STATE",
     "on_units_paradropped_in_state": "STATE",
 }
@@ -148,7 +148,7 @@ def is_scope_ref_token(key: str, known_tags: set[str], known_chars: set[str] | N
     return None
 
 
-@lru_cache(maxsize=512)
+@lru_cache(maxsize=4096)
 def definition_root(path: str, mtime_ns: int, size: int):
     # File identity invalidates cached read-only ASTs after an edit.
     return parse_pdx_file(path)[0]
@@ -373,16 +373,16 @@ class GroundingContext:
         if self._gui_windows is not None:
             return self._gui_windows
         windows = {}
-        def collect(block):
+        def collect(block, kind=""):
             names = set()
             name = block.get("name")
             if isinstance(name, BareValueNode):
                 names.add(name.value)
             for node in block.assignments():
                 if isinstance(node.value, BlockNode):
-                    names.update(collect(node.value))
-            if isinstance(name, BareValueNode):
-                windows[name.value] = names
+                    names.update(collect(node.value, node.key.lower()))
+            if kind == "containerwindowtype" and isinstance(name, BareValueNode):
+                windows.setdefault(name.value, set()).update(names)
             return names
         for path in self.effective_files("interface", "*.gui"):
             collect(cached_definition(path))
@@ -517,7 +517,8 @@ def verify_effect_statement(
     # Check 1.19.2 effects whitelist (case-insensitive)
     if low in ctx.effects_lower:
         for node, code, message in parameter_errors(item, ctx):
-            issues.append(Issue(path, node.line, node.col, code, message))
+            issues.append(Issue(path, node.line, node.col, code, message,
+                                "warning" if code == "UNRELIABLE_IF_ZERO" else "error"))
         for node, code, message in reference_errors(item, scope, ctx):
             issues.append(Issue(path, node.line, node.col, code, message))
         eff_info = ctx.effects_lower[low]
@@ -538,7 +539,7 @@ def verify_effect_statement(
                     item.line,
                     item.col,
                     "PERF_ON_DAILY_LOOP",
-                    f"Loop '{key}' inside global on_daily can cause severe tick lag; prefer on_weekly/on_monthly or event-driven updates",
+                    f"Loop '{key}' inside per-country on_daily multiplies daily work; prefer gated on_weekly/on_monthly or event-driven updates",
                     severity="warning",
                 )
             )
@@ -685,13 +686,14 @@ def verify_trigger_statement(
 
     if low in ("check_variable", "check_temp_variable") and isinstance(item.value, BlockNode):
         for parameter in item.value.assignments():
-            if parameter.op == ">=":
+            if parameter.op not in {"=", ">", "<"}:
                 issues.append(Issue(path, parameter.line, parameter.col, "INVALID_VARIABLE_COMPARISON",
-                                    "1.19.2 rejects >= shorthand here; use var/value/compare = greater_than_or_equals"))
+                                    f"1.19.2 rejects '{parameter.op}' shorthand here; use var/value/compare"))
 
     if low in ctx.triggers_lower:
         for node, code, message in parameter_errors(item, ctx):
-            issues.append(Issue(path, node.line, node.col, code, message))
+            issues.append(Issue(path, node.line, node.col, code, message,
+                                "warning" if code == "UNRELIABLE_IF_ZERO" else "error"))
         for node, code, message in reference_errors(item, scope, ctx):
             issues.append(Issue(path, node.line, node.col, code, message))
         trig_info = ctx.triggers_lower[low]
@@ -802,7 +804,9 @@ def verify_gui_bindings(gui, ctx, rel, issues):
                 for name in elements:
                     if entry.key.startswith(name + "_"):
                         suffix = entry.key[len(name) + 1:]
-                        if re.fullmatch(r"(?:(?:alt|control|shift)_)*(?:right_)?click(?:_enabled)?|visible|enabled", suffix):
+                        pattern = (r"(?:(?:alt|control|shift)_)*(?:right_)?click" if field == "effects"
+                                   else r"(?:(?:alt|control|shift)_)*(?:right_)?click_enabled|visible|enabled")
+                        if re.fullmatch(pattern, suffix):
                             found = True
                             break
             if not found:

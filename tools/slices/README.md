@@ -17,7 +17,8 @@
 2026-11-29 在原版 1936 德国、1920×1080 的独立临时 Mod 上验收。七项结论见 [CONTRACTS 第 7 节](../../docs/hoi4-modding/CONTRACTS.md)，截图与日志在 dist/probe_evidence。
 
 - 00_primitives 的小数百分比原始先除后乘得到 0.025；比较器使用显式 compare。扣款后仅在 tmp_tx_ok=1 时发奖励；clamp 临时结果为 tmp_out。动态修正在所属作用域强制刷新后立即生效。
-- 04_frame_gauge 附带决议分类挂载。调用者初始化 vd_gauge_frame=1，更新时用 clamp_variable 的 min=1、max=21，随后增加 vd_ui_dirty。现有贴图的 21 帧显示席位填充，帧编号独立于业务百分比。
+- 周期钩子 on_daily/on_weekly/on_monthly 按国家触发，月度切片直接 if 检查 vd_enable_system_flag。禁止再包 every_country；on_startup 初始化才遍历国家。
+- 04_frame_gauge 附带决议分类挂载，visible_when_empty=yes 保证无具体决议时仍显示。调用者初始化 vd_gauge_frame=1，更新时用 clamp_variable 的 min=1、max=21，随后增加 vd_ui_dirty。现有贴图的 21 帧显示席位填充，帧编号独立于业务百分比。
 - 05_xy_canvas 的 vd_xy_nodes_array 只决定节点数；vd_node_x_array 与 vd_node_y_array 必须与它等长、同序。零宽高 slotsize 消除网格步进，properties 读取 array^i。该版本可表示不对应国家/州的抽象节点。
 - 州面板读取国家数据时，properties 和 dirty 都显式使用 ROOT 前缀；全局共享数据使用 global 前缀并更新全局 dirty。具体结果依上下文验收，不应混写变量作用域。
 - 顶栏 x=960 已在本轮 1080p 验证。其他分辨率仍须检查实际控件边界。

@@ -40,7 +40,7 @@ COMPARE_VALUES = {"less_than", "less_than_or_equals", "greater_than", "greater_t
 
 
 def parameter_errors(statement, ctx):
-    """Yield (node, diagnostic code, message) without changing recursive visitors."""
+    """Yield parameter diagnostics; UNRELIABLE_IF_ZERO is a warning."""
     key = statement.key.lower()
     rule = PARAMETERS.get(key)
     block = statement.value
@@ -49,6 +49,14 @@ def parameter_errors(statement, ctx):
     allowed, required, at_least_one = rule
     assignments = list(block.assignments())
     names = {item.key for item in assignments}
+    if key == "check_variable":
+        compare = block.get("compare")
+        if isinstance(compare, BareValueNode) and compare.value not in COMPARE_VALUES and not dynamic_reference(compare.value):
+            yield compare, "INVALID_COMPARISON", f"Unknown variable comparator '{compare.value}'"
+    if key == "divide_temp_variable":
+        for parameter in assignments:
+            if parameter.key == "if_zero":
+                yield parameter, "UNRELIABLE_IF_ZERO", "1.19.2 a729 did not honor if_zero=7 in the zero-divisor probe; use an explicit condition for fallback values"
     discriminator = SHORTHAND_KEYS.get(key)
     if discriminator and discriminator not in names:
         # A single arbitrary variable/array key is a documented shorthand.
@@ -66,10 +74,6 @@ def parameter_errors(statement, ctx):
         building = block.get("type")
         if isinstance(building, BareValueNode) and building.value not in ctx.buildings and not dynamic_reference(building.value):
             yield building, "UNKNOWN_BUILDING", f"Unknown building type '{building.value}'"
-    if key == "check_variable":
-        compare = block.get("compare")
-        if isinstance(compare, BareValueNode) and compare.value not in COMPARE_VALUES and not dynamic_reference(compare.value):
-            yield compare, "INVALID_COMPARISON", f"Unknown variable comparator '{compare.value}'"
 
 
 def dynamic_reference(value):

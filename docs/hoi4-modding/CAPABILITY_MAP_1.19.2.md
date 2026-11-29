@@ -48,7 +48,7 @@ HOI4（Clausewitz 引擎）不是通用编程语言，而是**“数据库声明
    - 只要中间乘法超过 ~214.7 万，就会直接溢出翻转成负数！**铁律：经济/人口类机制统一缩放到“百万/十亿”量纲，先除后乘。**
 
 3. **性能死墙：`on_daily` 循环与无 `dirty` 的 UI**
-   - 脚本单线程执行。在全局 `on_daily` 里嵌套 `every_country` + `every_owned_state` 会拖垮帧率；周期结算一律用 `on_weekly` / `on_monthly` 或事件驱动。
+   - 脚本单线程执行。`on_daily` 按国家触发，再嵌套 `every_country` + `every_owned_state` 会重复执行并拖垮帧率；周期结算使用带国家门控的 `on_weekly` / `on_monthly` 或事件驱动。
    - `scripted_gui` 默认**每帧全量求值**，必须声明 `dirty = <var_name>`，只在状态变更时对 `<var_name>` 加 `1` 触发重绘。
 
 4. **UI 的真实能力边界（不要用 Web 前端思维提需求）**

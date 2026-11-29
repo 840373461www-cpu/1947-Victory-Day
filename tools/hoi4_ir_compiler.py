@@ -146,7 +146,7 @@ class SymbolResolver:
         return obj
 
 
-def validate_ir_schema(ir: dict, api: dict, mod_root: Path = REPO) -> None:
+def validate_ir_schema(ir: dict, api: dict, mod_root: Path = REPO, vanilla: Path | None = None) -> None:
     schema = json.loads((REPO / "docs/hoi4-modding/ir_schema.json").read_text())
     errors = sorted(Draft202012Validator(schema).iter_errors(ir),
                     key=lambda error: str(list(error.absolute_path)))
@@ -160,7 +160,7 @@ def validate_ir_schema(ir: dict, api: dict, mod_root: Path = REPO) -> None:
     if not prefix or not re.fullmatch(r"[A-Za-z0-9_]+", str(prefix)):
         raise IRCompileError("Missing or invalid 'mod_prefix' (must match ^[A-Za-z0-9_]+$)")
 
-    context = GroundingContext(api, mod_root, Path(api.get("vanilla_path", DEFAULT_VANILLA)))
+    context = GroundingContext(api, mod_root, vanilla if vanilla is not None else Path(api.get("vanilla_path", DEFAULT_VANILLA)))
     valid_ideologies = context.ideologies
     valid_sub_ideologies = context.sub_ideologies
     valid_slots = set(api.get("script_enums", {}).get("script_enum_advisor_slot_type", []))
@@ -222,8 +222,9 @@ def run_topology_assertions(assertions: list[dict], resolver: SymbolResolver) ->
             raise IRCompileError(f"Unknown assertion type '{atype}'")
 
 
-def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None, mod_root: Path = REPO) -> list[Path]:
-    validate_ir_schema(ir, api, mod_root)
+def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None, mod_root: Path = REPO,
+               vanilla: Path | None = None) -> list[Path]:
+    validate_ir_schema(ir, api, mod_root, vanilla)
     resolver = SymbolResolver(topology)
     run_topology_assertions(ir.get("assertions", []), resolver)
 
@@ -451,7 +452,9 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None, mod_ro
                 else:
                     parents_list = []
 
-                anchor = f.get("relative_position_id") or (parents_list[0] if parents_list else None)
+                groups = requirements[fid]
+                anchor = (f.get("relative_position_id") or (parents_list[0] if parents_list else None)
+                          or (groups[0][0] if groups else None))
                 if anchor and anchor not in abs_pos:
                     next_pending.append(f)
                     continue
@@ -674,7 +677,7 @@ def main() -> int:
     ir = json.loads(Path(args.ir_file).read_bytes().decode("utf-8"))
 
     out_dir = Path(args.out_dir).resolve()
-    written = compile_ir(ir, out_dir, api, topology, Path(args.mod_root).resolve())
+    written = compile_ir(ir, out_dir, api, topology, Path(args.mod_root).resolve(), Path(args.vanilla))
     print(f"Compiled {len(written)} file(s) -> {out_dir}")
     for p in written:
         print(f"  + {p.relative_to(out_dir)}")

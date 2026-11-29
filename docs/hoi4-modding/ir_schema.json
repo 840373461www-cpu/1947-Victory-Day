@@ -309,9 +309,6 @@
         "name": {
           "type": "string"
         },
-        "desc": {
-          "type": "string"
-        },
         "tag": {
           "type": "string",
           "pattern": "^[A-Z0-9]{3}$"

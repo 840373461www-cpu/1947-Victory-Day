@@ -265,6 +265,26 @@ def parse_adjacencies(path: Path) -> list[dict]:
     return adj
 
 
+def effective_province_adjacency(pixel_adj, rows):
+    """Potential connections, including straits, with impassable edges removed.
+
+    Canal/strait access rules remain runtime conditions, not static reachability.
+    Impassable takes precedence even if a pair also has a sea row.
+    """
+    graph = {pid: set(neighbors) for pid, neighbors in pixel_adj.items()}
+    for row in rows:
+        if row["type"].lower() == "sea":
+            u, v = row["from"], row["to"]
+            graph.setdefault(u, set()).add(v)
+            graph.setdefault(v, set()).add(u)
+    for row in rows:
+        if row["type"].lower() == "impassable":
+            u, v = row["from"], row["to"]
+            graph.get(u, set()).discard(v)
+            graph.get(v, set()).discard(u)
+    return graph
+
+
 def analyze_provinces_bmp(bmp_path: Path, rgb_to_pid: dict[int, int], provs: dict[int, dict]):
     """High-speed pixel & adjacency scan on provinces.bmp."""
     img = Image.open(bmp_path).convert("RGB")
@@ -806,7 +826,7 @@ def run_map_check(mod_root: Path, vanilla: Path | None, write_inspector: bool = 
 
     # Adjacencies check
     adj_path, adj_src = resolve_map_file(mod_root, vanilla, "map/adjacencies.csv")
-    extra_adj: set[tuple[int, int]] = set()
+    valid_adjacencies = []
     if adj_path:
         for row in parse_adjacencies(adj_path):
             pf, pt = row["from"], row["to"]
@@ -817,15 +837,15 @@ def run_map_check(mod_root: Path, vanilla: Path | None, write_inspector: bool = 
                     "message": f"adjacencies.csv line {row['line']}: unknown province ({pf} -> {pt})",
                 })
             else:
-                extra_adj.add((pf, pt))
-                extra_adj.add((pt, pf))
+                valid_adjacencies.append(row)
+    effective_adj = effective_province_adjacency(bmp_info["adj"], valid_adjacencies)
 
     # Railways continuity check
     rail_path, rail_src = resolve_map_file(mod_root, vanilla, "map/railways.txt")
     if rail_path:
         for lineno, level, rprovs in parse_railways(rail_path):
             for u, v in zip(rprovs, rprovs[1:]):
-                if v not in bmp_info["adj"].get(u, ()) and (u, v) not in extra_adj:
+                if v not in effective_adj.get(u, ()):
                     ux, uy = bmp_info["sample_xy"].get(u, (0, 0))
                     issues.append({
                         "code": "DISCONNECTED_RAILWAY",
@@ -838,7 +858,7 @@ def run_map_check(mod_root: Path, vanilla: Path | None, write_inspector: bool = 
     # Build world_topology.json
     if write_topology:
         state_adj: dict[int, set[int]] = collections.defaultdict(set)
-        for pid, nbrs in bmp_info["adj"].items():
+        for pid, nbrs in effective_adj.items():
             s_u = prov_to_states.get(pid, [])
             if not s_u:
                 continue
@@ -862,7 +882,7 @@ def run_map_check(mod_root: Path, vanilla: Path | None, write_inspector: bool = 
                 "id": sid,
                 "name": st["name"],
                 "aliases": sorted(aliases.get(st["name"], set()) | {
-                    re.sub(r"^\d+\s*-\s*", "", Path(st["file"]).stem)
+                    re.sub(r"^\d+\s*-\s*", "", Path(st["file"].removeprefix("vanilla:")).stem)
                 }),
                 "owner": st["owner"],
                 "cores": st["cores"],

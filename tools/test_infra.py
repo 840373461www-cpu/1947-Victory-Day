@@ -12,11 +12,13 @@ import io
 from types import SimpleNamespace
 from unittest.mock import patch
 
-import modkit
-import hoi4_map_check
 from pathlib import Path
+from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import modkit
+import hoi4_map_check
+import hoi4_ir_compiler
 from hoi4_ir_compiler import IRCompileError, compile_ir, SymbolResolver, format_pdx_value, format_raw_or_dict_block
 from hoi4_verify import verify_paths, GroundingContext, verify_pdx_semantic
 from hoi4_parser import parse_pdx, parse_loc_yml
@@ -170,12 +172,22 @@ focus_tree = { id = test
     assert_code(semantic("common/on_actions/regression.txt",
                         "on_actions = { on_startup = { effect = { add_political_power = 1 } } }"),
                 "WRONG_SCOPE_EFFECT", "startup has global execution scope")
+    for hook in ("on_daily", "on_weekly", "on_monthly", "on_monthly_GER"):
+        assert not semantic("common/on_actions/regression.txt",
+                            f"on_actions = {{ {hook} = {{ effect = {{ add_political_power = 1 }} }} }}")
+        assert_code(semantic("common/on_actions/regression.txt",
+                            f"on_actions = {{ {hook} = {{ effect = {{ add_building_construction = {{ type = infrastructure level = 1 }} }} }} }}"),
+                    "WRONG_SCOPE_EFFECT", f"{hook} rejects state effects")
     assert_code(parse_loc_yml(b'\xef\xbb\xbfl_simp_chinese: # comment\n KEY:0 "text"\n')[2],
                 "MISSING_LOC_HEADER", "1.19.2 rejects header comments in engine")
 
-    assert_code(semantic("common/scripted_triggers/regression.txt",
-                        "test = { check_variable = { treasury >= cost } }"),
-                "INVALID_VARIABLE_COMPARISON", "engine rejected >= shorthand")
+    for op in (">=", "<=", "!=", "?="):
+        assert_code(semantic("common/scripted_triggers/regression.txt",
+                            f"test = {{ check_variable = {{ treasury {op} cost }} }}"),
+                    "INVALID_VARIABLE_COMPARISON", f"engine rejected {op} shorthand")
+    for op in ("=", ">", "<"):
+        assert not semantic("common/scripted_triggers/regression.txt",
+                            f"test = {{ check_variable = {{ treasury {op} cost }} }}")
     assert not semantic("common/scripted_triggers/regression.txt",
                         "test = { check_variable = { var = treasury value = cost compare = greater_than_or_equals } }")
 
@@ -210,6 +222,10 @@ focus_tree = { id = test
     assert not parse_pdx(format_raw_or_dict_block("{ add_political_power = 1 }", 0)[1:-1])[1]
 
     for source, codes in (
+        ("x = { if = { limit = { check_variable = { my_var = 10 compare = bogus } } add_political_power = 1 } }",
+         {"INVALID_COMPARISON"}),
+        ("x = { if = { limit = { check_variable = { var = my_var value = 10 compare = bogus } } add_political_power = 1 } }",
+         {"INVALID_COMPARISON"}),
         ("x = { 613 = { add_building_construction = { type = infra lvl = 1 } } }",
          {"UNKNOWN_PARAMETER", "MISSING_PARAMETER", "UNKNOWN_BUILDING"}),
         ("x = { country_event = { id = vd47_sample.1 day = 3 } }", {"UNKNOWN_PARAMETER"}),
@@ -223,13 +239,41 @@ focus_tree = { id = test
     assert not [i for i in semantic("common/scripted_effects/regression.txt",
         "x = { country_event = { id = vd47_sample.1 months = 1 random = 5 } add_timed_idea = { idea = war_economy months = 1 } }")
         if i.severity == "error"]
+    assert not semantic("common/scripted_triggers/regression.txt",
+                        "x = { check_variable = { my_var = 10 compare = equals } }")
+    division = semantic("common/scripted_effects/regression.txt",
+                        "x = { divide_temp_variable = { my_var = 0 if_zero = 7 } }")
+    assert any(i.code == "UNRELIABLE_IF_ZERO" and i.severity == "warning" for i in division)
+    assert not [i for i in division if i.severity == "error"], division
+    assert not semantic("common/scripted_effects/regression.txt",
+                        "x = { divide_temp_variable = { var = my_var value = 100 } }")
 
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
         # A GUI callback must exist in its own window or a bound entry template.
         (base / "interface").mkdir()
-        (base / "interface/test.gui").write_text('guiTypes = { containerWindowType = { name = "test_window" buttonType = { name = "real_button" } } }')
+        (base / "interface/test.gui").write_text('guiTypes = { containerWindowType = { name = "test_window" buttonType = { name = "real_button" } containerWindowType = { name = "nested_window" iconType = { name = "nested_icon" } } } containerWindowType = { name = "other_window" buttonType = { name = "real_button" } } }')
         local_ctx = GroundingContext(api, base, VANILLA)
+        assert "nested_window" in local_ctx.gui_windows()
+        assert "nested_icon" in local_ctx.gui_windows()["test_window"]
+        assert "real_button" not in local_ctx.gui_windows()
+        assert "nested_icon" not in local_ctx.gui_windows()
+        def gui_issues(fields):
+            root, errors = parse_pdx('scripted_gui = { test = { context_type = player_context dirty = x '+fields+' } }')
+            assert not errors, errors
+            issues = []
+            verify_pdx_semantic("common/scripted_guis/test.txt", root, local_ctx, issues)
+            return issues
+        assert_code(gui_issues('window_name = "real_button"'), "UNKNOWN_GUI_WINDOW", "button cannot be a GUI window")
+        assert_code(gui_issues('window_name = "test_window" parent_window_name = "nested_icon"'), "UNKNOWN_GUI_PARENT", "icon cannot be a parent window")
+        assert not gui_issues('window_name = "nested_window" parent_window_name = "test_window"')
+        for field, suffix in (("effects", "visible"), ("effects", "click_enabled"), ("effects", "enabled"),
+                              ("triggers", "click"), ("triggers", "alt_right_click")):
+            assert_code(gui_issues(f'window_name = "test_window" {field} = {{ real_button_{suffix} = {{ }} }}'),
+                        "UNKNOWN_GUI_ELEMENT", f"wrong {field} suffix {suffix}")
+        for field, suffix in (("effects", "click"), ("effects", "alt_right_click"),
+                              ("triggers", "visible"), ("triggers", "enabled"), ("triggers", "alt_right_click_enabled")):
+            assert not gui_issues(f'window_name = "test_window" {field} = {{ real_button_{suffix} = {{ }} }}')
         for button, expected in (("real_button", False), ("invented_button", True)):
             root, errors = parse_pdx('scripted_gui = { test = { context_type = player_context window_name = "test_window" parent_window_token = top_bar ai_test_scopes = test_self_country dirty = x effects = { '+button+'_click = { add_political_power = 1 } } } }')
             issues = []
@@ -241,7 +285,7 @@ focus_tree = { id = test
                        {"id": "a", "icon": "GFX_goal_unknown", "x": 0, "y": 0, "mutually_exclusive": ["b"]},
                        {"id": "b", "icon": "GFX_goal_unknown", "x": 2, "y": 0},
                        {"id": "c", "icon": "GFX_goal_unknown", "prerequisites": [["a", "b"]],
-                        "relative_position_id": "a", "dx": 0, "dy": 1,
+                        "dx": 0, "dy": 1,
                         "completion_reward": ["if = { limit = { always = yes } add_political_power = 1 }",
                                               "if = { limit = { always = yes } add_political_power = 2 }"]}]}]}
         written = compile_ir(minimal, base / "valid", api, topo)
@@ -251,11 +295,16 @@ focus_tree = { id = test
         assert "prerequisite = { focus = a focus = b }" in tree
         assert tree.count("mutually_exclusive =") == 2
         assert tree.count("if =") == 2
+        parsed_tree, parse_errors = parse_pdx(tree)
+        assert not parse_errors
+        child = next(n.value for n in parsed_tree.get("focus_tree").get_all("focus") if n.value.get("id").value == "c")
+        assert child.get("relative_position_id").value == "a"
+        assert child.get("y").value == "1"
         gfx = (base / "valid/interface/TEST_generated.gfx").read_text()
         assert "GFX_idea_test_custom_icon" in gfx
         loc = (base / "valid/localisation/simp_chinese/TEST_generated_l_simp_chinese.yml").read_text(encoding="utf-8-sig")
         assert "原样 @state:613" in loc
-        for mutation in ({"scientist": {}},
+        for mutation in ({"scientist": {}}, {"characters": [{"id": "test", "desc": "unsupported"}]},
                 {"focus_trees": [{"id": "t", "country_tag": "ZZZ", "focuses": [
                     {"id": "a", "icon": "GFX_goal_unknown", "x": 0, "y": 0, "mutually_exclusive": ["missing"]}]}]},
                 {"focus_trees": [{"id": "t", "country_tag": "ZZZ", "focuses": [
@@ -268,6 +317,52 @@ focus_tree = { id = test
                 raise AssertionError("Unknown/partial IR fields must be rejected")
             except IRCompileError:
                 pass
+
+        # The CLI override must reach the validation context as well as post-verification.
+        custom_vanilla = base / "custom_vanilla"
+        custom_vanilla.mkdir()
+        ir_path = base / "cli.ir.json"
+        ir_path.write_text('{"mod_prefix": "TEST"}')
+        with patch.object(sys, "argv", ["hoi4_ir_compiler", str(ir_path), "--out-dir", str(base / "cli_out"),
+                                       "--mod-root", str(base), "--vanilla", str(custom_vanilla), "--no-verify"]), \
+             patch.object(hoi4_ir_compiler, "GroundingContext", wraps=GroundingContext) as context_factory, \
+             contextlib.redirect_stdout(io.StringIO()):
+            assert hoi4_ir_compiler.main() == 0
+            assert context_factory.call_args.args[2] == custom_vanilla
+
+    # Tiny real bitmap fixture exercises CSV -> railway checks -> exported state graph.
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        mod, vanilla = base / "mod", base / "vanilla"
+        (mod / "map").mkdir(parents=True)
+        (mod / "history/states").mkdir(parents=True)
+        (vanilla / "history/states").mkdir(parents=True)
+        image = Image.new("RGB", (6, 2))
+        colors = [(255, 0, 0), (0, 255, 0), (0, 0, 255)]
+        image.putdata([color for _ in range(2) for color in colors for _ in range(2)])
+        image.save(mod / "map/provinces.bmp")
+        (mod / "map/definition.csv").write_text("".join(
+            f"{i};{r};{g};{b};land;false;plains;1\n" for i, (r, g, b) in enumerate(colors, 1)))
+        for sid, pid, name, root in ((10, 1, "Poland", vanilla), (20, 2, "Beta", mod), (30, 3, "Gamma", mod)):
+            (root / f"history/states/{sid}-{name}.txt").write_text(
+                f'state = {{ id = {sid} name = "STATE_{sid}" provinces = {{ {pid} }} }}')
+        csv_path = mod / "map/adjacencies.csv"
+        csv_path.write_text("From;To;Type;Through\n1;3;sea;-1\n1;2;impassable;-1\n")
+        (mod / "map/railways.txt").write_text("1 2 1 2\n1 2 1 3\n")
+        topology_out = base / "topology.json"
+        with patch.object(hoi4_map_check, "TOPOLOGY_OUT", topology_out):
+            report = hoi4_map_check.run_map_check(mod, vanilla, write_inspector=False)
+            blocked = [i for i in report["issues"] if i["code"] == "DISCONNECTED_RAILWAY"]
+            assert len(blocked) == 1 and "1 -> 2" in blocked[0]["message"], blocked
+            generated = json.loads(topology_out.read_text())["states"]
+            assert generated["10"]["adjacent_states"] == [30]
+            assert 10 in generated["30"]["adjacent_states"]
+            assert generated["10"]["aliases"] == ["Poland"]
+            assert SymbolResolver({"states": generated}).resolve_state("@state:Poland") == 10
+            csv_path.write_text("From;To;Type;Through\n1;3;sea;-1\n")
+            report = hoi4_map_check.run_map_check(mod, vanilla, write_inspector=False)
+            assert not [i for i in report["issues"] if i["code"] == "DISCONNECTED_RAILWAY"]
+            assert json.loads(topology_out.read_text())["states"]["10"]["adjacent_states"] == [20, 30]
 
     # Non-circular regression covers different original engine entry points.
     for rel in ("common/national_focus/afghanistan.txt", "common/national_focus/usa.txt",
