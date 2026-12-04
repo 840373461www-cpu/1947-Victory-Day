@@ -899,6 +899,11 @@ def verify_pdx_semantic(rel: str, root: BlockNode, ctx: GroundingContext, issues
                     eb = fblk.get(eff_k)
                     if isinstance(eb, BlockNode):
                         verify_effect_block(eb, "COUNTRY", ctx, rel, issues)
+                ai_weight = fblk.get("ai_will_do")
+                if isinstance(ai_weight, BlockNode):
+                    for modifier in ai_weight.get_all("modifier"):
+                        if isinstance(modifier.value, BlockNode):
+                            verify_weight_modifier(modifier.value, "COUNTRY", ctx, rel, issues)
 
     elif norm.startswith("common/decisions/categories/"):
         for cat in root.assignments():

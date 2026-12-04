@@ -468,6 +468,21 @@
         "bypass": {
           "$ref": "#/$defs/script"
         },
+        "allow_branch": {
+          "$ref": "#/$defs/script"
+        },
+        "cancel_if_invalid": {
+          "type": "boolean"
+        },
+        "continue_if_invalid": {
+          "type": "boolean"
+        },
+        "select_effect": {
+          "$ref": "#/$defs/script"
+        },
+        "ai_will_do": {
+          "$ref": "#/$defs/script"
+        },
         "completion_reward": {
           "$ref": "#/$defs/script"
         }

@@ -232,7 +232,7 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None, mod_ro
     ir = json.loads(json.dumps(ir))
     script_fields = {"allowed", "available", "visible", "trigger", "bypass", "modifier",
                      "completion_reward", "complete_effect", "remove_effect", "immediate",
-                     "effect", "ai_chance"}
+                     "effect", "ai_chance", "allow_branch", "select_effect", "ai_will_do"}
     def resolve_fields(value):
         if isinstance(value, list):
             return [resolve_fields(item) for item in value]
@@ -520,10 +520,13 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None, mod_ro
                 lines.append("\t\tmutually_exclusive = { " + " ".join(f"focus = {target}" for target in sorted(exclusions[fid])) + " }")
             if f.get("search_filters"):
                 lines.append(f"\t\tsearch_filters = {{ {' '.join(f['search_filters'])} }}")
-            if "available" in f:
-                lines.append(f"\t\tavailable = {format_raw_or_dict_block(f['available'], 2)}")
-            if "bypass" in f:
-                lines.append(f"\t\tbypass = {format_raw_or_dict_block(f['bypass'], 2)}")
+            for field in ("available", "bypass", "allow_branch", "select_effect", "ai_will_do"):
+                if field in f:
+                    body = format_raw_or_dict_block(f[field], 2)
+                    lines.append(f"\t\t{field} = {body}")
+            for field in ("cancel_if_invalid", "continue_if_invalid"):
+                if field in f:
+                    lines.append(f"\t\t{field} = {format_pdx_value(f[field])}")
             if "completion_reward" in f:
                 lines.append(f"\t\tcompletion_reward = {format_raw_or_dict_block(f['completion_reward'], 2)}")
             else:

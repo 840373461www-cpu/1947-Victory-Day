@@ -286,6 +286,11 @@ focus_tree = { id = test
                        {"id": "b", "icon": "GFX_goal_unknown", "x": 2, "y": 0},
                        {"id": "c", "icon": "GFX_goal_unknown", "prerequisites": [["a", "b"]],
                         "dx": 0, "dy": 1,
+                        "allow_branch": "{ has_country_flag = test_branch }",
+                        "select_effect": ["@state:南京 = { add_extra_state_shared_building_slots = 1 }",
+                                          "set_country_flag = test_branch"],
+                        "cancel_if_invalid": True, "continue_if_invalid": False,
+                        "ai_will_do": {"factor": 1, "modifier": {"factor": 0, "is_ai": True}},
                         "completion_reward": ["if = { limit = { always = yes } add_political_power = 1 }",
                                               "if = { limit = { always = yes } add_political_power = 2 }"]}]}]}
         written = compile_ir(minimal, base / "valid", api, topo)
@@ -300,6 +305,20 @@ focus_tree = { id = test
         child = next(n.value for n in parsed_tree.get("focus_tree").get_all("focus") if n.value.get("id").value == "c")
         assert child.get("relative_position_id").value == "a"
         assert child.get("y").value == "1"
+        assert child.get("allow_branch").get("has_country_flag").value == "test_branch"
+        selected = child.get("select_effect")
+        assert selected.get("1035").get("add_extra_state_shared_building_slots").value == "1"
+        assert selected.get("set_country_flag").value == "test_branch"
+        assert child.get("cancel_if_invalid").value == "yes"
+        assert child.get("continue_if_invalid").value == "no"
+        assert child.get("ai_will_do").get("modifier").get("is_ai").value == "yes"
+        first_focus = parsed_tree.get("focus_tree").get_all("focus")[0].value
+        assert first_focus.get("cancel_if_invalid") is None
+        issues = []
+        bad_tree, parse_errors = parse_pdx(tree.replace("is_ai = yes", "invented_ai_weight_trigger = yes"))
+        assert not parse_errors
+        verify_pdx_semantic("common/national_focus/test_tree.txt", bad_tree, local_ctx, issues)
+        assert_code(issues, "UNKNOWN_TRIGGER", "invalid trigger in focus AI weight")
         gfx = (base / "valid/interface/TEST_generated.gfx").read_text()
         assert "GFX_idea_test_custom_icon" in gfx
         loc = (base / "valid/localisation/simp_chinese/TEST_generated_l_simp_chinese.yml").read_text(encoding="utf-8-sig")
@@ -311,6 +330,10 @@ focus_tree = { id = test
                     {"id": "a", "icon": "GFX_goal_unknown", "x": 0, "y": 0},
                     {"id": "b", "icon": "GFX_goal_unknown", "parent": ["a", "missing"]}]}]}, {"focus_trees": [{"id": "t", "country_tag": "ZZZ", "focuses": [
                 {"id": "a", "icon": "GFX_goal_unknown", "x": 1}]}]},
+                {"focus_trees": [{"id": "t", "country_tag": "ZZZ", "focuses": [
+                    {"id": "a", "icon": "GFX_goal_unknown", "cancel_if_invalid": "yes"}]}]},
+                {"focus_trees": [{"id": "t", "country_tag": "ZZZ", "focuses": [
+                    {"id": "a", "icon": "GFX_goal_unknown", "allow_branch": True}]}]},
                 {"events": [{"id": "test.1", "options": [{"ai_chanc": {"factor": 1}}]}]}):
             try:
                 compile_ir({"mod_prefix": "TEST", **mutation}, base / "bad", api, topo)

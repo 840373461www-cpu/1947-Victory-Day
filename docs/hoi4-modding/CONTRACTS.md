@@ -95,6 +95,7 @@
 
 - IR 入口使用 [ir_schema.json](ir_schema.json) 严格校验。实现过的对象、角色和选项均拒绝未知字段。脚本正文允许原始字符串、有序字符串数组或指令对象；指令对象键由生成后校验器检查。运行依赖为 Pillow 与 jsonschema。
 - 国策保留旧 parent 写法。prerequisites 的外层为 AND、内层为 OR；relative_position_id 独立指定布局锚点。未指定坐标和锚点时，默认依附 prerequisites[0][0]，沿用 dx/dy 布局。互斥关系先检查目标，再补双向边。单独设置 x 或 y、重复 ID、缺失引用、前置循环都会失败。character.desc 尚未实现，Schema 明确拒绝。
+- 国策的 `select_effect`、`allow_branch`、`ai_will_do` 接受脚本块正文，`cancel_if_invalid` 和 `continue_if_invalid` 接受 JSON 布尔值。西法中文内容规格维护在 [FRA_TECHNOCRAT_SPEC.md](FRA_TECHNOCRAT_SPEC.md)，其中列明了国策、事件、州引用及引擎验收条件。
 - @state 支持现有本地化键、数字 ID、有效中英州名、州文件名后缀及下划线拼写。仅解析脚本和引用字段。自然语言名称和描述原样保留。重名需要改用明确 ID。当前南京为 1035、江苏为 598、上海为 613。
 - 常用参数表位于 tools/hoi4_parameters.py，共 17 条。逐条核对本机 effects/triggers 文档，建筑施工的四键另对照 4,587 个原版调用。变量和数组的文档简写、事件的 months/random、限时 Idea 的 years/months/days 都保留；复杂数学表达式内部仍由引擎终审。
 - Idea/角色引用按原版、Mod、overlay 的有效同路径文件与 replace_path 合并。顾问 idea_token 与 character instance 内的角色均纳入合法 Idea 来源。
