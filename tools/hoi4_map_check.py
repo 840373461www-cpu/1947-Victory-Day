@@ -711,6 +711,40 @@ for (const e of DATA.errors) {{
     out_path.write_text(html, encoding="utf-8")
 
 
+def check_required_building_sites(path, bmp_path, rgb_to_pid, states, prov_to_states):
+    """The engine aborts campaign creation when these state spawn points are absent."""
+    issues = []
+    sites = collections.defaultdict(set)
+    with Image.open(bmp_path) as image:
+        for lineno, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+            fields = line.split("#", 1)[0].strip().split(";")
+            if len(fields) < 7 or fields[1] not in {"air_base", "rocket_site_spawn"}:
+                continue
+            sid, kind = int(fields[0]), fields[1]
+            sites[kind].add(sid)
+            x, y = int(float(fields[2])), image.height - 1 - int(float(fields[4]))
+            pid = None
+            if 0 <= x < image.width and 0 <= y < image.height:
+                r, g, b = image.getpixel((x, y))
+                pid = rgb_to_pid.get((r << 16) | (g << 8) | b)
+            if sid not in prov_to_states.get(pid, []):
+                issues.append({
+                    "code": "INVALID_BUILDING_SITE",
+                    "severity": "error",
+                    "state_id": sid,
+                    "message": f"buildings.txt line {lineno}: {kind} for state {sid} lies in province {pid} outside that state",
+                })
+    for kind in ("air_base", "rocket_site_spawn"):
+        for sid in sorted(set(states) - sites[kind]):
+            issues.append({
+                "code": "MISSING_BUILDING_SITE",
+                "severity": "error",
+                "state_id": sid,
+                "message": f"State {sid} has no {kind} spawn point in buildings.txt",
+            })
+    return issues
+
+
 def run_map_check(mod_root: Path, vanilla: Path | None, write_inspector: bool = True, write_topology: bool = True) -> dict:
     t0 = time.time()
     bmp_path, bmp_src = resolve_map_file(mod_root, vanilla, "map/provinces.bmp")
@@ -728,6 +762,9 @@ def run_map_check(mod_root: Path, vanilla: Path | None, write_inspector: bool = 
     regions, prov_to_srs = parse_strategic_regions(sr_files, mod_root)
 
     issues: list[dict] = list(state_errs)
+    buildings_path, _ = resolve_map_file(mod_root, vanilla, "map/buildings.txt")
+    if buildings_path:
+        issues.extend(check_required_building_sites(buildings_path, bmp_path, rgb_to_pid, states, prov_to_states))
 
     for rgb, (ux, uy, cnt) in sorted(bmp_info["unknown_rgb"].items(), key=lambda x: -x[1][2]):
         r, g, b = (rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255

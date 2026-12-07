@@ -39,6 +39,41 @@ def main() -> int:
     api = json.loads(API_JSON.read_bytes().decode("utf-8"))
     topo = json.loads(TOPO_JSON.read_bytes().decode("utf-8"))
 
+    # A real mod sprite must retain its artwork across repeated compilation.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "interface").mkdir()
+        sprite_file = root / "interface/existing.gfx"
+        sprite_file.write_text(
+            'spriteTypes = { spriteType = { name = "GFX_review_existing" '
+            'texturefile = "gfx/event_pictures/existing.dds" } }')
+        bundle = {"mod_prefix": "SPRITE_TEST", "events": [{
+            "id": "sprite_test.1", "title": "Test", "desc": "Test",
+            "picture": "GFX_review_existing", "options": [{"name": "OK"}],
+        }]}
+        generated = root / "interface/SPRITE_TEST_generated.gfx"
+        generated.write_text('spriteTypes = { spriteType = { name = "GFX_review_existing" } }')
+        compile_ir(bundle, root, api, topo, root, VANILLA)
+        assert "GFX_review_existing" not in generated.read_text()
+        sprite_file.unlink()
+        compile_ir(bundle, root, api, topo, root, VANILLA)
+        assert "GFX_review_existing" in generated.read_text()
+
+    # Six-way choice events must preserve both their description and fourth button.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        bundle = {"mod_prefix": "CHOICE_TEST", "events": [{
+            "id": "choice_test.1", "title": "Choice", "desc": "Event description",
+            "options": [{"name": f"Choice {index}"} for index in range(1, 7)],
+        }]}
+        compile_ir(bundle, root, api, topo, REPO, VANILLA)
+        event_text = (root / "events/CHOICE_TEST_events.txt").read_text()
+        localisation = (root / "localisation/simp_chinese/CHOICE_TEST_generated_l_simp_chinese.yml").read_text(encoding="utf-8-sig")
+        assert "desc = choice_test.1.d" in event_text
+        assert "name = choice_test.1.option_d" in event_text
+        assert 'choice_test.1.d:0 "Event description"' in localisation
+        assert 'choice_test.1.option_d:0 "Choice 4"' in localisation
+
     with tempfile.TemporaryDirectory() as tmp:
         tdir = Path(tmp)
 
@@ -334,12 +369,61 @@ focus_tree = { id = test
                     {"id": "a", "icon": "GFX_goal_unknown", "cancel_if_invalid": "yes"}]}]},
                 {"focus_trees": [{"id": "t", "country_tag": "ZZZ", "focuses": [
                     {"id": "a", "icon": "GFX_goal_unknown", "allow_branch": True}]}]},
-                {"events": [{"id": "test.1", "options": [{"ai_chanc": {"factor": 1}}]}]}):
+                {"events": [{"id": "test.1", "options": [{"ai_chanc": {"factor": 1}}]}]},
+                {"events": [{"id": "test.2", "options": [{"name": "Bad", "effect": {"if": "{ a = }"}}]}]}):
             try:
                 compile_ir({"mod_prefix": "TEST", **mutation}, base / "bad", api, topo)
                 raise AssertionError("Unknown/partial IR fields must be rejected")
             except IRCompileError:
                 pass
+
+        # 20-option events must not collide with .t/.d; comments must ignore @state:; hyphen/space aliases resolve.
+        twenty_opts = [{"name": f"Opt {i}"} for i in range(1, 21)]
+        sample_topo = {"states": {"16": {"name": "Ile-de-France", "aliases": ["Ile de France"], "coastal": False, "adjacent_states": [], "owner": "FRA"}}}
+        compile_ir({
+            "mod_prefix": "EDGE",
+            "events": [{
+                "id": "edge.1",
+                "title": "Edge Title",
+                "desc": "Edge Desc",
+                "immediate": "# comment @state:nonexistent_comment_ref\n@state:\"Ile de France\" = { add_extra_state_shared_building_slots = 1 }",
+                "options": twenty_opts,
+            }],
+        }, base / "edge", api, sample_topo)
+        edge_ev = (base / "edge/events/EDGE_events.txt").read_text()
+        edge_loc = (base / "edge/localisation/simp_chinese/EDGE_generated_l_simp_chinese.yml").read_text(encoding="utf-8-sig")
+        assert "16 = { add_extra_state_shared_building_slots = 1 }" in edge_ev
+        assert "name = edge.1.option_d" in edge_ev and "name = edge.1.option_t" in edge_ev
+        assert 'edge.1.t:0 "Edge Title"' in edge_loc and 'edge.1.option_t:0 "Opt 20"' in edge_loc
+
+        # Verifier catches wrong-scope inside called scripted_effects/triggers, mutually_exclusive refs, and decision/event AI weights.
+        se_dir = base / "se_test"
+        (se_dir / "common/scripted_effects").mkdir(parents=True)
+        (se_dir / "common/scripted_triggers").mkdir(parents=True)
+        (se_dir / "common/national_focus").mkdir(parents=True)
+        (se_dir / "common/decisions").mkdir(parents=True)
+        (se_dir / "events").mkdir(parents=True)
+        (se_dir / "common/scripted_effects/bad_se.txt").write_text("bad_state_eff_in_country = { add_core_of = FRA }\n")
+        (se_dir / "common/scripted_triggers/bad_st.txt").write_text("bad_state_trig_in_country = { is_coastal = yes }\n")
+        (se_dir / "common/national_focus/bad_me.txt").write_text(
+            "focus_tree = { id = t country = { factor = 0 } focus = { id = f1 icon = GFX_goal_unknown x = 0 y = 0 mutually_exclusive = { focus = ghost } available = { bad_state_trig_in_country = yes } completion_reward = { bad_state_eff_in_country = yes } } }\n"
+        )
+        (se_dir / "common/decisions/bad_dec.txt").write_text(
+            "cat = { d1 = { ai_will_do = { factor = 1 modifier = { factor = 0 bogus_dec_trig = yes } } } }\n"
+        )
+        (se_dir / "events/bad_ev.txt").write_text(
+            "add_namespace = evbad\ncountry_event = { id = evbad.1 title = a desc = b option = { name = c ai_chance = { factor = 1 modifier = { factor = 0 bogus_ev_trig = yes } } } }\n"
+        )
+        se_issues = verify_paths([se_dir], se_dir, se_dir, VANILLA, [se_dir])
+        assert_code(se_issues, "WRONG_SCOPE_EFFECT", "call-site scripted_effect scope")
+        assert_code(se_issues, "WRONG_SCOPE_TRIGGER", "call-site scripted_trigger scope")
+        assert_code(se_issues, "MISSING_FOCUS_REF", "mutually_exclusive focus ref")
+        assert_code(se_issues, "UNKNOWN_TRIGGER", "decision/event AI weight triggers")
+        (se_dir / "common/scripted_effects/bad_flag.txt").write_text(
+            "bad_flag_timer = { set_country_flag = { flag = test_timer days = 30 } }\n"
+        )
+        flag_issues = verify_paths([se_dir / "common/scripted_effects/bad_flag.txt"], se_dir, se_dir, VANILLA, [se_dir])
+        assert_code(flag_issues, "FLAG_TIMER_MISSING_VALUE", "timed flag without value = 1")
 
         # The CLI override must reach the validation context as well as post-verification.
         custom_vanilla = base / "custom_vanilla"
@@ -386,6 +470,26 @@ focus_tree = { id = test
             report = hoi4_map_check.run_map_check(mod, vanilla, write_inspector=False)
             assert not [i for i in report["issues"] if i["code"] == "DISCONNECTED_RAILWAY"]
             assert json.loads(topology_out.read_text())["states"]["10"]["adjacent_states"] == [20, 30]
+        buildings = mod / "map/buildings.txt"
+        valid_sites = "".join(
+            f"{sid};{kind};{x};10;0;0;0\n"
+            for sid, x in ((10, 0), (20, 2), (30, 4))
+            for kind in ("air_base", "rocket_site_spawn")
+        )
+        buildings.write_text(valid_sites)
+        states, province_states, _ = hoi4_map_check.parse_states(
+            hoi4_map_check.load_merged_dir(mod, vanilla, "history/states"), mod)
+        _, color_ids = hoi4_map_check.parse_definition_csv(mod / "map/definition.csv")
+        assert not hoi4_map_check.check_required_building_sites(
+            buildings, mod / "map/provinces.bmp", color_ids, states, province_states)
+        buildings.write_text(valid_sites.replace("10;air_base;0;10;0;0;0\n", ""))
+        missing = hoi4_map_check.check_required_building_sites(
+            buildings, mod / "map/provinces.bmp", color_ids, states, province_states)
+        assert len(missing) == 1 and missing[0]["code"] == "MISSING_BUILDING_SITE"
+        buildings.write_text(valid_sites.replace("10;air_base;0;", "10;air_base;2;"))
+        invalid = hoi4_map_check.check_required_building_sites(
+            buildings, mod / "map/provinces.bmp", color_ids, states, province_states)
+        assert len(invalid) == 1 and invalid[0]["code"] == "INVALID_BUILDING_SITE"
 
     # Non-circular regression covers different original engine entry points.
     for rel in ("common/national_focus/afghanistan.txt", "common/national_focus/usa.txt",

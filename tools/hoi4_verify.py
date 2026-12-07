@@ -195,6 +195,9 @@ class GroundingContext:
 
         self.scripted_effects: set[str] = set(api.get("vanilla_db", {}).get("vanilla_scripted_effects", []))
         self.scripted_triggers: set[str] = set(api.get("vanilla_db", {}).get("vanilla_scripted_triggers", []))
+        self.scripted_effect_defs: dict[str, tuple[BlockNode, str]] = {}
+        self.scripted_trigger_defs: dict[str, tuple[BlockNode, str]] = {}
+        self._verified_scripted_scopes: set[tuple[str, str, str]] = set()
         self.dynamic_modifiers: set[str] = set(api.get("vanilla_db", {}).get("vanilla_dynamic_modifiers", []))
         self.events: set[str] = set()
         self.ideas: set[str] = set(api.get("vanilla_db", {}).get("vanilla_ideas", []))
@@ -257,13 +260,19 @@ class GroundingContext:
 
         for p in scan_txt("common/scripted_effects"):
             blk, _ = parse_pdx_file(str(p))
+            rel = str(p.relative_to(root)).replace("\\", "/")
             for a in blk.assignments():
                 self.scripted_effects.add(a.key)
+                if not is_vanilla and isinstance(a.value, BlockNode):
+                    self.scripted_effect_defs[a.key] = (a.value, rel)
 
         for p in scan_txt("common/scripted_triggers"):
             blk, _ = parse_pdx_file(str(p))
+            rel = str(p.relative_to(root)).replace("\\", "/")
             for a in blk.assignments():
                 self.scripted_triggers.add(a.key)
+                if not is_vanilla and isinstance(a.value, BlockNode):
+                    self.scripted_trigger_defs[a.key] = (a.value, rel)
 
         for p in scan_txt("common/dynamic_modifiers"):
             blk, _ = parse_pdx_file(str(p))
@@ -512,6 +521,12 @@ def verify_effect_statement(
 
     # Scripted effect call
     if key in ctx.scripted_effects:
+        if scope != "ANY" and key in ctx.scripted_effect_defs:
+            sig = ("effect", key, scope)
+            if sig not in ctx._verified_scripted_scopes:
+                ctx._verified_scripted_scopes.add(sig)
+                se_blk, se_rel = ctx.scripted_effect_defs[key]
+                verify_effect_block(se_blk, scope, ctx, se_rel, issues, in_global_on_daily)
         return
 
     # Check 1.19.2 effects whitelist (case-insensitive)
@@ -669,6 +684,12 @@ def verify_trigger_statement(
         return
 
     if key in ctx.scripted_triggers:
+        if scope != "ANY" and key in ctx.scripted_trigger_defs:
+            sig = ("trigger", key, scope)
+            if sig not in ctx._verified_scripted_scopes:
+                ctx._verified_scripted_scopes.add(sig)
+                st_blk, st_rel = ctx.scripted_trigger_defs[key]
+                verify_trigger_block(st_blk, scope, ctx, st_rel, issues)
         return
 
     # Dynamic variables or variable comparisons directly as trigger LHS
@@ -890,8 +911,15 @@ def verify_pdx_semantic(rel: str, root: BlockNode, ctx: GroundingContext, issues
                                 issues.append(
                                     Issue(rel, fref.line, fref.col, "MISSING_FOCUS_REF", f"Prerequisite focus '{fref.value.value}' not found in focus_tree")
                                 )
+                for m_assign in fblk.get_all("mutually_exclusive"):
+                    if isinstance(m_assign.value, BlockNode):
+                        for fref in m_assign.value.get_all("focus"):
+                            if isinstance(fref.value, BareValueNode) and fref.value.value not in focus_ids:
+                                issues.append(
+                                    Issue(rel, fref.line, fref.col, "MISSING_FOCUS_REF", f"Mutually exclusive focus '{fref.value.value}' not found in focus_tree")
+                                )
 
-                for trig_k in ("available", "bypass", "allow_branch", "available_if_capitulated"):
+                for trig_k in ("available", "bypass", "allow_branch", "available_if_capitulated", "cancel"):
                     tb = fblk.get(trig_k)
                     if isinstance(tb, BlockNode):
                         verify_trigger_block(tb, "COUNTRY", ctx, rel, issues)
@@ -931,6 +959,11 @@ def verify_pdx_semantic(rel: str, root: BlockNode, ctx: GroundingContext, issues
                 mb = dec.value.get("modifier")
                 if isinstance(mb, BlockNode):
                     verify_modifier_block(mb, ctx, rel, issues)
+                ai_weight = dec.value.get("ai_will_do")
+                if isinstance(ai_weight, BlockNode):
+                    for modifier in ai_weight.get_all("modifier"):
+                        if isinstance(modifier.value, BlockNode):
+                            verify_weight_modifier(modifier.value, "COUNTRY", ctx, rel, issues)
 
     elif norm.startswith("events/"):
         declared_ns = {
@@ -963,6 +996,11 @@ def verify_pdx_semantic(rel: str, root: BlockNode, ctx: GroundingContext, issues
                     ot = ob.get("trigger")
                     if isinstance(ot, BlockNode):
                         verify_trigger_block(ot, ev_scope, ctx, rel, issues)
+                    ac = ob.get("ai_chance")
+                    if isinstance(ac, BlockNode):
+                        for modifier in ac.get_all("modifier"):
+                            if isinstance(modifier.value, BlockNode):
+                                verify_weight_modifier(modifier.value, ev_scope, ctx, rel, issues)
                     # Remaining assignments inside option (except name, ai_chance, trigger) are effects
                     eff_sub = BlockNode(
                         items=[x for x in ob.items if not (isinstance(x, AssignmentNode) and x.key in ("name", "trigger", "ai_chance", "exclusive_trigger"))],

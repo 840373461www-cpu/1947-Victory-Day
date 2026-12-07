@@ -29,6 +29,8 @@ PARAMETERS = {
     "set_temp_variable": ({"var", "value", "tooltip"}, {"var", "value"}, set()),
     "divide_temp_variable": ({"var", "value", "if_zero"}, {"var", "value"}, set()),
     "check_variable": ({"var", "value", "compare", "tooltip"}, {"var", "value"}, set()),
+    "set_country_flag": ({"flag", "value", "days"}, {"flag"}, set()),
+    "set_global_flag": ({"flag", "value", "days"}, {"flag"}, set()),
 }
 SHORTHAND_KEYS = {
     "add_to_array": "array", "remove_from_array": "array", "is_in_array": "array",
@@ -53,6 +55,8 @@ def parameter_errors(statement, ctx):
         compare = block.get("compare")
         if isinstance(compare, BareValueNode) and compare.value not in COMPARE_VALUES and not dynamic_reference(compare.value):
             yield compare, "INVALID_COMPARISON", f"Unknown variable comparator '{compare.value}'"
+    if key in {"set_country_flag", "set_global_flag"} and "days" in names and "value" not in names:
+        yield statement, "FLAG_TIMER_MISSING_VALUE", f"{key} with 'days' must include 'value = 1' or the flag evaluates false"
     if key == "divide_temp_variable":
         for parameter in assignments:
             if parameter.key == "if_zero":

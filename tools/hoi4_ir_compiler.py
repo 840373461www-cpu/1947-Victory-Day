@@ -92,7 +92,15 @@ def format_raw_or_dict_block(spec: Any, indent: int) -> str:
         lines.append(f"{pad}}}")
         return "\n".join(lines)
     if isinstance(spec, dict):
-        return format_pdx_value(spec, indent)
+        formatted = format_pdx_value(spec, indent)
+        inner = formatted.strip()
+        if inner.startswith("{") and inner.endswith("}"):
+            inner = inner[1:-1].strip()
+        _, errors = parse_pdx(inner)
+        if errors:
+            first = errors[0]
+            raise IRCompileError(f"Invalid script body at {first.line}:{first.col}: {first.message}")
+        return formatted
     raise IRCompileError(f"Expected string or object for script block, got {type(spec)}")
 
 
@@ -126,7 +134,11 @@ class SymbolResolver:
                 if self.states and str(sid) not in self.states:
                     raise IRCompileError(f"Symbol {s} -> ID {sid} not found in world_topology.json")
                 return sid
-            matches = self.by_name.get(token.casefold(), set())
+            token_cf = token.casefold()
+            matches = self.by_name.get(token_cf, set())
+            if not matches:
+                norm_token = re.sub(r"[^\w]+", "_", token_cf).strip("_")
+                matches = self.by_name.get(norm_token, set())
             if len(matches) == 1:
                 return next(iter(matches))
             if len(matches) > 1:
@@ -134,11 +146,38 @@ class SymbolResolver:
             raise IRCompileError(f"Unknown state symbol '{s}' (no match in world_topology.json)")
         raise IRCompileError(f"Invalid state reference '{ref}' (use integer ID or @state:<id_or_name>)")
 
+    def _replace_state_refs_outside_comments(self, text: str) -> str:
+        out_lines: list[str] = []
+        pattern = re.compile(r'@state:(?:"[^"]+"|[\w-]+)')
+        for line in text.splitlines(keepends=True):
+            in_quotes = False
+            escape = False
+            comment_idx = None
+            for i, ch in enumerate(line):
+                if escape:
+                    escape = False
+                    continue
+                if ch == "\\" and in_quotes:
+                    escape = True
+                    continue
+                if ch == '"':
+                    in_quotes = not in_quotes
+                    continue
+                if ch == "#" and not in_quotes:
+                    comment_idx = i
+                    break
+            if comment_idx is None:
+                out_lines.append(pattern.sub(lambda m: str(self.resolve_state(m.group(0))), line))
+            else:
+                code_part = line[:comment_idx]
+                comment_part = line[comment_idx:]
+                out_lines.append(pattern.sub(lambda m: str(self.resolve_state(m.group(0))), code_part) + comment_part)
+        return "".join(out_lines)
+
     def resolve_text(self, obj: Any) -> Any:
         """Resolve references only inside an explicitly selected script field."""
         if isinstance(obj, str):
-            return re.sub(r'@state:(?:"[^"]+"|[\w-]+)',
-                          lambda m: str(self.resolve_state(m.group(0))), obj)
+            return self._replace_state_refs_outside_comments(obj)
         if isinstance(obj, list):
             return [self.resolve_text(x) for x in obj]
         if isinstance(obj, dict):
@@ -245,6 +284,14 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None, mod_ro
     prefix = ir["mod_prefix"]
     lang = ir.get("localisation_lang", "simp_chinese")
     vanilla_sprites = set(api.get("vanilla_db", {}).get("vanilla_sprites", []))
+    existing_sprites = set(vanilla_sprites)
+    for gfx_file in (mod_root / "interface").rglob("*.gfx"):
+        if gfx_file.name == f"{prefix}_generated.gfx":
+            continue
+        existing_sprites.update(re.findall(
+            r'\bname\s*=\s*"([^"]+)"',
+            gfx_file.read_text(encoding="utf-8-sig"),
+        ))
     needed_sprites: dict[str, str] = {}
     loc_entries: list[tuple[str, str]] = []
     written: list[Path] = []
@@ -259,7 +306,7 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None, mod_ro
         written.append(dest)
 
     def register_sprite(name: str | None, tex: str = "gfx/interface/ideas/idea_unknown.dds") -> None:
-        if name and name.startswith("GFX_") and name not in vanilla_sprites:
+        if name and name.startswith("GFX_") and name not in existing_sprites:
             needed_sprites.setdefault(name, tex)
 
     # 1. Country tags & definitions & history
@@ -622,7 +669,9 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None, mod_ro
             if "immediate" in ev:
                 elines.append(f"\timmediate = {format_raw_or_dict_block(ev['immediate'], 1)}")
             for idx, opt in enumerate(ev.get("options", []), start=1):
-                okey = f"{eid}.{chr(96 + idx)}"
+                suffix = chr(96 + idx)
+                # .t and .d are reserved for event title and description.
+                okey = f"{eid}.option_{suffix}" if suffix in ("d", "t") else f"{eid}.{suffix}"
                 loc_entries.append((okey, opt.get("name", f"Option {idx}")))
                 elines.append("\toption = {")
                 elines.append(f"\t\tname = {okey}")
@@ -638,7 +687,7 @@ def compile_ir(ir: dict, out_dir: Path, api: dict, topology: dict | None, mod_ro
         emit(f"events/{prefix}_events.txt", "\n".join(elines) + "\n")
 
     # 7. Placeholder GFX registration
-    if needed_sprites:
+    if needed_sprites or (out_dir / f"interface/{prefix}_generated.gfx").is_file():
         glines = ["spriteTypes = {"]
         for sname, tex in sorted(needed_sprites.items()):
             glines.append("\tspriteType = {")
