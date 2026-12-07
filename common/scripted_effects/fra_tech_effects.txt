@@ -1,0 +1,220 @@
+# Source contract: docs/FRA.md. Generated data objects live in content/ir/.
+
+fra_tech_farewell_reward = {
+if = {
+ limit = { NOT = { has_country_flag = fra_tech_farewell_rewarded } }
+ set_country_flag = fra_tech_farewell_rewarded
+ add_political_power = 15
+}
+}
+
+fra_tech_petain_death = {
+if = {
+ limit = { NOT = { has_country_flag = fra_tech_petain_dead } }
+ set_country_flag = fra_tech_petain_dead
+ add_political_power = -60
+add_stability = -0.10
+add_war_support = -0.05
+add_popularity = { ideology = corporatism popularity = -0.05 }
+add_to_variable = { fra_tech_crisis = 1 }
+add_ideas = fra_tech_laval_isolated
+retire_character = FRA_philippe_petain
+set_variable = { fra_tech_phase = 20 }
+# TODO(audio): play_song = "vd47_marechal_nous_voila"
+complete_national_focus = FRA_tech_h01
+fra_tech_farewell_reward = yes
+mark_focus_tree_layout_dirty = yes
+}
+}
+
+fra_tech_begin_election_timer = {
+if = {
+ limit = { NOT = { has_country_flag = fra_tech_vote_timer_started } }
+ set_country_flag = fra_tech_vote_timer_started
+ set_country_flag = fra_tech_vote_pending
+ set_country_flag = { flag = fra_tech_vote_delay value = 1 days = 30 }
+country_event = { id = fra_tech.15 }
+}
+}
+
+fra_tech_arm_attempt_1 = {
+if = {
+ limit = { NOT = { has_country_flag = fra_tech_armed_1 } }
+ set_country_flag = fra_tech_armed_1
+ set_variable = { fra_tech_attempt_1 = 1 }
+country_event = { id = fra_tech.13 days = 12 }
+}
+}
+
+fra_tech_arm_attempt_2 = {
+if = {
+ limit = { NOT = { has_country_flag = fra_tech_armed_1 } }
+ set_country_flag = fra_tech_armed_1
+ set_variable = { fra_tech_attempt_1 = 2 }
+country_event = { id = fra_tech.14 days = 12 }
+}
+}
+
+fra_tech_arm_civil_war = {
+if = {
+ limit = { NOT = { has_country_flag = fra_tech_armed_2 } }
+ set_country_flag = fra_tech_armed_2
+ country_event = { id = fra_tech.24 days = 12 }
+}
+}
+
+fra_tech_unlock_postwar = {
+remove_ideas = { fra_tech_fragile_majority fra_tech_western_rail_strike }
+set_variable = { fra_tech_phase = 90 }
+set_country_flag = fra_tech_postwar_unlocked
+mark_focus_tree_layout_dirty = yes
+}
+
+fra_tech_algeria_stage_1 = {
+set_variable = { fra_tech_algeria_stage = 1 }
+set_variable = { fra_alg_org_regain = -0.15 }
+set_variable = { fra_alg_war_support = -0.05 }
+set_variable = { fra_alg_non_core_mp = -0.35 }
+set_variable = { fra_alg_garrison = 0.25 }
+set_variable = { fra_alg_res_growth = 0.05 }
+set_variable = { fra_alg_paternal_drift = 0.02 }
+force_update_dynamic_modifier = yes
+}
+
+fra_tech_algeria_stage_2 = {
+set_variable = { fra_tech_algeria_stage = 2 }
+set_variable = { fra_alg_org_regain = -0.1 }
+set_variable = { fra_alg_war_support = -0.03 }
+set_variable = { fra_alg_non_core_mp = -0.25 }
+set_variable = { fra_alg_garrison = 0.2 }
+set_variable = { fra_alg_res_growth = 0.05 }
+set_variable = { fra_alg_paternal_drift = 0.01 }
+force_update_dynamic_modifier = yes
+}
+
+fra_tech_algeria_stage_3 = {
+set_variable = { fra_tech_algeria_stage = 3 }
+set_variable = { fra_alg_org_regain = 0 }
+set_variable = { fra_alg_war_support = -0.03 }
+set_variable = { fra_alg_non_core_mp = -0.15 }
+set_variable = { fra_alg_garrison = 0.15 }
+set_variable = { fra_alg_res_growth = 0.05 }
+set_variable = { fra_alg_paternal_drift = 0.01 }
+force_update_dynamic_modifier = yes
+}
+
+fra_tech_algeria_stage_4 = {
+set_variable = { fra_tech_algeria_stage = 4 }
+set_variable = { fra_alg_org_regain = 0 }
+set_variable = { fra_alg_war_support = -0.03 }
+set_variable = { fra_alg_non_core_mp = -0.15 }
+set_variable = { fra_alg_garrison = 0.12 }
+set_variable = { fra_alg_res_growth = -0.05 }
+set_variable = { fra_alg_paternal_drift = 0.02 }
+force_update_dynamic_modifier = yes
+}
+
+fra_tech_algeria_stage_5 = {
+set_variable = { fra_tech_algeria_stage = 5 }
+set_variable = { fra_alg_org_regain = 0 }
+set_variable = { fra_alg_war_support = -0.01 }
+set_variable = { fra_alg_non_core_mp = -0.1 }
+set_variable = { fra_alg_garrison = 0.08 }
+set_variable = { fra_alg_res_growth = -0.1 }
+set_variable = { fra_alg_paternal_drift = 0.02 }
+force_update_dynamic_modifier = yes
+}
+
+fra_tech_algeria_stage_6 = {
+set_variable = { fra_tech_algeria_stage = 6 }
+set_variable = { fra_alg_org_regain = 0 }
+set_variable = { fra_alg_war_support = -0.02 }
+set_variable = { fra_alg_non_core_mp = -0.05 }
+set_variable = { fra_alg_garrison = 0.05 }
+set_variable = { fra_alg_res_growth = -0.05 }
+set_variable = { fra_alg_paternal_drift = 0 }
+force_update_dynamic_modifier = yes
+}
+
+fra_tech_initialize = {
+if = {
+ limit = { NOT = { has_country_flag = fra_tech_active } }
+ set_country_flag = fra_tech_active
+ set_variable = { fra_tech_phase = 10 }
+set_variable = { fra_tech_crisis = 0 }
+remove_ideas = { les_cicatrices_dalger letat_de_siege_de_laval fra_tech_laval_isolated }
+add_ideas = { la_menagerie_de_versailles les_fers_des_accords_de_paris linstitutionnalisation_de_la_revolution_nationale }
+fra_tech_algeria_stage_1 = yes
+add_dynamic_modifier = { modifier = fra_tech_algeria_aftermath_dm }
+load_focus_tree = { tree = FRA_technocrat_tree keep_completed = yes }
+}
+}
+
+fra_tech_electrify_rail = {
+if = { limit = { owns_state = 16
+has_full_control_of_state = 16
+owns_state = 19
+has_full_control_of_state = 19
+owns_state = 20
+has_full_control_of_state = 20
+owns_state = 23
+has_full_control_of_state = 23
+owns_state = 24
+has_full_control_of_state = 24
+owns_state = 26
+has_full_control_of_state = 26
+owns_state = 27
+has_full_control_of_state = 27 }
+build_railway = { level = 3 build_only_on_allied = yes path = { 6547 9523 9725 512 6533 9492 3671 } }
+build_railway = { level = 3 build_only_on_allied = yes path = { 3671 11596 629 11582 595 11565 9737 } }
+build_railway = { level = 3 build_only_on_allied = yes path = { 3671 9492 6533 512 6518 9644 667 9609 3594 11593 6613 } }
+}
+}
+
+fra_tech_sign_spr = {
+if = { limit = { fra_tech_partner_spr_valid = yes NOT = { has_country_flag = fra_tech_pact_spr } }
+set_country_flag = fra_tech_pact_spr
+add_opinion_modifier = { target = SPR modifier = fra_tech_cooperation }
+SPR = { add_opinion_modifier = { target = FRA modifier = fra_tech_cooperation } }
+if = { limit = { owns_state = 806
+has_full_control_of_state = 806 } 806 = { add_resource = { type = steel amount = 4 }
+add_resource = { type = tungsten amount = 2 } } }
+country_event = { id = fra_tech.40 }
+}
+}
+
+fra_tech_sign_por = {
+if = { limit = { fra_tech_partner_por_valid = yes NOT = { has_country_flag = fra_tech_pact_por } }
+set_country_flag = fra_tech_pact_por
+add_opinion_modifier = { target = POR modifier = fra_tech_cooperation }
+POR = { add_opinion_modifier = { target = FRA modifier = fra_tech_cooperation } }
+add_equipment_to_stockpile = { type = convoy_1 amount = 25 }
+country_event = { id = fra_tech.41 }
+}
+}
+
+fra_tech_sign_ita = {
+if = { limit = { fra_tech_partner_ita_valid = yes NOT = { has_country_flag = fra_tech_pact_ita } }
+set_country_flag = fra_tech_pact_ita
+add_opinion_modifier = { target = ITA modifier = fra_tech_cooperation }
+ITA = { add_opinion_modifier = { target = FRA modifier = fra_tech_cooperation } }
+army_experience = 10
+country_event = { id = fra_tech.42 }
+}
+}
+
+fra_tech_leave_western_faction = {
+if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+else_if = { limit = { is_in_faction = yes } leave_faction = yes }
+}
+
+fra_tech_form_latin_faction = {
+if = { limit = { is_in_faction = no fra_tech_has_latin_partner = yes }
+set_rule = { can_create_factions = yes }
+create_faction_from_template = { template = fra_tech_latin_template name = FRA_tech_latin_faction }
+if = { limit = { fra_tech_partner_spr_eligible = yes } add_to_faction = SPR }
+if = { limit = { fra_tech_partner_por_eligible = yes } add_to_faction = POR }
+if = { limit = { fra_tech_partner_ita_eligible = yes } add_to_faction = ITA }
+country_event = { id = fra_tech.44 }
+}
+}

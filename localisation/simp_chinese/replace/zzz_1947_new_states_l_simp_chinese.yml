@@ -1,4 +1,6 @@
 ﻿l_simp_chinese:
+ STATE_16:0 "西巴黎"
+ STATE_785:0 "东巴黎"
  STATE_1105: "东巴勒斯坦"
  STATE_1106: "东京"
  VICTORY_POINTS_1182: "东京特别市"

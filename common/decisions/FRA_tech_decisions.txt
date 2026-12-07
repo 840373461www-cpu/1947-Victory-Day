@@ -1,0 +1,32 @@
+fra_tech_algeria_category = {
+	fra_tech_rehousing_grants = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 35
+		fire_only_once = yes
+		allowed = {
+			original_tag = FRA
+		}
+		available = {
+			has_completed_focus = FRA_tech_a01
+		}
+		complete_effect = {
+			add_stability = 0.02
+			add_manpower = 4000
+		}
+	}
+	fra_tech_garrison_inspection = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 25
+		fire_only_once = yes
+		allowed = {
+			original_tag = FRA
+		}
+		available = {
+			has_completed_focus = FRA_tech_a03
+		}
+		complete_effect = {
+			army_experience = 10
+			add_war_support = 0.02
+		}
+	}
+}

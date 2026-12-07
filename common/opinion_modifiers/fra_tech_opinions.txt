@@ -1,0 +1,4 @@
+opinion_modifiers = {
+ fra_tech_cooperation = { value = 30 }
+ fra_tech_american_protest = { value = -25 }
+}

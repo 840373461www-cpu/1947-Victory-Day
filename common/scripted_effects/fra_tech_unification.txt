@@ -1,0 +1,325 @@
+# Faction records retain a surviving original member so leader departures are reversible.
+fra_tech_snapshot_allies = {
+    every_faction_member = {
+        limit = { NOT = { tag = FRA } NOT = { tag = FCM } NOT = { tag = FFR } }
+        if = { limit = { NOT = { has_country_flag = fra_tech_saved_ally } }
+            set_country_flag = fra_tech_saved_ally
+            add_to_array = { array = global.fra_tech_old_allies }
+        }
+    }
+    every_allied_country = {
+        limit = { NOT = { tag = FRA } NOT = { tag = FCM } NOT = { tag = FFR } }
+        if = { limit = { NOT = { has_country_flag = fra_tech_saved_ally } }
+            set_country_flag = fra_tech_saved_ally
+            add_to_array = { array = global.fra_tech_old_allies }
+        }
+    }
+}
+
+fra_tech_peace_allies = {
+    if = { limit = { NOT = { has_global_flag = fra_tech_allies_peaced } }
+        set_global_flag = fra_tech_allies_peaced
+        for_each_scope_loop = {
+            array = global.fra_tech_old_allies
+            if = { limit = { exists = yes NOT = { tag = FRA } NOT = { tag = FCM } NOT = { tag = FFR } }
+                if = { limit = { has_war_with = FCM } white_peace = FCM }
+                if = { limit = { has_war_with = FFR } white_peace = FFR }
+            }
+        }
+    }
+}
+
+fra_tech_isolate_fra = {
+    if = { limit = { has_rule = can_join_factions } set_country_flag = fra_tech_restore_join_rule }
+    if = { limit = { has_rule = can_call_allies } set_country_flag = fra_tech_restore_call_rule }
+    if = { limit = { is_faction_leader = yes }
+        set_country_flag = fra_tech_was_faction_leader
+        random_other_country = {
+            limit = { is_in_faction_with = FRA }
+            save_global_event_target_as = fra_tech_fra_old_faction
+            set_faction_leader = yes
+        }
+        if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+        else = { leave_faction = yes }
+    }
+    else_if = { limit = { is_in_faction = yes }
+        faction_leader = { save_global_event_target_as = fra_tech_fra_old_faction }
+        leave_faction = yes
+    }
+    set_rule = { can_join_factions = no can_call_allies = no }
+}
+
+fra_tech_isolate_fcm = {
+    if = { limit = { has_rule = can_join_factions } set_country_flag = fra_tech_restore_join_rule }
+    if = { limit = { has_rule = can_call_allies } set_country_flag = fra_tech_restore_call_rule }
+    if = { limit = { is_faction_leader = yes }
+        set_country_flag = fra_tech_was_faction_leader
+        random_other_country = {
+            limit = { is_in_faction_with = FCM }
+            save_global_event_target_as = fra_tech_fcm_old_faction
+            set_faction_leader = yes
+        }
+        if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+        else = { leave_faction = yes }
+    }
+    else_if = { limit = { is_in_faction = yes }
+        faction_leader = { save_global_event_target_as = fra_tech_fcm_old_faction }
+        leave_faction = yes
+    }
+    set_rule = { can_join_factions = no can_call_allies = no }
+}
+
+fra_tech_begin_unity_war = {
+    if = {
+        limit = { fra_tech_unity_start_valid = yes }
+        fra_tech_snapshot_allies = yes
+        17 = {
+            owner = { save_global_event_target_as = fra_tech_state_17_owner }
+            controller = { save_global_event_target_as = fra_tech_state_17_controller }
+        }
+        18 = {
+            owner = { save_global_event_target_as = fra_tech_state_18_owner }
+            controller = { save_global_event_target_as = fra_tech_state_18_controller }
+        }
+        28 = {
+            owner = { save_global_event_target_as = fra_tech_state_28_owner }
+            controller = { save_global_event_target_as = fra_tech_state_28_controller }
+        }
+        29 = {
+            owner = { save_global_event_target_as = fra_tech_state_29_owner }
+            controller = { save_global_event_target_as = fra_tech_state_29_controller }
+        }
+        785 = {
+            owner = { save_global_event_target_as = fra_tech_state_785_owner }
+            controller = { save_global_event_target_as = fra_tech_state_785_controller }
+        }
+        1138 = {
+            owner = { save_global_event_target_as = fra_tech_state_1138_owner }
+            controller = { save_global_event_target_as = fra_tech_state_1138_controller }
+        }
+        1140 = {
+            owner = { save_global_event_target_as = fra_tech_state_1140_owner }
+            controller = { save_global_event_target_as = fra_tech_state_1140_controller }
+        }
+        1165 = {
+            owner = { save_global_event_target_as = fra_tech_state_1165_owner }
+            controller = { save_global_event_target_as = fra_tech_state_1165_controller }
+        }
+        fra_tech_isolate_fra = yes
+        FCM = { fra_tech_isolate_fcm = yes }
+        set_global_flag = fra_tech_unity_active
+        set_country_flag = { flag = fra_tech_unity_deadline value = 1 days = 270 }
+        set_variable = { fra_tech_phase = 100 }
+        declare_war_on = { target = FCM type = annex_everything }
+        country_event = { id = fra_tech.57 days = 1 }
+        FCM = { country_event = { id = fra_tech.58 days = 1 } }
+    }
+    else = { country_event = { id = fra_tech.52 } }
+}
+
+fra_tech_restore_unity_diplomacy = {
+    clr_global_flag = fra_tech_unity_active
+    FRA = {
+        if = { limit = { exists = yes has_capitulated = no }
+            if = { limit = { has_country_flag = fra_tech_restore_join_rule } set_rule = { can_join_factions = yes } }
+            if = { limit = { has_country_flag = fra_tech_restore_call_rule } set_rule = { can_call_allies = yes } }
+            if = { limit = { is_in_faction = no event_target:fra_tech_fra_old_faction = { exists = yes is_in_faction = yes } }
+                event_target:fra_tech_fra_old_faction = { add_to_faction = FRA }
+                if = { limit = { has_country_flag = fra_tech_was_faction_leader } set_faction_leader = yes }
+            }
+        }
+    }
+    FCM = {
+        if = { limit = { exists = yes has_capitulated = no }
+            if = { limit = { has_country_flag = fra_tech_restore_join_rule } set_rule = { can_join_factions = yes } }
+            if = { limit = { has_country_flag = fra_tech_restore_call_rule } set_rule = { can_call_allies = yes } }
+            if = { limit = { is_in_faction = no event_target:fra_tech_fcm_old_faction = { exists = yes is_in_faction = yes } }
+                event_target:fra_tech_fcm_old_faction = { add_to_faction = FCM }
+                if = { limit = { has_country_flag = fra_tech_was_faction_leader } set_faction_leader = yes }
+            }
+        }
+    }
+}
+
+fra_tech_unity_armistice = {
+    if = { limit = { has_war_with = FCM } white_peace = FCM }
+    17 = {
+        if = { limit = { OR = { is_owned_by = FRA is_owned_by = FCM } event_target:fra_tech_state_17_owner = { exists = yes } }
+            transfer_state_to = event_target:fra_tech_state_17_owner
+            if = { limit = { event_target:fra_tech_state_17_controller = { exists = yes } }
+                set_state_controller_to = event_target:fra_tech_state_17_controller
+            }
+        }
+    }
+    18 = {
+        if = { limit = { OR = { is_owned_by = FRA is_owned_by = FCM } event_target:fra_tech_state_18_owner = { exists = yes } }
+            transfer_state_to = event_target:fra_tech_state_18_owner
+            if = { limit = { event_target:fra_tech_state_18_controller = { exists = yes } }
+                set_state_controller_to = event_target:fra_tech_state_18_controller
+            }
+        }
+    }
+    28 = {
+        if = { limit = { OR = { is_owned_by = FRA is_owned_by = FCM } event_target:fra_tech_state_28_owner = { exists = yes } }
+            transfer_state_to = event_target:fra_tech_state_28_owner
+            if = { limit = { event_target:fra_tech_state_28_controller = { exists = yes } }
+                set_state_controller_to = event_target:fra_tech_state_28_controller
+            }
+        }
+    }
+    29 = {
+        if = { limit = { OR = { is_owned_by = FRA is_owned_by = FCM } event_target:fra_tech_state_29_owner = { exists = yes } }
+            transfer_state_to = event_target:fra_tech_state_29_owner
+            if = { limit = { event_target:fra_tech_state_29_controller = { exists = yes } }
+                set_state_controller_to = event_target:fra_tech_state_29_controller
+            }
+        }
+    }
+    785 = {
+        if = { limit = { OR = { is_owned_by = FRA is_owned_by = FCM } event_target:fra_tech_state_785_owner = { exists = yes } }
+            transfer_state_to = event_target:fra_tech_state_785_owner
+            if = { limit = { event_target:fra_tech_state_785_controller = { exists = yes } }
+                set_state_controller_to = event_target:fra_tech_state_785_controller
+            }
+        }
+    }
+    1138 = {
+        if = { limit = { OR = { is_owned_by = FRA is_owned_by = FCM } event_target:fra_tech_state_1138_owner = { exists = yes } }
+            transfer_state_to = event_target:fra_tech_state_1138_owner
+            if = { limit = { event_target:fra_tech_state_1138_controller = { exists = yes } }
+                set_state_controller_to = event_target:fra_tech_state_1138_controller
+            }
+        }
+    }
+    1140 = {
+        if = { limit = { OR = { is_owned_by = FRA is_owned_by = FCM } event_target:fra_tech_state_1140_owner = { exists = yes } }
+            transfer_state_to = event_target:fra_tech_state_1140_owner
+            if = { limit = { event_target:fra_tech_state_1140_controller = { exists = yes } }
+                set_state_controller_to = event_target:fra_tech_state_1140_controller
+            }
+        }
+    }
+    1165 = {
+        if = { limit = { OR = { is_owned_by = FRA is_owned_by = FCM } event_target:fra_tech_state_1165_owner = { exists = yes } }
+            transfer_state_to = event_target:fra_tech_state_1165_owner
+            if = { limit = { event_target:fra_tech_state_1165_controller = { exists = yes } }
+                set_state_controller_to = event_target:fra_tech_state_1165_controller
+            }
+        }
+    }
+    fra_tech_restore_unity_diplomacy = yes
+    country_event = { id = fra_tech.51 }
+}
+
+fra_tech_check_unification = {
+    FRA = {
+        if = { limit = { exists = yes OR = { has_war_with = FCM has_war_with = FFR } }
+            fra_tech_snapshot_allies = yes
+        }
+    }
+    if = { limit = { NOT = { has_global_flag = fra_tech_allies_peaced }
+        OR = {
+            FRA = { has_capitulated = yes }
+            AND = { has_global_flag = fra_tech_unity_active NOT = { country_exists = FRA } }
+        }
+    }
+        fra_tech_peace_allies = yes
+        clr_global_flag = fra_tech_unity_active
+    }
+    FRA = {
+        if = { limit = { exists = yes has_capitulated = no has_global_flag = fra_tech_unity_active }
+            if = { limit = { OR = { FCM = { has_capitulated = yes } NOT = { country_exists = FCM } } }
+                17 = { if = { limit = { OR = { is_owned_by = FRA is_owned_by = FCM } }
+                    transfer_state_to = FRA add_core_of = FRA
+                } }
+                18 = { if = { limit = { OR = { is_owned_by = FRA is_owned_by = FCM } }
+                    transfer_state_to = FRA add_core_of = FRA
+                } }
+                28 = { if = { limit = { OR = { is_owned_by = FRA is_owned_by = FCM } }
+                    transfer_state_to = FRA add_core_of = FRA
+                } }
+                29 = { if = { limit = { OR = { is_owned_by = FRA is_owned_by = FCM } }
+                    transfer_state_to = FRA add_core_of = FRA
+                } }
+                785 = { if = { limit = { OR = { is_owned_by = FRA is_owned_by = FCM } }
+                    transfer_state_to = FRA add_core_of = FRA
+                } }
+                1138 = { if = { limit = { OR = { is_owned_by = FRA is_owned_by = FCM } }
+                    transfer_state_to = FRA add_core_of = FRA
+                } }
+                1140 = { if = { limit = { OR = { is_owned_by = FRA is_owned_by = FCM } }
+                    transfer_state_to = FRA add_core_of = FRA
+                } }
+                1165 = { if = { limit = { OR = { is_owned_by = FRA is_owned_by = FCM } }
+                    transfer_state_to = FRA add_core_of = FRA
+                } }
+            }
+            if = { limit = { NOT = { fra_tech_controls_france = yes }
+                OR = { NOT = { has_country_flag = fra_tech_unity_deadline } NOT = { has_war_with = FCM } }
+            } fra_tech_unity_armistice = yes }
+        }
+    }
+    FRA = {
+        if = { limit = { exists = yes fra_tech_controls_france = yes NOT = { has_country_flag = fra_tech_unification_sent } }
+            set_country_flag = fra_tech_unification_sent
+            country_event = { id = fra_tech.50 }
+        }
+    }
+    FCM = {
+        if = { limit = { exists = yes fra_tech_controls_france = yes NOT = { has_country_flag = fra_tech_unification_sent } }
+            set_country_flag = fra_tech_unification_sent
+            country_event = { id = fra_tech.70 }
+        }
+    }
+    FFR = {
+        if = { limit = { exists = yes fra_tech_controls_france = yes NOT = { has_country_flag = fra_tech_unification_sent } }
+            set_country_flag = fra_tech_unification_sent
+            country_event = { id = fra_tech.71 }
+        }
+    }
+    if = { limit = { has_global_flag = fra_tech_border_active NOT = { has_global_flag = fra_tech_border_deadline } }
+        FRA = { cancel_border_war = { attacker = 16 defender = 785 } fra_tech_border_cancel = yes }
+    }
+}
+
+fra_tech_begin_border_conflict = {
+    if = { limit = { fra_tech_unity_start_valid = yes }
+        set_global_flag = fra_tech_border_active
+        set_global_flag = { flag = fra_tech_border_deadline value = 1 days = 45 }
+        start_border_war = {
+            change_state_after_war = no
+            combat_width = 80
+            minimum_duration_in_days = 14
+            attacker = { state = 16 num_provinces = 4 on_win = fra_tech.47 on_lose = fra_tech.48 on_cancel = fra_tech.49 }
+            defender = { state = 785 num_provinces = 4 on_win = fra_tech.48 on_lose = fra_tech.47 on_cancel = fra_tech.49 }
+        }
+    }
+    else = { country_event = { id = fra_tech.52 } }
+}
+
+fra_tech_border_win = {
+    if = { limit = { has_global_flag = fra_tech_border_active }
+        clr_global_flag = fra_tech_border_active
+        set_variable = { fra_tech_phase = 110 }
+        add_political_power = 5
+        country_event = { id = fra_tech.147 }
+    }
+}
+
+fra_tech_border_loss = {
+    if = { limit = { has_global_flag = fra_tech_border_active }
+        clr_global_flag = fra_tech_border_active
+        set_variable = { fra_tech_phase = 110 }
+        add_political_power = -5
+        country_event = { id = fra_tech.148 }
+    }
+}
+
+fra_tech_border_cancel = {
+    if = { limit = { has_global_flag = fra_tech_border_active }
+        clr_global_flag = fra_tech_border_active
+        set_variable = { fra_tech_phase = 110 }
+        add_political_power = 0
+        country_event = { id = fra_tech.149 }
+    }
+}

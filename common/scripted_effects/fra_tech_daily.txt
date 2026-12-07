@@ -1,0 +1,41 @@
+fra_tech_daily = {
+    if = {
+        limit = { date > 1951.7.9 date < 1951.7.23 NOT = { has_country_flag = fra_tech_parade_sent } }
+        set_country_flag = fra_tech_parade_sent
+        country_event = { id = fra_tech.9 }
+    }
+    if = {
+        limit = { date > 1951.7.22 NOT = { has_country_flag = fra_tech_petain_dead } }
+        country_event = { id = fra_tech.10 }
+    }
+    if = {
+        limit = {
+            has_country_flag = fra_tech_vote_pending
+            NOT = { has_country_flag = fra_tech_vote_delay }
+            has_country_flag = fra_tech_event_16_settled
+            NOT = { has_country_flag = fra_tech_event_17_settled }
+        }
+        clr_country_flag = fra_tech_vote_pending
+        country_event = { id = fra_tech.17 }
+    }
+    if = {
+        limit = {
+            date > 1953.7.22
+            has_country_flag = fra_tech_postwar_unlocked
+            has_completed_focus = FRA_tech_e01
+            NOT = { has_country_flag = fra_tech_event_31_settled }
+        }
+        country_event = { id = fra_tech.31 }
+    }
+}
+
+# The timed global flag prevents the per-country hook from multiplying this work.
+# Any surviving country can coordinate after the original FRA disappears.
+fra_tech_global_daily = {
+    if = {
+        limit = { NOT = { has_global_flag = fra_tech_daily_processed } }
+        set_global_flag = { flag = fra_tech_daily_processed value = 1 days = 1 }
+        fra_tech_check_civil_war_result = yes
+        fra_tech_check_unification = yes
+    }
+}

@@ -1,0 +1,1255 @@
+focus_tree = {
+	id = FRA_technocrat_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = FRA
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 50 y = 2400 }
+	focus = {
+		id = FRA_tech_a01
+		icon = GFX_goal_unknown
+		x = 6
+		y = 0
+		cost = 1.0
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			NOT = { has_global_flag = fra_tech_cw_active }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_political_power = 35
+			set_country_flag = fra_tech_algeria_decisions
+			country_event = { id = fra_tech.1 }
+		}
+	}
+	focus = {
+		id = FRA_tech_a02
+		icon = GFX_goal_unknown
+		x = 6
+		y = 1
+		cost = 3.0
+		prerequisite = { focus = FRA_tech_a01 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			owns_state = 21
+			has_full_control_of_state = 21
+			NOT = { has_global_flag = fra_tech_cw_active }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_political_power = -20
+			add_stability = 0.03
+			if = { limit = { owns_state = 21
+			has_full_control_of_state = 21 } 21 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			fra_tech_algeria_stage_2 = yes
+			country_event = { id = fra_tech.2 }
+		}
+	}
+	focus = {
+		id = FRA_tech_a03
+		icon = GFX_goal_unknown
+		x = 6
+		y = 2
+		cost = 4.0
+		prerequisite = { focus = FRA_tech_a02 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			owns_state = 1086
+			has_full_control_of_state = 1086
+			NOT = { has_global_flag = fra_tech_cw_active }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_manpower = 18000
+			fra_tech_algeria_stage_3 = yes
+			country_event = { id = fra_tech.3 }
+		}
+	}
+	focus = {
+		id = FRA_tech_a04
+		icon = GFX_goal_unknown
+		x = 6
+		y = 3
+		cost = 3.0
+		prerequisite = { focus = FRA_tech_a03 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			owns_state = 1087
+			has_full_control_of_state = 1087
+			NOT = { has_global_flag = fra_tech_cw_active }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_popularity = { ideology = paternal_autocrat popularity = 0.02 }
+			fra_tech_algeria_stage_4 = yes
+			if = { limit = { owns_state = 459
+			has_full_control_of_state = 459 } 459 = { if = { limit = { has_resistance = yes } add_dynamic_modifier = { modifier = fra_tech_casbah_security days = 120 } } } }
+			if = { limit = { owns_state = 460
+			has_full_control_of_state = 460 } 460 = { if = { limit = { has_resistance = yes } add_dynamic_modifier = { modifier = fra_tech_casbah_security days = 120 } } } }
+			if = { limit = { owns_state = 513
+			has_full_control_of_state = 513 } 513 = { if = { limit = { has_resistance = yes } add_dynamic_modifier = { modifier = fra_tech_casbah_security days = 120 } } } }
+			if = { limit = { owns_state = 514
+			has_full_control_of_state = 514 } 514 = { if = { limit = { has_resistance = yes } add_dynamic_modifier = { modifier = fra_tech_casbah_security days = 120 } } } }
+			if = { limit = { owns_state = 1086
+			has_full_control_of_state = 1086 } 1086 = { if = { limit = { has_resistance = yes } add_dynamic_modifier = { modifier = fra_tech_casbah_security days = 120 } } } }
+			if = { limit = { owns_state = 1087
+			has_full_control_of_state = 1087 } 1087 = { if = { limit = { has_resistance = yes } add_dynamic_modifier = { modifier = fra_tech_casbah_security days = 120 } } } }
+			if = { limit = { owns_state = 1088
+			has_full_control_of_state = 1088 } 1088 = { if = { limit = { has_resistance = yes } add_dynamic_modifier = { modifier = fra_tech_casbah_security days = 120 } } } }
+			country_event = { id = fra_tech.4 }
+		}
+	}
+	focus = {
+		id = FRA_tech_a05
+		icon = GFX_goal_unknown
+		x = 6
+		y = 4
+		cost = 3.0
+		prerequisite = { focus = FRA_tech_a04 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			owns_state = 1087
+			has_full_control_of_state = 1087
+			NOT = { has_global_flag = fra_tech_cw_active }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			country_event = { id = fra_tech.5 }
+		}
+	}
+	focus = {
+		id = FRA_tech_h01
+		icon = GFX_goal_unknown
+		x = 14
+		y = 0
+		cost = 1.0
+		available = {
+			always = no
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_petain_dead
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			fra_tech_farewell_reward = yes
+		}
+	}
+	focus = {
+		id = FRA_tech_h02
+		icon = GFX_goal_unknown
+		x = 14
+		y = 1
+		cost = 3.0
+		prerequisite = { focus = FRA_tech_h01 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_petain_dead
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			country_event = { id = fra_tech.11 }
+		}
+	}
+	focus = {
+		id = FRA_tech_h03
+		icon = GFX_goal_unknown
+		x = 14
+		y = 2
+		cost = 3.0
+		prerequisite = { focus = FRA_tech_h02 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			date > 1951.9.27
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_petain_dead
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			country_event = { id = fra_tech.12 }
+		}
+	}
+	focus = {
+		id = FRA_tech_h04
+		icon = GFX_goal_unknown
+		x = 12
+		y = 3
+		cost = 5.0
+		prerequisite = { focus = FRA_tech_h03 }
+		mutually_exclusive = { focus = FRA_tech_h05 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			NOT = { has_country_flag = fra_tech_interrupted_1 }
+			OR = { NOT = { has_country_flag = fra_tech_armed_1 } check_variable = { var = fra_tech_attempt_1 value = 1 compare = equals } }
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_petain_dead
+		}
+		select_effect = {
+			fra_tech_arm_attempt_1 = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+		}
+	}
+	focus = {
+		id = FRA_tech_h05
+		icon = GFX_goal_unknown
+		x = 16
+		y = 3
+		cost = 5.0
+		prerequisite = { focus = FRA_tech_h03 }
+		mutually_exclusive = { focus = FRA_tech_h04 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			NOT = { has_country_flag = fra_tech_interrupted_1 }
+			OR = { NOT = { has_country_flag = fra_tech_armed_1 } check_variable = { var = fra_tech_attempt_1 value = 2 compare = equals } }
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_petain_dead
+		}
+		select_effect = {
+			fra_tech_arm_attempt_2 = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+		}
+	}
+	focus = {
+		id = FRA_tech_h06
+		icon = GFX_goal_unknown
+		x = 19
+		y = 3
+		cost = 1.0
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			date > 1951.11.30
+			has_country_flag = fra_tech_interrupted_1
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_interrupted_1
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			fra_tech_begin_election_timer = yes
+		}
+	}
+	focus = {
+		id = FRA_tech_b01
+		icon = GFX_goal_unknown
+		x = 14
+		y = 5
+		cost = 1.0
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			has_country_flag = fra_tech_election_settled
+			NOT = { has_country_flag = fra_tech_interrupted_2 }
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_election_settled
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			country_event = { id = fra_tech.20 }
+		}
+	}
+	focus = {
+		id = FRA_tech_b02
+		icon = GFX_goal_unknown
+		x = 14
+		y = 6
+		cost = 2.0
+		prerequisite = { focus = FRA_tech_b01 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			has_country_flag = fra_tech_election_settled
+			NOT = { has_country_flag = fra_tech_interrupted_2 }
+			has_country_flag = fra_tech_event_21_settled
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_election_settled
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			country_event = { id = fra_tech.22 }
+		}
+	}
+	focus = {
+		id = FRA_tech_b03
+		icon = GFX_goal_unknown
+		x = 14
+		y = 7
+		cost = 2.0
+		prerequisite = { focus = FRA_tech_b02 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			has_country_flag = fra_tech_election_settled
+			NOT = { has_country_flag = fra_tech_interrupted_2 }
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_election_settled
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			country_event = { id = fra_tech.23 }
+		}
+	}
+	focus = {
+		id = FRA_tech_b04
+		icon = GFX_goal_unknown
+		x = 14
+		y = 8
+		cost = 5.0
+		prerequisite = { focus = FRA_tech_b03 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			has_country_flag = fra_tech_election_settled
+			NOT = { has_country_flag = fra_tech_interrupted_2 }
+			custom_trigger_tooltip = {
+			 tooltip = fra_tech_crisis_ge_6_tt
+			 check_variable = { var = fra_tech_crisis value = 6 compare = greater_than_or_equals }
+			}
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_election_settled
+		}
+		select_effect = {
+			fra_tech_arm_civil_war = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+		}
+	}
+	focus = {
+		id = FRA_tech_b05
+		icon = GFX_goal_unknown
+		x = 18
+		y = 8
+		cost = 2.0
+		prerequisite = { focus = FRA_tech_b03 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			owns_state = 30
+			has_full_control_of_state = 30
+			owns_state = 24
+			has_full_control_of_state = 24
+			has_global_flag = fra_tech_cw_active
+			NOT = { has_global_flag = fra_tech_cw_settled }
+			has_war = yes
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_interrupted_2
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			army_experience = 10
+			if = { limit = { owns_state = 30
+			has_full_control_of_state = 30 } 30 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 11465 } } }
+			if = { limit = { owns_state = 24
+			has_full_control_of_state = 24 } 24 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 512 } } }
+		}
+	}
+	focus = {
+		id = FRA_tech_b06
+		icon = GFX_goal_unknown
+		x = 21
+		y = 8
+		cost = 2.0
+		prerequisite = { focus = FRA_tech_b03 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			has_global_flag = fra_tech_cw_active
+			NOT = { has_global_flag = fra_tech_cw_settled }
+			has_war = yes
+			OR = { AND = { owns_state = 459
+			has_full_control_of_state = 459 } AND = { owns_state = 460
+			has_full_control_of_state = 460 } AND = { owns_state = 513
+			has_full_control_of_state = 513 } AND = { owns_state = 514
+			has_full_control_of_state = 514 } AND = { owns_state = 1086
+			has_full_control_of_state = 1086 } AND = { owns_state = 1087
+			has_full_control_of_state = 1087 } AND = { owns_state = 1088
+			has_full_control_of_state = 1088 } }
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_interrupted_2
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			add_manpower = 10000
+			add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 800 }
+		}
+	}
+	focus = {
+		id = FRA_tech_b07
+		icon = GFX_goal_unknown
+		x = 24
+		y = 8
+		cost = 3.0
+		prerequisite = { focus = FRA_tech_b03 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			owns_state = 30
+			has_full_control_of_state = 30
+			has_global_flag = fra_tech_cw_active
+			NOT = { has_global_flag = fra_tech_cw_settled }
+			has_war = yes
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_interrupted_2
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			remove_ideas = fra_tech_western_rail_strike
+			if = { limit = { owns_state = 30
+			has_full_control_of_state = 30 } 30 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = FRA_tech_b08
+		icon = GFX_goal_unknown
+		x = 27
+		y = 8
+		cost = 2.0
+		prerequisite = { focus = FRA_tech_b03 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			owns_state = 26
+			has_full_control_of_state = 26
+			has_global_flag = fra_tech_cw_active
+			NOT = { has_global_flag = fra_tech_cw_settled }
+			has_war = yes
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_interrupted_2
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			add_political_power = -15
+			add_stability = 0.04
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 10 }
+		}
+	}
+	focus = {
+		id = FRA_tech_b09
+		icon = GFX_goal_unknown
+		x = 16
+		y = 9
+		cost = 2.0
+		prerequisite = { focus = FRA_tech_b03 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			owns_state = 1
+			has_full_control_of_state = 1
+			owns_state = 14
+			has_full_control_of_state = 14
+			owns_state = 15
+			has_full_control_of_state = 15
+			owns_state = 16
+			has_full_control_of_state = 16
+			owns_state = 19
+			has_full_control_of_state = 19
+			owns_state = 20
+			has_full_control_of_state = 20
+			owns_state = 21
+			has_full_control_of_state = 21
+			owns_state = 22
+			has_full_control_of_state = 22
+			owns_state = 23
+			has_full_control_of_state = 23
+			owns_state = 24
+			has_full_control_of_state = 24
+			owns_state = 25
+			has_full_control_of_state = 25
+			owns_state = 26
+			has_full_control_of_state = 26
+			owns_state = 27
+			has_full_control_of_state = 27
+			owns_state = 30
+			has_full_control_of_state = 30
+			owns_state = 31
+			has_full_control_of_state = 31
+			owns_state = 32
+			has_full_control_of_state = 32
+			owns_state = 735
+			has_full_control_of_state = 735
+			owns_state = 806
+			has_full_control_of_state = 806
+			owns_state = 851
+			has_full_control_of_state = 851
+			has_country_flag = fra_tech_technocrat_victory
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_interrupted_2
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			set_capital = { state = 16 }
+			country_event = { id = fra_tech.26 }
+		}
+	}
+	focus = {
+		id = FRA_tech_e01
+		icon = GFX_goal_unknown
+		x = 6
+		y = 11
+		cost = 4.0
+		prerequisite = { focus = FRA_tech_b09 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_political_power = 25
+			add_ideas = fra_tech_degen_plan
+		}
+	}
+	focus = {
+		id = FRA_tech_e02
+		icon = GFX_goal_unknown
+		x = 6
+		y = 12
+		cost = 4.0
+		prerequisite = { focus = FRA_tech_e01 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			remove_ideas = linstitutionnalisation_de_la_revolution_nationale
+			add_ideas = fra_tech_modern_corporatism
+		}
+	}
+	focus = {
+		id = FRA_tech_e03
+		icon = GFX_goal_unknown
+		x = 3
+		y = 12
+		cost = 5.0
+		prerequisite = { focus = FRA_tech_e01 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			owns_state = 20
+			has_full_control_of_state = 20
+			owns_state = 21
+			has_full_control_of_state = 21
+			date > 1952.8.31
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			if = { limit = { owns_state = 20
+			has_full_control_of_state = 20 } 20 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { owns_state = 21
+			has_full_control_of_state = 21 } 21 = { add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			add_ideas = fra_tech_rhone_power
+		}
+	}
+	focus = {
+		id = FRA_tech_e04
+		icon = GFX_goal_unknown
+		x = 0
+		y = 12
+		cost = 4.0
+		prerequisite = { focus = FRA_tech_e01 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			owns_state = 806
+			has_full_control_of_state = 806
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			if = { limit = { owns_state = 806
+			has_full_control_of_state = 806 } 806 = { add_resource = { type = oil amount = 6 }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } } }
+			country_event = { id = fra_tech.30 }
+		}
+	}
+	focus = {
+		id = FRA_tech_e05
+		icon = GFX_goal_unknown
+		x = 3
+		y = 13
+		cost = 5.0
+		prerequisite = { focus = FRA_tech_e03 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			owns_state = 16
+			has_full_control_of_state = 16
+			owns_state = 19
+			has_full_control_of_state = 19
+			owns_state = 20
+			has_full_control_of_state = 20
+			owns_state = 23
+			has_full_control_of_state = 23
+			owns_state = 24
+			has_full_control_of_state = 24
+			owns_state = 26
+			has_full_control_of_state = 26
+			owns_state = 27
+			has_full_control_of_state = 27
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			fra_tech_electrify_rail = yes
+			add_ideas = fra_tech_electrified_rail
+		}
+	}
+	focus = {
+		id = FRA_tech_e06
+		icon = GFX_goal_unknown
+		x = 0
+		y = 13
+		cost = 4.0
+		prerequisite = { focus = FRA_tech_e04 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			owns_state = 19
+			has_full_control_of_state = 19
+			owns_state = 31
+			has_full_control_of_state = 31
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			if = { limit = { owns_state = 19
+			has_full_control_of_state = 19 } 19 = { add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			if = { limit = { owns_state = 31
+			has_full_control_of_state = 31 } 31 = { add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			add_tech_bonus = { name = FRA_tech_e06 bonus = 1 uses = 1 category = light_air }
+		}
+	}
+	focus = {
+		id = FRA_tech_e07
+		icon = GFX_goal_unknown
+		x = 3
+		y = 14
+		cost = 5.0
+		prerequisite = { focus = FRA_tech_e05 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			owns_state = 30
+			has_full_control_of_state = 30
+			date > 1954.12.31
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			if = { limit = { owns_state = 30
+			has_full_control_of_state = 30 } 30 = { add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = dockyard level = 2 instant_build = yes } } }
+			add_ideas = fra_tech_atlantic_yards
+		}
+	}
+	focus = {
+		id = FRA_tech_e08
+		icon = GFX_goal_unknown
+		x = 6
+		y = 13
+		cost = 3.0
+		prerequisite = { focus = FRA_tech_e02 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			owns_state = 24
+			has_full_control_of_state = 24
+			owns_state = 25
+			has_full_control_of_state = 25
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_ideas = fra_tech_rural_mechanization
+			add_popularity = { ideology = social_conservative popularity = 0.03 }
+		}
+	}
+	focus = {
+		id = FRA_tech_e09
+		icon = GFX_goal_unknown
+		x = 6
+		y = 14
+		cost = 5.0
+		prerequisite = { focus = FRA_tech_e02 }
+		prerequisite = { focus = FRA_tech_e03 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			owns_state = 22
+			has_full_control_of_state = 22
+			date > 1954.6.30
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			if = { limit = { owns_state = 22
+			has_full_control_of_state = 22 } 22 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { has_dlc = "Gotterdammerung" } add_breakthrough_points = { specialization = specialization_nuclear value = 1 } }
+			else = { add_tech_bonus = { name = FRA_tech_e09 bonus = 1 uses = 1 category = nuclear } }
+		}
+	}
+	focus = {
+		id = FRA_tech_p01
+		icon = GFX_goal_unknown
+		x = 11
+		y = 11
+		cost = 3.0
+		prerequisite = { focus = FRA_tech_b09 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_political_power = 30
+			add_ideas = fra_tech_civil_service
+		}
+	}
+	focus = {
+		id = FRA_tech_p02
+		icon = GFX_goal_unknown
+		x = 11
+		y = 12
+		cost = 4.0
+		prerequisite = { focus = FRA_tech_p01 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_stability = 0.04
+			add_popularity = { ideology = fascism popularity = -0.03 }
+			remove_ideas = fra_tech_emergency_decree
+		}
+	}
+	focus = {
+		id = FRA_tech_p03
+		icon = GFX_goal_unknown
+		x = 11
+		y = 13
+		cost = 4.0
+		prerequisite = { focus = FRA_tech_p02 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_popularity = { ideology = social_conservative popularity = 0.02 }
+		}
+	}
+	focus = {
+		id = FRA_tech_p04
+		icon = GFX_goal_unknown
+		x = 11
+		y = 14
+		cost = 4.0
+		prerequisite = { focus = FRA_tech_p03 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			remove_ideas = la_menagerie_de_versailles
+			add_ideas = fra_tech_versailles_order
+		}
+	}
+	focus = {
+		id = FRA_tech_m01
+		icon = GFX_goal_unknown
+		x = 16
+		y = 11
+		cost = 4.0
+		prerequisite = { focus = FRA_tech_b09 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			owns_state = 16
+			has_full_control_of_state = 16
+			owns_state = 24
+			has_full_control_of_state = 24
+			owns_state = 30
+			has_full_control_of_state = 30
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			army_experience = 15
+			if = { limit = { owns_state = 16
+			has_full_control_of_state = 16 } 16 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 6547 } } }
+			if = { limit = { owns_state = 16
+			has_full_control_of_state = 16 } 16 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 9523 } } }
+			if = { limit = { owns_state = 24
+			has_full_control_of_state = 24 } 24 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 512 } } }
+			if = { limit = { owns_state = 30
+			has_full_control_of_state = 30 } 30 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 11465 } } }
+		}
+	}
+	focus = {
+		id = FRA_tech_m02
+		icon = GFX_goal_unknown
+		x = 16
+		y = 12
+		cost = 4.0
+		prerequisite = { focus = FRA_tech_m01 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_manpower = 25000
+			add_ideas = fra_tech_grey_rearmament
+		}
+	}
+	focus = {
+		id = FRA_tech_m03
+		icon = GFX_goal_unknown
+		x = 14
+		y = 13
+		cost = 4.0
+		prerequisite = { focus = FRA_tech_m02 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			owns_state = 16
+			has_full_control_of_state = 16
+			owns_state = 24
+			has_full_control_of_state = 24
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			if = { limit = { owns_state = 24
+			has_full_control_of_state = 24 } 24 = { add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			add_tech_bonus = { name = FRA_tech_m03 bonus = 1 uses = 1 category = cat_light_armor }
+		}
+	}
+	focus = {
+		id = FRA_tech_m04
+		icon = GFX_goal_unknown
+		x = 18
+		y = 13
+		cost = 5.0
+		prerequisite = { focus = FRA_tech_m02 }
+		prerequisite = { focus = FRA_tech_e06 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			date > 1953.12.31
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			air_experience = 25
+			add_tech_bonus = { name = FRA_tech_m04 bonus = 1 uses = 1 category = jet_technology }
+			set_country_flag = fra_tech_air_limit_broken
+		}
+	}
+	focus = {
+		id = FRA_tech_m05
+		icon = GFX_goal_unknown
+		x = 16
+		y = 14
+		cost = 4.0
+		prerequisite = { focus = FRA_tech_m03 }
+		prerequisite = { focus = FRA_tech_m04 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			date > 1954.12.31
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			remove_ideas = les_fers_des_accords_de_paris
+			add_war_support = 0.05
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = FRA modifier = fra_tech_american_protest days = 365 } } }
+		}
+	}
+	focus = {
+		id = FRA_tech_d01
+		icon = GFX_goal_unknown
+		x = 23
+		y = 11
+		cost = 3.0
+		prerequisite = { focus = FRA_tech_b09 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			has_country_flag = fra_tech_postwar_unlocked
+			fra_tech_partner_spr_valid = yes
+		}
+		bypass = {
+			has_country_flag = fra_tech_postwar_unlocked
+			has_completed_focus = FRA_tech_b09
+			NOT = { fra_tech_partner_spr_valid = yes }
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			fra_tech_sign_spr = yes
+		}
+	}
+	focus = {
+		id = FRA_tech_d02
+		icon = GFX_goal_unknown
+		x = 26
+		y = 11
+		cost = 3.0
+		prerequisite = { focus = FRA_tech_b09 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			has_country_flag = fra_tech_postwar_unlocked
+			fra_tech_partner_por_valid = yes
+		}
+		bypass = {
+			has_country_flag = fra_tech_postwar_unlocked
+			has_completed_focus = FRA_tech_b09
+			NOT = { fra_tech_partner_por_valid = yes }
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			fra_tech_sign_por = yes
+		}
+	}
+	focus = {
+		id = FRA_tech_d03
+		icon = GFX_goal_unknown
+		x = 29
+		y = 11
+		cost = 3.0
+		prerequisite = { focus = FRA_tech_b09 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			has_country_flag = fra_tech_postwar_unlocked
+			fra_tech_partner_ita_valid = yes
+		}
+		bypass = {
+			has_country_flag = fra_tech_postwar_unlocked
+			has_completed_focus = FRA_tech_b09
+			NOT = { fra_tech_partner_ita_valid = yes }
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			fra_tech_sign_ita = yes
+		}
+	}
+	focus = {
+		id = FRA_tech_d04
+		icon = GFX_goal_unknown
+		x = 26
+		y = 12
+		cost = 4.0
+		prerequisite = { focus = FRA_tech_d01 }
+		prerequisite = { focus = FRA_tech_d02 }
+		prerequisite = { focus = FRA_tech_d03 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			has_country_flag = fra_tech_postwar_unlocked
+			has_war = no
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			fra_tech_leave_western_faction = yes
+			add_political_power = 25
+			add_ideas = fra_tech_american_contacts
+			country_event = { id = fra_tech.43 }
+		}
+	}
+	focus = {
+		id = FRA_tech_d05
+		icon = GFX_goal_unknown
+		x = 26
+		y = 13
+		cost = 5.0
+		prerequisite = { focus = FRA_tech_d04 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			has_country_flag = fra_tech_postwar_unlocked
+			is_in_faction = no
+			fra_tech_has_latin_partner = yes
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			fra_tech_form_latin_faction = yes
+		}
+	}
+	focus = {
+		id = FRA_tech_d06
+		icon = GFX_goal_unknown
+		x = 24
+		y = 14
+		cost = 3.0
+		prerequisite = { focus = FRA_tech_d04 }
+		prerequisite = { focus = FRA_tech_m05 }
+		mutually_exclusive = { focus = FRA_tech_d07 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			date > 1955.6.30
+			has_country_flag = fra_tech_postwar_unlocked
+			is_ai = no
+			fra_tech_unity_start_valid = yes
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			country_event = { id = fra_tech.45 }
+		}
+	}
+	focus = {
+		id = FRA_tech_d07
+		icon = GFX_goal_unknown
+		x = 28
+		y = 14
+		cost = 3.0
+		prerequisite = { focus = FRA_tech_d04 }
+		prerequisite = { focus = FRA_tech_m05 }
+		mutually_exclusive = { focus = FRA_tech_d06 }
+		available = {
+			tag = FRA
+			has_country_flag = fra_tech_active
+			date > 1955.6.30
+			has_country_flag = fra_tech_postwar_unlocked
+			is_ai = yes
+			fra_tech_unity_start_valid = yes
+		}
+		allow_branch = {
+			has_country_flag = fra_tech_postwar_unlocked
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		completion_reward = {
+			country_event = { id = fra_tech.46 }
+		}
+	}
+}
