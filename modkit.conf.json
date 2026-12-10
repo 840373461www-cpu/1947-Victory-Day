@@ -1,0 +1,25 @@
+{
+  "vanilla": "/mnt/windows_e/Hearts of Iron IV",
+  "cache_dir": ".modkit",
+  "export_exclude_dirs": [
+    ".git",
+    ".modkit",
+    "dist",
+    "tools",
+    "modkit",
+    "docs",
+    "assessment"
+  ],
+  "export_exclude_files": [
+    "上传.bat",
+    "下载.bat",
+    ".gitignore",
+    "MODKIT.md",
+    "modkit.conf.json"
+  ],
+  "export_include_files": [
+    "descriptor.mod",
+    "thumbnail.png"
+  ],
+  "strip_descriptor_path": true
+}

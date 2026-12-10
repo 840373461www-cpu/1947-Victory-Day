@@ -1,0 +1,37 @@
+# Layered Periodic Scheduler Template (1.19.2 Verified)
+# Periodic hooks fire per country. Gate the current country; never nest every_country.
+
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					has_country_flag = vd_enable_system_flag
+				}
+				set_variable = { vd_treasury = 100 }
+				set_variable = { vd_ui_dirty = 1 }
+				set_variable = { vd_gauge_frame = 1 }
+				if = {
+					limit = {
+						NOT = { has_dynamic_modifier = { modifier = vd_system_bridge_modifier } }
+					}
+					add_dynamic_modifier = { modifier = vd_system_bridge_modifier }
+				}
+			}
+		}
+	}
+
+	on_monthly = {
+		effect = {
+			if = {
+				limit = { has_country_flag = vd_enable_system_flag }
+				set_temp_variable = { tmp_base = vd_treasury }
+				set_temp_variable = { tmp_pct = 5 }
+				prim_safe_pct_of = yes
+				add_to_variable = { vd_treasury = tmp_out }
+				clamp_variable = { var = vd_treasury min = 0 max = 1000000 }
+				prim_mark_ui_dirty = yes
+			}
+		}
+	}
+}

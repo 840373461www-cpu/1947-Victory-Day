@@ -1,0 +1,59 @@
+guiTypes = {
+	containerWindowType = {
+		name = "vd_gridbox_panel_window"
+		position = { x = -200 y = -200 }
+		size = { width = 400 height = 400 }
+		orientation = center
+		moveable = yes
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_1b_border"
+		}
+
+		buttonType = {
+			name = "close_button"
+			position = { x = -42 y = 14 }
+			orientation = upper_right
+			quadTextureSprite = "GFX_closebutton"
+			clicksound = click_close
+		}
+
+		containerWindowType = {
+			name = "list_scroll_container"
+			position = { x = 16 y = 52 }
+			size = { width = 368 height = 328 }
+			verticalScrollbar = "right_vertical_slider"
+			scroll_wheel_factor = 40
+			smooth_scrolling = yes
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window_transparent"
+			}
+
+			gridboxtype = {
+				name = "vd_gridbox_list"
+				position = { x = 0 y = 0 }
+				size = { width = 340 height = 328 }
+				slotsize = { width = 340 height = 36 }
+				max_slots_horizontal = 1
+				format = "UPPER_LEFT"
+			}
+		}
+	}
+
+	containerWindowType = {
+		name = "vd_gridbox_row_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 340 height = 34 }
+
+		buttonType = {
+			name = "row_select_btn"
+			position = { x = 4 y = 2 }
+			quadTextureSprite = "GFX_sort_button_100x29"
+			buttonText = "VD_GRIDBOX_ROW_TEXT"
+			buttonFont = "hoi_16mbs"
+		}
+	}
+}

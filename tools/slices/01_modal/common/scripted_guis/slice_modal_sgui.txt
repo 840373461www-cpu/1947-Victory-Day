@@ -1,0 +1,33 @@
+scripted_gui = {
+	vd_modal_panel_ui = {
+		context_type = player_context
+		window_name = "vd_modal_panel_window"
+		dirty = vd_ui_dirty
+
+		visible = {
+			has_country_flag = vd_modal_open
+		}
+
+		effects = {
+			close_button_click = {
+				clr_country_flag = vd_modal_open
+				add_to_variable = { vd_ui_dirty = 1 }
+			}
+			action_invest_button_click = {
+				set_temp_variable = { tmp_cost = 25 }
+				prim_try_spend_treasury = yes
+				if = {
+					limit = { check_variable = { tmp_tx_ok = 1 } }
+					add_political_power = 15
+				}
+			}
+		}
+
+		triggers = {
+			action_invest_button_click_enabled = {
+				set_temp_variable = { tmp_cost = 25 }
+				prim_can_spend_treasury = yes
+			}
+		}
+	}
+}

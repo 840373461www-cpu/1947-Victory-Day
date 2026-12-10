@@ -13,11 +13,6 @@ state = {
 		#victory_points = {
 		#	7940 10 # Goldmud was not ofunded until in the late fifties
 		#}
-
-		victory_points = {
-			8018 1 # Yushu
-		}
-
 		buildings = {
 			infrastructure = 1
 			industrial_complex = 2

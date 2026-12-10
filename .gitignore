@@ -1,2 +1,9 @@
 _backup_user_states/
 *.tmp
+.modkit/
+dist/
+__pycache__/
+*.pyc
+docs/hoi4-modding/api_1.19.2.json
+docs/hoi4-modding/world_topology.json
+assessment/*.html

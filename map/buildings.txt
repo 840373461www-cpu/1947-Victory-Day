@@ -68555,3 +68555,10 @@
 609;naval_base_spawn;4687.00;9.50;1341.00;0.00;6837
 609;naval_base_spawn;4679.00;9.50;1334.00;0.00;11886
 609;naval_base_spawn;4700.00;9.50;1345.00;0.00;9835
+# Required state spawn points for campaign map validation.
+532;air_base;4980.00;9.70;1239.00;0.00;0
+532;rocket_site_spawn;4980.00;9.70;1239.00;0.00;0
+534;rocket_site_spawn;4962.00;11.78;1261.00;1.07;0
+670;air_base;4410.00;9.90;944.00;0.00;0
+1173;air_base;4454.00;9.50;968.00;0.00;0
+1173;rocket_site_spawn;4454.00;9.50;968.00;0.00;0

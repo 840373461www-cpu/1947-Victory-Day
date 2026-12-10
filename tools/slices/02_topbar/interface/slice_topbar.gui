@@ -1,0 +1,16 @@
+guiTypes = {
+	containerWindowType = {
+		name = "vd_topbar_widget_window"
+		position = { x = 960 y = 5 }
+		size = { width = 110 height = 32 }
+
+		buttonType = {
+			name = "topbar_open_btn"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_sort_button_100x29"
+			buttonText = "VD_TOPBAR_TEXT"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "VD_TOPBAR_TT"
+		}
+	}
+}

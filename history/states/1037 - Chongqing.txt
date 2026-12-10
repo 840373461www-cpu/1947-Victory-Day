@@ -21,11 +21,6 @@ state = {
 			6999 20 # Chongqing
 		}
 
-		victory_points = {
-			11972 1 # Yibin
-		}
-
-
 1939.1.1 = {
 			buildings = {
 				industrial_complex = 3

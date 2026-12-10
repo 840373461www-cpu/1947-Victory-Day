@@ -1,0 +1,81 @@
+# Core Behavioral Primitives (HOI4 1.19.2 Verified)
+# Scale convention: 1 unit = 1M / 1B (keep variable intermediates below the project numeric budget ±2,147,483.647)
+
+prim_mark_ui_dirty = {
+	add_to_variable = { vd_ui_dirty = 1 }
+}
+
+# Input tmp_val, tmp_min, tmp_max -> tmp_out. No persistent scratch state.
+prim_clamp_scratch = {
+    set_temp_variable = { tmp_out = tmp_val }
+    clamp_temp_variable = { var = tmp_out min = tmp_min max = tmp_max }
+}
+
+# Input tmp_base, tmp_pct -> tmp_out. 1.19.2 a729 preserves 0.05/100*50 = 0.025.
+# Divide first to reduce the intermediate magnitude.
+prim_safe_pct_of = {
+    set_temp_variable = { tmp_out = tmp_base }
+    divide_temp_variable = { var = tmp_out value = 100 }
+    multiply_temp_variable = { tmp_out = tmp_pct }
+}
+
+# Call in the scope owning the dynamic modifier after an interactive change.
+prim_refresh_dynamic_modifier = {
+    force_update_dynamic_modifier = yes
+    prim_mark_ui_dirty = yes
+}
+
+# Atomic treasury spend transaction (paired with prim_can_spend_treasury trigger)
+# Input temp_var: tmp_cost
+prim_try_spend_treasury = {
+	set_temp_variable = { tmp_tx_ok = 0 }
+	if = {
+		limit = {
+			prim_can_spend_treasury = yes
+		}
+		subtract_from_variable = { vd_treasury = tmp_cost }
+		set_temp_variable = { tmp_tx_ok = 1 }
+		clamp_variable = {
+			var = vd_treasury
+			min = 0
+			max = 1000000
+		}
+		prim_mark_ui_dirty = yes
+	}
+}
+
+# Push tmp_item into vd_list_array only if not already present
+prim_array_push_unique = {
+	if = {
+		limit = {
+			NOT = {
+				is_in_array = {
+					array = vd_list_array
+					value = tmp_item
+				}
+			}
+		}
+		add_to_array = {
+			array = vd_list_array
+			value = tmp_item
+		}
+		prim_mark_ui_dirty = yes
+	}
+}
+
+# Remove tmp_item from vd_list_array if present
+prim_array_remove_item = {
+	if = {
+		limit = {
+			is_in_array = {
+				array = vd_list_array
+				value = tmp_item
+			}
+		}
+		remove_from_array = {
+			array = vd_list_array
+			value = tmp_item
+		}
+		prim_mark_ui_dirty = yes
+	}
+}

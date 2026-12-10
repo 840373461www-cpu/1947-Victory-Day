@@ -6,6 +6,7 @@ state = {
 	}
 
 	history = {
+		victory_points = { 11972 1 }
 
 		owner = CHI
 		add_core_of = CHI

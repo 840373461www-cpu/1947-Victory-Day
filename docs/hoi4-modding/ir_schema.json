@@ -1,0 +1,833 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "1947 Victory Day IR contract for HOI4 1.19.2",
+  "description": "Only implemented IR fields are accepted. Extend this contract and the compiler together when content needs another field.",
+  "type": "object",
+  "properties": {
+    "mod_prefix": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_]+$"
+    },
+    "localisation_lang": {
+      "enum": [
+        "english",
+        "simp_chinese",
+        "french",
+        "german",
+        "spanish",
+        "russian",
+        "polish",
+        "braz_por",
+        "japanese",
+        "korean"
+      ]
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assertion"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tag"
+      }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/character"
+      }
+    },
+    "ideas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/idea"
+      }
+    },
+    "focus_trees": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/focus_tree"
+      }
+    },
+    "decisions": {
+      "type": "object",
+      "properties": {
+        "categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/category"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/decision"
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    }
+  },
+  "required": [
+    "mod_prefix"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "pdx": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pdx"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/pdx"
+          }
+        }
+      ]
+    },
+    "script": {
+      "description": "PDX script body as raw text, ordered statement strings, or a directive object. Directive keys are validated after compilation.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/pdx"
+          }
+        }
+      ]
+    },
+    "tag": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{3}$"
+        },
+        "capital": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "string",
+              "pattern": "^(?:[0-9]+|@state:.+)$"
+            }
+          ]
+        },
+        "file_name": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_ -]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "def_name": {
+          "type": "string"
+        },
+        "color": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "graphical_culture": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "graphical_culture_2d": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "research_slots": {
+          "type": "integer"
+        },
+        "stability": {
+          "type": "number"
+        },
+        "war_support": {
+          "type": "number"
+        },
+        "ideology": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "popularities": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "recruit_characters": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+          }
+        },
+        "ideas": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+          }
+        },
+        "oob": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]*$"
+        }
+      },
+      "required": [
+        "tag",
+        "capital"
+      ],
+      "additionalProperties": false
+    },
+    "leader": {
+      "type": "object",
+      "properties": {
+        "ideology": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "expire": {
+          "type": "string"
+        },
+        "traits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+          }
+        }
+      },
+      "required": [
+        "ideology"
+      ],
+      "additionalProperties": false
+    },
+    "advisor": {
+      "type": "object",
+      "properties": {
+        "slot": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "idea_token": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "cost": {
+          "type": "number"
+        },
+        "traits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+          }
+        }
+      },
+      "required": [
+        "slot",
+        "idea_token"
+      ],
+      "additionalProperties": false
+    },
+    "commander": {
+      "type": "object",
+      "properties": {
+        "traits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+          }
+        },
+        "skill": {
+          "type": "integer"
+        },
+        "attack": {
+          "type": "integer"
+        },
+        "defense": {
+          "type": "integer"
+        },
+        "planning": {
+          "type": "integer"
+        },
+        "logistics": {
+          "type": "integer"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "character": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{3}$"
+        },
+        "gender": {
+          "enum": [
+            "male",
+            "female"
+          ]
+        },
+        "portrait_large": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "portrait_small": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "country_leader": {
+          "$ref": "#/$defs/leader"
+        },
+        "advisor": {
+          "$ref": "#/$defs/advisor"
+        },
+        "corps_commander": {
+          "$ref": "#/$defs/commander"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "idea": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "picture": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "removal_cost": {
+          "type": "number"
+        },
+        "allowed": {
+          "$ref": "#/$defs/script"
+        },
+        "available": {
+          "$ref": "#/$defs/script"
+        },
+        "modifier": {
+          "$ref": "#/$defs/script"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "focus": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "x": {
+          "type": "integer"
+        },
+        "y": {
+          "type": "integer"
+        },
+        "dx": {
+          "type": "integer"
+        },
+        "dy": {
+          "type": "integer"
+        },
+        "cost": {
+          "type": "number"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          ]
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "minItems": 1
+        },
+        "relative_position_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "mutually_exclusive": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+          },
+          "uniqueItems": true
+        },
+        "search_filters": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+          }
+        },
+        "available": {
+          "$ref": "#/$defs/script"
+        },
+        "bypass": {
+          "$ref": "#/$defs/script"
+        },
+        "allow_branch": {
+          "$ref": "#/$defs/script"
+        },
+        "cancel_if_invalid": {
+          "type": "boolean"
+        },
+        "continue_if_invalid": {
+          "type": "boolean"
+        },
+        "select_effect": {
+          "$ref": "#/$defs/script"
+        },
+        "ai_will_do": {
+          "$ref": "#/$defs/script"
+        },
+        "completion_reward": {
+          "$ref": "#/$defs/script"
+        }
+      },
+      "required": [
+        "id",
+        "icon"
+      ],
+      "additionalProperties": false,
+      "dependentRequired": {
+        "x": [
+          "y"
+        ],
+        "y": [
+          "x"
+        ]
+      }
+    },
+    "focus_tree": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "country_tag": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{3}$"
+        },
+        "default": {
+          "type": "boolean"
+        },
+        "continuous_focus_position": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "focuses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/focus"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "country_tag",
+        "focuses"
+      ],
+      "additionalProperties": false
+    },
+    "category": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "priority": {
+          "type": "integer"
+        },
+        "allowed": {
+          "$ref": "#/$defs/script"
+        },
+        "visible": {
+          "$ref": "#/$defs/script"
+        },
+        "scripted_gui": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "icon": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "cost": {
+          "type": "number"
+        },
+        "days_remove": {
+          "type": "integer"
+        },
+        "fire_only_once": {
+          "type": "boolean"
+        },
+        "allowed": {
+          "$ref": "#/$defs/script"
+        },
+        "available": {
+          "$ref": "#/$defs/script"
+        },
+        "visible": {
+          "$ref": "#/$defs/script"
+        },
+        "complete_effect": {
+          "$ref": "#/$defs/script"
+        },
+        "remove_effect": {
+          "$ref": "#/$defs/script"
+        },
+        "modifier": {
+          "$ref": "#/$defs/script"
+        }
+      },
+      "required": [
+        "id",
+        "category"
+      ],
+      "additionalProperties": false
+    },
+    "option": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "trigger": {
+          "$ref": "#/$defs/script"
+        },
+        "effect": {
+          "$ref": "#/$defs/script"
+        },
+        "ai_chance": {
+          "$ref": "#/$defs/script"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*\\.[0-9]+$"
+        },
+        "type": {
+          "enum": [
+            "country_event",
+            "news_event",
+            "state_event",
+            "unit_leader_event"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "string"
+        },
+        "picture": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "is_triggered_only": {
+          "type": "boolean"
+        },
+        "fire_only_once": {
+          "type": "boolean"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "major": {
+          "type": "boolean"
+        },
+        "trigger": {
+          "$ref": "#/$defs/script"
+        },
+        "immediate": {
+          "$ref": "#/$defs/script"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          },
+          "maxItems": 26
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "hidden": {
+                "const": true
+              }
+            },
+            "required": [
+              "hidden"
+            ]
+          },
+          "then": {},
+          "else": {
+            "required": [
+              "options"
+            ],
+            "properties": {
+              "options": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "assertion": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "state_coastal"
+            },
+            "state": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "string",
+                  "pattern": "^(?:[0-9]+|@state:.+)$"
+                }
+              ]
+            },
+            "expected": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "state",
+            "expected"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "states_adjacent"
+            },
+            "a": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "string",
+                  "pattern": "^(?:[0-9]+|@state:.+)$"
+                }
+              ]
+            },
+            "b": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "string",
+                  "pattern": "^(?:[0-9]+|@state:.+)$"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "a",
+            "b"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "state_owner"
+            },
+            "state": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "string",
+                  "pattern": "^(?:[0-9]+|@state:.+)$"
+                }
+              ]
+            },
+            "owner": {
+              "type": "string",
+              "pattern": "^[A-Z0-9]{3}$"
+            }
+          },
+          "required": [
+            "type",
+            "state",
+            "owner"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

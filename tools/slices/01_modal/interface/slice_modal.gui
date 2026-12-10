@@ -1,0 +1,52 @@
+guiTypes = {
+	containerWindowType = {
+		name = "vd_modal_panel_window"
+		position = { x = -220 y = -160 }
+		size = { width = 440 height = 320 }
+		orientation = center
+		moveable = yes
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_1b_border"
+		}
+
+		instantTextBoxType = {
+			name = "title"
+			position = { x = 24 y = 18 }
+			font = "hoi_24header"
+			text = "VD_MODAL_TITLE"
+			maxWidth = 340
+			maxHeight = 28
+			format = left
+		}
+
+		buttonType = {
+			name = "close_button"
+			position = { x = -42 y = 14 }
+			orientation = upper_right
+			quadTextureSprite = "GFX_closebutton"
+			clicksound = click_close
+			pdx_tooltip = "CLOSE"
+		}
+
+		instantTextBoxType = {
+			name = "treasury_value"
+			position = { x = 24 y = 70 }
+			font = "hoi_18mbs"
+			text = "VD_MODAL_TREASURY_TEXT"
+			maxWidth = 390
+			maxHeight = 30
+			format = left
+		}
+
+		buttonType = {
+			name = "action_invest_button"
+			position = { x = 146 y = 250 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "VD_MODAL_INVEST_BTN"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "VD_MODAL_INVEST_TT"
+		}
+	}
+}

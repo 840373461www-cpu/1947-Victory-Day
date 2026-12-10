@@ -1,0 +1,1200 @@
+{
+  "game": "hearts_of_iron_iv",
+  "version": "1.19.2",
+  "generated_from": "/mnt/windows_e/Hearts of Iron IV",
+  "conventions": {
+    "encoding": "utf-8",
+    "localisation_encoding": "utf-8-bom",
+    "comment": "#",
+    "assignment": "key = value",
+    "block": "{ ... }",
+    "array": "{ item item ... }",
+    "boolean": [
+      "yes",
+      "no"
+    ],
+    "date": "YYYY.M.D[.H]",
+    "string_quotes": "required when value contains spaces"
+  },
+  "load": {
+    "order": [
+      "base_game",
+      "dlc",
+      "mods_in_launcher_order"
+    ],
+    "same_relative_path": "later file replaces earlier file entirely",
+    "same_object_id": "later definition replaces earlier definition",
+    "replace_path": "base game directory with that path is not loaded at all",
+    "dependencies": "descriptor.mod key 'dependencies' declares required mods"
+  },
+  "id_rules": {
+    "country_tag": "^[A-Z0-9]{3}$",
+    "event": "^[a-z0-9_]+\\.[0-9]+$ (namespace declared in the same file)",
+    "sprite": "^GFX_[A-Za-z0-9_]+$",
+    "generic": "^[A-Za-z0-9_.\\-]+$"
+  },
+  "objects": {
+    "country_tag": {
+      "files": [
+        "common/country_tags/*.txt"
+      ],
+      "merge": "additive",
+      "wrapper": null,
+      "id": "line key (3 chars)",
+      "fields": {
+        "value": {
+          "type": "path",
+          "required": true,
+          "resolve_under": "common/",
+          "note": "countries/<Name>.txt"
+        }
+      },
+      "template": "ZZZ = \"countries/Testland.txt\"",
+      "requires": [
+        "country_definition",
+        "country_history"
+      ]
+    },
+    "country_definition": {
+      "files": [
+        "common/countries/<Name>.txt"
+      ],
+      "merge": "override_by_path",
+      "id": "file name (referenced by country_tag)",
+      "fields": {
+        "color": {
+          "type": "rgb",
+          "required": true
+        },
+        "color_ui": {
+          "type": "rgb",
+          "required": false
+        },
+        "graphical_culture": {
+          "type": "token",
+          "required": true
+        },
+        "graphical_culture_2d": {
+          "type": "token",
+          "required": false
+        }
+      },
+      "template": "graphical_culture = middle_eastern_gfx\ngraphical_culture_2d = middle_eastern_2d\ncolor = { 64 160 167 }"
+    },
+    "country_history": {
+      "files": [
+        "history/countries/<TAG> - <Name>.txt"
+      ],
+      "merge": "override_by_path",
+      "id": "TAG in file name",
+      "kind": "effect file executed at scenario start",
+      "fields": {
+        "capital": {
+          "type": "state_id",
+          "required": true
+        },
+        "set_technology": {
+          "type": "block",
+          "required": false
+        },
+        "set_politics": {
+          "type": "block",
+          "required": false
+        },
+        "set_popularities": {
+          "type": "block",
+          "required": false
+        },
+        "set_stability": {
+          "type": "float",
+          "required": false
+        },
+        "set_war_support": {
+          "type": "float",
+          "required": false
+        },
+        "set_research_slots": {
+          "type": "int",
+          "required": false
+        },
+        "set_convoys": {
+          "type": "int",
+          "required": false
+        },
+        "oob": {
+          "type": "string",
+          "required": false
+        },
+        "recruit_character": {
+          "type": "character_id",
+          "required": false,
+          "repeatable": true
+        },
+        "add_ideas": {
+          "type": "idea_list",
+          "required": false
+        },
+        "set_cosmetic_tag": {
+          "type": "token",
+          "required": false
+        },
+        "set_grand_doctrine": {
+          "type": "token",
+          "required": false
+        }
+      },
+      "template": "capital = 455\nset_technology = { infantry_weapons = 1 }\nset_politics = { ruling_party = fascism elections_allowed = no }\nset_popularities = { neutrality = 15 fascism = 85 }\nrecruit_character = AFG_leader\noob = \"AFG_1936\"",
+      "requires": [
+        "state",
+        "character",
+        "oob"
+      ]
+    },
+    "state": {
+      "files": [
+        "history/states/<id>-<Name>.txt"
+      ],
+      "merge": "override_by_path",
+      "wrapper": "state",
+      "id": "field id (int, unique)",
+      "fields": {
+        "id": {
+          "type": "int",
+          "required": true
+        },
+        "name": {
+          "type": "loc_key",
+          "required": true,
+          "convention": "STATE_<id>"
+        },
+        "provinces": {
+          "type": "province_list",
+          "required": true
+        },
+        "state_category": {
+          "type": "enum",
+          "required": false,
+          "values_from": "common/state_category"
+        },
+        "manpower": {
+          "type": "int",
+          "required": false
+        },
+        "local_supplies": {
+          "type": "float",
+          "required": false
+        },
+        "resources": {
+          "type": "block",
+          "required": false
+        },
+        "buildings_max_level_factor": {
+          "type": "float",
+          "required": false
+        },
+        "impassable": {
+          "type": "bool",
+          "required": false
+        },
+        "history": {
+          "type": "block",
+          "required": true,
+          "fields": {
+            "owner": {
+              "type": "country_tag",
+              "required": true
+            },
+            "add_core_of": {
+              "type": "country_tag",
+              "required": false,
+              "repeatable": true
+            },
+            "buildings": {
+              "type": "block",
+              "required": false
+            },
+            "victory_points": {
+              "type": "pair_list",
+              "required": false,
+              "note": "province_id points"
+            }
+          }
+        }
+      },
+      "template": "state = {\n  id = 1000\n  name = \"STATE_1000\"\n  manpower = 715857\n  state_category = town\n  provinces = { 1896 2071 }\n  local_supplies = 4.0\n  history = {\n    owner = PER\n    add_core_of = PER\n    buildings = { infrastructure = 2 }\n    victory_points = { 1896 5 }\n  }\n}"
+    },
+    "character": {
+      "files": [
+        "common/characters/<TAG>.txt"
+      ],
+      "merge": "override_by_path",
+      "wrapper": "characters",
+      "id": "block key (character id)",
+      "fields": {
+        "name": {
+          "type": "loc_key",
+          "required": true
+        },
+        "portraits": {
+          "type": "block",
+          "required": true,
+          "fields": {
+            "civilian": {
+              "type": "block",
+              "fields": {
+                "large": {
+                  "type": "sprite",
+                  "required": true
+                },
+                "small": {
+                  "type": "sprite"
+                }
+              }
+            },
+            "army": {
+              "type": "block"
+            },
+            "navy": {
+              "type": "block"
+            }
+          }
+        },
+        "gender": {
+          "type": "enum",
+          "required": false,
+          "values": [
+            "male",
+            "female"
+          ]
+        },
+        "country_leader": {
+          "type": "block",
+          "required": false,
+          "fields": {
+            "ideology": {
+              "type": "token",
+              "required": true,
+              "values_from": "common/ideologies"
+            },
+            "id": {
+              "type": "int",
+              "required": false
+            },
+            "expire": {
+              "type": "date",
+              "required": false
+            },
+            "traits": {
+              "type": "token_list",
+              "required": false
+            }
+          }
+        },
+        "advisor": {
+          "type": "block",
+          "required": false,
+          "fields": {
+            "slot": {
+              "type": "token",
+              "required": true
+            },
+            "idea_token": {
+              "type": "token",
+              "required": true
+            },
+            "ledger": {
+              "type": "enum",
+              "required": false
+            },
+            "traits": {
+              "type": "token_list"
+            },
+            "allowed": {
+              "type": "trigger_block"
+            }
+          }
+        },
+        "corps_commander": {
+          "type": "block",
+          "required": false
+        },
+        "field_marshal": {
+          "type": "block",
+          "required": false
+        },
+        "navy_leader": {
+          "type": "block",
+          "required": false
+        },
+        "instance": {
+          "type": "block",
+          "required": false,
+          "note": "1.17 multi-variant character"
+        }
+      },
+      "template": "characters = {\n  ZZZ_leader = {\n    name = ZZZ_leader\n    portraits = { civilian = { large = GFX_portrait_ZZZ_leader } }\n    country_leader = { ideology = despotism id = -1 expire = \"1965.1.1.1\" }\n  }\n}",
+      "requires": [
+        "sprite",
+        "localisation"
+      ]
+    },
+    "focus_tree": {
+      "files": [
+        "common/national_focus/*.txt"
+      ],
+      "merge": "additive",
+      "id": "field id",
+      "fields": {
+        "id": {
+          "type": "token",
+          "required": true
+        },
+        "country": {
+          "type": "block",
+          "required": true,
+          "fields": {
+            "factor": {
+              "type": "int",
+              "required": true,
+              "value": 0
+            },
+            "modifier": {
+              "type": "block",
+              "required": true,
+              "note": "add = weight, tag = TAG"
+            }
+          }
+        },
+        "default": {
+          "type": "bool",
+          "required": false
+        },
+        "reset_on_civilwar": {
+          "type": "bool",
+          "required": false
+        },
+        "continuous_focus_position": {
+          "type": "point",
+          "required": false
+        },
+        "initial_show_position": {
+          "type": "point",
+          "required": false
+        },
+        "focus": {
+          "type": "focus_block_list",
+          "required": true
+        }
+      },
+      "template": "focus_tree = {\n  id = zzz_tree\n  country = { factor = 0 modifier = { add = 10 tag = ZZZ } }\n  focus = { ... }\n}"
+    },
+    "focus": {
+      "files": [
+        "inline inside focus_tree"
+      ],
+      "merge": "additive",
+      "id": "field id",
+      "fields": {
+        "id": {
+          "type": "token",
+          "required": true
+        },
+        "icon": {
+          "type": "sprite",
+          "required": true
+        },
+        "x": {
+          "type": "int",
+          "required": true
+        },
+        "y": {
+          "type": "int",
+          "required": true
+        },
+        "cost": {
+          "type": "int",
+          "required": false,
+          "default": 35
+        },
+        "prerequisite": {
+          "type": "focus_ref_list",
+          "required": false
+        },
+        "mutually_exclusive": {
+          "type": "focus_ref_list",
+          "required": false
+        },
+        "relative_position_id": {
+          "type": "focus_ref",
+          "required": false
+        },
+        "available": {
+          "type": "trigger_block",
+          "required": false
+        },
+        "bypass": {
+          "type": "trigger_block",
+          "required": false
+        },
+        "cancel_if_invalid": {
+          "type": "bool",
+          "required": false
+        },
+        "continue_if_invalid": {
+          "type": "bool",
+          "required": false
+        },
+        "allow_branch": {
+          "type": "trigger_block",
+          "required": false
+        },
+        "search_filters": {
+          "type": "token_list",
+          "required": false
+        },
+        "ai_will_do": {
+          "type": "block",
+          "required": false
+        },
+        "completion_reward": {
+          "type": "effect_block",
+          "required": false
+        }
+      },
+      "template": "focus = {\n  id = ZZZ_do_something\n  icon = GFX_focus_generic_industry\n  x = 0\n  y = 0\n  cost = 5\n  prerequisite = { focus = ZZZ_previous }\n  search_filters = { FOCUS_FILTER_INDUSTRY }\n  completion_reward = { add_political_power = 25 }\n}",
+      "constraints": [
+        "x/y unique inside the tree",
+        "prerequisite ids must exist in the same tree"
+      ]
+    },
+    "decision_category": {
+      "files": [
+        "common/decisions/categories/*.txt"
+      ],
+      "merge": "additive",
+      "id": "block key",
+      "fields": {
+        "icon": {
+          "type": "sprite",
+          "required": true
+        },
+        "priority": {
+          "type": "int",
+          "required": false
+        },
+        "picture": {
+          "type": "sprite",
+          "required": false
+        },
+        "visible_when_empty": {
+          "type": "bool",
+          "required": false
+        },
+        "allowed": {
+          "type": "trigger_block",
+          "required": false
+        },
+        "visible": {
+          "type": "trigger_block",
+          "required": false
+        },
+        "target_root_trigger": {
+          "type": "trigger_block",
+          "required": false
+        }
+      },
+      "template": "ZZZ_category = {\n  icon = GFX_decision_category_generic\n  priority = 50\n  allowed = { original_tag = ZZZ }\n  visible = { has_government = neutrality }\n}"
+    },
+    "decision": {
+      "files": [
+        "common/decisions/<TAG>.txt"
+      ],
+      "merge": "additive",
+      "id": "block key inside a decision_category block",
+      "fields": {
+        "icon": {
+          "type": "sprite",
+          "required": true
+        },
+        "cost": {
+          "type": "int",
+          "required": true
+        },
+        "allowed": {
+          "type": "trigger_block"
+        },
+        "available": {
+          "type": "trigger_block"
+        },
+        "visible": {
+          "type": "trigger_block"
+        },
+        "target_trigger": {
+          "type": "trigger_block"
+        },
+        "days_remove": {
+          "type": "int"
+        },
+        "days_re_enable": {
+          "type": "int"
+        },
+        "fire_only_once": {
+          "type": "bool"
+        },
+        "complete_effect": {
+          "type": "effect_block",
+          "required": true
+        },
+        "remove_effect": {
+          "type": "effect_block"
+        },
+        "cancel_effect": {
+          "type": "effect_block"
+        },
+        "custom_cost_trigger": {
+          "type": "trigger_block"
+        },
+        "custom_cost_text": {
+          "type": "loc_key"
+        },
+        "ai_will_do": {
+          "type": "block"
+        }
+      },
+      "template": "ZZZ_category = {\n  icon = GFX_decision_category_generic\n  ZZZ_do_it = {\n    icon = GFX_decision_generic\n    cost = 50\n    available = { has_political_power > 50 }\n    complete_effect = { add_stability = 0.1 }\n  }\n}"
+    },
+    "idea": {
+      "files": [
+        "common/ideas/*.txt"
+      ],
+      "merge": "additive",
+      "wrapper": "ideas",
+      "container": "<category> = { ... }",
+      "id": "block key (idea id)",
+      "fields": {
+        "picture": {
+          "type": "sprite",
+          "required": true
+        },
+        "modifier": {
+          "type": "modifier_block",
+          "required": false
+        },
+        "allowed": {
+          "type": "trigger_block",
+          "required": false
+        },
+        "allowed_civil_war": {
+          "type": "trigger_block",
+          "required": false
+        },
+        "removal_cost": {
+          "type": "int",
+          "required": false
+        },
+        "research_bonus": {
+          "type": "block",
+          "required": false
+        },
+        "equipment_bonus": {
+          "type": "block",
+          "required": false
+        },
+        "on_add": {
+          "type": "effect_block",
+          "required": false
+        },
+        "on_remove": {
+          "type": "effect_block",
+          "required": false
+        }
+      },
+      "template": "ideas = {\n  country = {\n    ZZZ_idea = {\n      picture = GFX_idea_ZZZ_idea\n      removal_cost = -1\n      allowed = { original_tag = ZZZ }\n      modifier = { stability_factor = 0.1 }\n    }\n  }\n}",
+      "loc": [
+        "<idea_id>",
+        "<idea_id>_desc"
+      ]
+    },
+    "event": {
+      "files": [
+        "events/*.txt"
+      ],
+      "merge": "additive",
+      "wrapper": null,
+      "namespace": "add_namespace = <ns> required in the same file",
+      "types": [
+        "country_event",
+        "news_event",
+        "state_event",
+        "unit_leader_event"
+      ],
+      "fields": {
+        "id": {
+          "type": "event_id",
+          "required": true
+        },
+        "title": {
+          "type": "loc_key",
+          "required": true
+        },
+        "desc": {
+          "type": "loc_key",
+          "required": true
+        },
+        "picture": {
+          "type": "sprite",
+          "required": false
+        },
+        "is_triggered_only": {
+          "type": "bool",
+          "required": false
+        },
+        "trigger": {
+          "type": "trigger_block",
+          "required": false
+        },
+        "mean_time_to_happen": {
+          "type": "block",
+          "required": false
+        },
+        "immediate": {
+          "type": "effect_block",
+          "required": false
+        },
+        "option": {
+          "type": "block_list",
+          "required": true,
+          "fields": {
+            "name": {
+              "type": "loc_key",
+              "required": true
+            },
+            "ai_chance": {
+              "type": "block",
+              "required": false
+            }
+          }
+        },
+        "fire_only_once": {
+          "type": "bool",
+          "required": false
+        },
+        "major": {
+          "type": "bool",
+          "required": false,
+          "note": "news_event only"
+        },
+        "hidden": {
+          "type": "bool",
+          "required": false
+        }
+      },
+      "template": "add_namespace = zzz_events\n\ncountry_event = {\n  id = zzz_events.1\n  title = zzz_events.1.t\n  desc = zzz_events.1.desc\n  picture = GFX_report_event_generic\n  is_triggered_only = yes\n  option = {\n    name = zzz_events.1.a\n    ai_chance = { base = 100 }\n    add_political_power = 25\n  }\n}"
+    },
+    "on_action": {
+      "files": [
+        "common/on_actions/*.txt"
+      ],
+      "merge": "additive",
+      "wrapper": "on_actions",
+      "id": "hook name",
+      "fields": {
+        "effect": {
+          "type": "effect_block",
+          "required": false
+        },
+        "events": {
+          "type": "event_ref_list",
+          "required": false
+        },
+        "random_events": {
+          "type": "block",
+          "required": false
+        }
+      },
+      "template": "on_actions = {\n  on_startup = {\n    effect = { every_country = { limit = { has_idea = ZZZ_idea } add_political_power = 10 } }\n  }\n}",
+      "note": "same hook in multiple files executes additively"
+    },
+    "bookmark": {
+      "files": [
+        "common/bookmarks/*.txt"
+      ],
+      "merge": "override_by_path",
+      "wrapper": "bookmarks",
+      "id": "block key bookmark",
+      "fields": {
+        "name": {
+          "type": "loc_key",
+          "required": true
+        },
+        "desc": {
+          "type": "loc_key",
+          "required": true
+        },
+        "date": {
+          "type": "date",
+          "required": true
+        },
+        "picture": {
+          "type": "sprite",
+          "required": true
+        },
+        "default_country": {
+          "type": "country_tag",
+          "required": false
+        },
+        "default": {
+          "type": "bool",
+          "required": false
+        },
+        "filters": {
+          "type": "token_list",
+          "required": false
+        },
+        "<TAG>": {
+          "type": "block",
+          "required": false,
+          "fields": {
+            "history": {
+              "type": "loc_key"
+            },
+            "ideology": {
+              "type": "token"
+            }
+          }
+        }
+      },
+      "template": "bookmarks = {\n  bookmark = {\n    name = \"ZZZ_BOOKMARK\"\n    desc = \"ZZZ_BOOKMARK_DESC\"\n    date = 1947.1.1.12\n    picture = \"GFX_select_date_1936\"\n    default_country = \"ZZZ\"\n    default = yes\n    \"ZZZ\" = { history = \"ZZZ_BOOKMARK_DESC\" ideology = neutrality }\n  }\n}"
+    },
+    "sprite": {
+      "files": [
+        "interface/*.gfx"
+      ],
+      "merge": "additive",
+      "wrapper": "spriteTypes",
+      "id": "field name",
+      "fields": {
+        "name": {
+          "type": "sprite",
+          "required": true
+        },
+        "texturefile": {
+          "type": "path",
+          "required": true
+        }
+      },
+      "template": "spriteTypes = {\n  spriteType = {\n    name = \"GFX_decision_zzz\"\n    texturefile = \"gfx/interface/decisions/zzz.dds\"\n  }\n}"
+    },
+    "localisation": {
+      "files": [
+        "localisation/<lang>/*_l_<lang>.yml"
+      ],
+      "merge": "key_level (later file wins)",
+      "encoding": "utf-8-bom",
+      "format": "l_<lang>:\n KEY:0 \"text\"",
+      "rules": {
+        "first_line": "l_<lang>:",
+        "line": "<space><key>:<version> \"<text>\"",
+        "escape": "use \\\" for a quote, \\n for a newline",
+        "dynamic": "[This.GetName] $VAR$ £icon §Ycolor§!"
+      }
+    },
+    "oob": {
+      "files": [
+        "history/units/<TAG>_<year>.txt"
+      ],
+      "merge": "override_by_path",
+      "root_keys": [
+        "division_template",
+        "units"
+      ],
+      "fields": {
+        "division_template.name": {
+          "type": "string",
+          "required": true
+        },
+        "division_template.regiments": {
+          "type": "block",
+          "required": true,
+          "note": "infantry = { x = 0 y = 0 }"
+        },
+        "division_template.support": {
+          "type": "block",
+          "required": false
+        },
+        "units.division": {
+          "type": "block",
+          "required": false,
+          "fields": {
+            "location": {
+              "type": "province_id",
+              "required": true
+            },
+            "division_template": {
+              "type": "string",
+              "required": true
+            },
+            "start_experience_factor": {
+              "type": "float"
+            }
+          }
+        }
+      },
+      "template": "division_template = {\n  name = \"Infantry Division\"\n  division_names_group = ZZZ_INF_01\n  regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } }\n}\nunits = {\n  division = { location = 1234 division_template = \"Infantry Division\" start_experience_factor = 0.3 }\n}"
+    },
+    "strategic_region": {
+      "files": [
+        "map/strategicregions/<id>-<Name>.txt"
+      ],
+      "merge": "override_by_path",
+      "wrapper": "strategic_region",
+      "id": "field id",
+      "fields": {
+        "id": {
+          "type": "int",
+          "required": true
+        },
+        "name": {
+          "type": "loc_key",
+          "required": true
+        },
+        "provinces": {
+          "type": "province_list",
+          "required": true
+        },
+        "weather": {
+          "type": "block",
+          "required": false
+        }
+      },
+      "template": "strategic_region = {\n  id = 100\n  name = \"STRATEGICREGION_100\"\n  provinces = { 1 2 3 }\n}"
+    },
+    "province_definition": {
+      "files": [
+        "map/definition.csv"
+      ],
+      "merge": "override_by_path",
+      "format": "id;R;G;B;type;coastal;terrain;continent",
+      "columns": {
+        "id": "int, unique",
+        "rgb": "0-255, unique, matches provinces.bmp pixel",
+        "type": [
+          "land",
+          "sea",
+          "lake"
+        ],
+        "coastal": [
+          "true",
+          "false"
+        ],
+        "terrain": "terrain token",
+        "continent": "int"
+      }
+    }
+  },
+  "tasks": {
+    "add_country": {
+      "objects": [
+        "country_tag",
+        "country_definition",
+        "country_history",
+        "localisation"
+      ],
+      "extra_files": [
+        "gfx/flags/<TAG>.tga"
+      ],
+      "verify": [
+        "tag 3 chars and unused",
+        "country definition exists",
+        "at least one state owned"
+      ]
+    },
+    "add_state": {
+      "objects": [
+        "state",
+        "localisation"
+      ],
+      "extra_files": [
+        "map/strategicregions/<existing>.txt (add provinces)"
+      ],
+      "verify": [
+        "id unique",
+        "every province in definition.csv",
+        "province in exactly one state and one strategic region"
+      ]
+    },
+    "add_leader": {
+      "objects": [
+        "character",
+        "sprite",
+        "localisation"
+      ],
+      "extra_files": [
+        "gfx/leaders/<TAG>/<Name>.dds",
+        "history/countries recruit_character"
+      ],
+      "verify": [
+        "ideology exists",
+        "portrait sprite resolves",
+        "recruited in history"
+      ]
+    },
+    "add_focus": {
+      "objects": [
+        "focus_tree",
+        "focus",
+        "sprite",
+        "localisation"
+      ],
+      "verify": [
+        "x/y unique",
+        "prerequisite exists",
+        "icon sprite exists",
+        "loc for id and id_desc"
+      ]
+    },
+    "add_decision": {
+      "objects": [
+        "decision_category",
+        "decision",
+        "sprite",
+        "localisation"
+      ],
+      "verify": [
+        "icon sprite exists",
+        "available/visible are trigger blocks",
+        "complete_effect is effect block"
+      ]
+    },
+    "add_event": {
+      "objects": [
+        "event",
+        "localisation",
+        "sprite"
+      ],
+      "verify": [
+        "namespace declared in same file",
+        "every option has name",
+        "id numeric part unique"
+      ]
+    },
+    "add_idea": {
+      "objects": [
+        "idea",
+        "sprite",
+        "localisation"
+      ],
+      "verify": [
+        "picture sprite exists",
+        "modifier keys are valid modifiers"
+      ]
+    },
+    "add_on_action": {
+      "objects": [
+        "on_action"
+      ],
+      "verify": [
+        "hook name exists in engine (api-index / vanilla on_actions)",
+        "replace_path on common/on_actions is not set"
+      ]
+    }
+  },
+  "full_version": "Operation Postern v1.19.2.0.a729 (d245)",
+  "api_grounding_file": "docs/hoi4-modding/api_1.19.2.json",
+  "fixed_point_limits": {
+    "min": -2147483.648,
+    "max": 2147483.647,
+    "note": "Conservative project numeric budget. Engine precision and ranges depend on the command; a729 preserves 0.05/100*50 = 0.025."
+  },
+  "enums_1_19_2": {
+    "ideologies": {
+      "democratic": [
+        "conservatism",
+        "liberalism",
+        "socialism",
+        "populism"
+      ],
+      "communism": [
+        "marxism",
+        "leninism",
+        "stalinism",
+        "anti_revisionism",
+        "anarchist_communism",
+        "buddhist_socialism"
+      ],
+      "fascism": [
+        "nazism",
+        "gen_nazism",
+        "fascism_ideology",
+        "falangism",
+        "rexism",
+        "emperor_fascism"
+      ],
+      "neutrality": [
+        "despotism",
+        "oligarchism",
+        "anarchism",
+        "moderatism",
+        "centrism",
+        "japan_militarism_ideology"
+      ]
+    },
+    "resources": [
+      "oil",
+      "aluminium",
+      "rubber",
+      "tungsten",
+      "steel",
+      "chromium",
+      "coal"
+    ],
+    "state_categories": {
+      "city": 6,
+      "enclave": 0,
+      "large_city": 8,
+      "large_island": 3,
+      "large_town": 5,
+      "megalopolis": 12,
+      "metropolis": 10,
+      "pastoral": 1,
+      "rural": 2,
+      "small_island": 1,
+      "tiny_island": 0,
+      "town": 4,
+      "wasteland": 0
+    },
+    "buildings": [
+      "air_base",
+      "air_facility",
+      "anti_air_building",
+      "arms_factory",
+      "bunker",
+      "canal_kiel",
+      "canal_panama",
+      "cataract_dam_mountain",
+      "coastal_bunker",
+      "commercial_nuclear_reactor",
+      "dam",
+      "dam_mountain",
+      "dockyard",
+      "energy_infrastructure",
+      "fuel_silo",
+      "industrial_complex",
+      "industrial_infrastructure",
+      "infrastructure",
+      "land_facility",
+      "landmark_berlin_reichstag",
+      "landmark_berlin_volkshalle",
+      "landmark_big_ben",
+      "landmark_bojnice_castle",
+      "landmark_colosseum",
+      "landmark_cristo_redentor",
+      "landmark_eiffel_tower",
+      "landmark_forbidden_city",
+      "landmark_great_wall_section",
+      "landmark_hagia_sophia",
+      "landmark_hakko_ichiu",
+      "landmark_hofburg_palace",
+      "landmark_kremlin",
+      "landmark_nanjing_presidential_palace",
+      "landmark_nanjing_presidential_palace_gen",
+      "landmark_nanjing_presidential_palace_prc",
+      "landmark_national_diet",
+      "landmark_prague_castle",
+      "landmark_sadabad_complex",
+      "landmark_statue_of_liberty",
+      "landmark_taj_mahal",
+      "landmark_tokyo_imperial_palace",
+      "mega_gun_emplacement",
+      "naval_base",
+      "naval_facility",
+      "naval_headquarters",
+      "naval_supply_hub",
+      "nuclear_facility",
+      "nuclear_reactor",
+      "nuclear_reactor_heavy_water",
+      "radar_station",
+      "rail_way",
+      "rocket_site",
+      "stronghold_network",
+      "supply_node",
+      "synthetic_refinery"
+    ],
+    "advisor_slots": [
+      "theorist",
+      "high_command",
+      "army_chief",
+      "navy_chief",
+      "air_chief",
+      "political_advisor"
+    ],
+    "scripted_gui": {
+      "context_types": [
+        "country_mapicon",
+        "decision_category",
+        "diplomacy_target_context",
+        "diplomatic_action",
+        "national_focus_context",
+        "player_context",
+        "selected_country_context",
+        "selected_state_context",
+        "state_mapicon"
+      ],
+      "parent_window_tokens": [
+        "top_bar",
+        "decision_tab",
+        "technology_tab",
+        "trade_tab",
+        "construction_tab",
+        "production_tab",
+        "deployment_tab",
+        "logistics_tab",
+        "diplomacy_tab",
+        "national_focus",
+        "politics_tab",
+        "selected_country_view",
+        "selected_state_view",
+        "selected_country_view_info",
+        "selected_country_view_diplomacy",
+        "army_ledger",
+        "navy_ledger",
+        "civilian_ledger",
+        "air_ledger",
+        "tech_infantry_folder",
+        "tech_support_folder",
+        "tech_armor_folder",
+        "tech_artillery_folder",
+        "tech_land_doctrine_folder",
+        "tech_naval_folder",
+        "tech_naval_doctrine_folder",
+        "tech_air_techs_folder",
+        "tech_air_doctrine_folder",
+        "tech_electronics_folder",
+        "tech_industry_folder"
+      ],
+      "ai_test_scopes": [
+        "test_self_country",
+        "test_enemy_countries",
+        "test_ally_countries",
+        "test_neighbouring_countries",
+        "test_neighbouring_ally_countries",
+        "test_neighbouring_enemy_countries",
+        "test_self_owned_states",
+        "test_enemy_owned_states",
+        "test_ally_owned_states",
+        "test_self_controlled_states",
+        "test_enemy_controlled_states",
+        "test_ally_controlled_states",
+        "test_neighbouring_states",
+        "test_neighbouring_enemy_states",
+        "test_neighbouring_ally_states",
+        "test_our_neighbouring_states",
+        "test_our_neighbouring_states_against_allies",
+        "test_our_neighbouring_states_against_enemies",
+        "test_contesded_states",
+        "test_if_only_major",
+        "test_if_only_coastal"
+      ]
+    }
+  }
+}

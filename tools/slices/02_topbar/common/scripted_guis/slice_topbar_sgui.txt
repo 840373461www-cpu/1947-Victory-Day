@@ -1,0 +1,25 @@
+scripted_gui = {
+	vd_topbar_widget_ui = {
+		context_type = player_context
+		parent_window_token = top_bar
+		window_name = "vd_topbar_widget_window"
+		dirty = vd_ui_dirty
+
+		visible = {
+			has_country_flag = vd_enable_system_flag
+		}
+
+		effects = {
+			topbar_open_btn_click = {
+				if = {
+					limit = { has_country_flag = vd_modal_open }
+					clr_country_flag = vd_modal_open
+				}
+				else = {
+					set_country_flag = vd_modal_open
+				}
+				add_to_variable = { vd_ui_dirty = 1 }
+			}
+		}
+	}
+}

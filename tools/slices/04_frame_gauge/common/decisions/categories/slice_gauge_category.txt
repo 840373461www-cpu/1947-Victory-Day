@@ -1,0 +1,7 @@
+vd_frame_gauge_category = {
+    allowed = { always = yes }
+    visible = { has_country_flag = vd_enable_system_flag }
+    priority = 80
+    visible_when_empty = yes
+    scripted_gui = vd_frame_gauge_ui
+}

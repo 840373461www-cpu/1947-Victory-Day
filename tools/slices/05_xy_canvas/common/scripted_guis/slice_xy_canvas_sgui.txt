@@ -1,0 +1,35 @@
+scripted_gui = {
+	vd_xy_canvas_ui = {
+		context_type = player_context
+		window_name = "vd_xy_canvas_window"
+		dirty = vd_ui_dirty
+
+		visible = {
+			has_country_flag = vd_xy_canvas_open
+		}
+
+		dynamic_lists = {
+			xy_nodes_list = {
+				array = vd_xy_nodes_array
+				value = v
+				index = i
+				change_scope = no
+				entry_container = "vd_xy_node_entry"
+			}
+		}
+
+		properties = {
+			node_marker_icon = {
+				x = vd_node_x_array^i
+				y = vd_node_y_array^i
+			}
+		}
+
+		effects = {
+			close_button_click = {
+				clr_country_flag = vd_xy_canvas_open
+				add_to_variable = { vd_ui_dirty = 1 }
+			}
+		}
+	}
+}

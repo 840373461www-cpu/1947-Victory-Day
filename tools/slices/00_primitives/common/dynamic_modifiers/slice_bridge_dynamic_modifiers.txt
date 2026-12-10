@@ -1,0 +1,13 @@
+# Unified Country Dynamic Modifier Bridge
+# Attach once via: add_dynamic_modifier = { modifier = vd_system_bridge_modifier }
+# Then mutate only variables in on_monthly/effects — never spam add_ideas/remove_ideas.
+
+vd_system_bridge_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_unknown
+
+	political_power_factor = vd_mod_pp_factor
+	consumer_goods_factor = vd_mod_consumer_goods
+	industrial_capacity_factory = vd_mod_factory_output
+	stability_factor = vd_mod_stability_factor
+}

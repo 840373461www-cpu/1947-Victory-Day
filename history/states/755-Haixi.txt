@@ -9,6 +9,7 @@ state={
 	state_category = pastoral
 
 	history = {
+		victory_points = { 8018 1 }
 
 		owner = CHI
 		add_core_of = XSM
