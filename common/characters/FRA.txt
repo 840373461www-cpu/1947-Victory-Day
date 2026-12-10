@@ -24,7 +24,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=democratic
+			ideology=conservative_liberal
 			traits={ stout_defender }
 			expire="1965.1.1.1"
 			id=-1
@@ -39,7 +39,7 @@ characters={
 			}
 		}
 		country_leader={
-			ideology=neutrality
+			ideology=social_nationalism
 			traits={ editor eager_collaborator }
 			expire="1949.1.1.12"
 			id=-1
@@ -225,7 +225,14 @@ characters={
 
 	FRA_maxime_weygand={
 		name=FRA_maxime_weygand
-		portraits={
+		country_leader = {
+            ideology = corporatism_subtype
+            expire = "1975.1.1.1"
+            traits = { }
+        }
+        portraits={
+            civilian = { large = GFX_portrait_FRA_maxime_weygand }
+
 			army={
 				small="GFX_idea_maxime_weygand"
 			}
@@ -1450,7 +1457,7 @@ characters={
 			}
 		}
 		country_leader = {
-			ideology = neutrality
+			ideology = monarchism_subtype
 			traits = { editor monarchist_media_mogul }
 			expire = "1949.1.1.12"
 			id = -1

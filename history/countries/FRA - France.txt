@@ -231,6 +231,8 @@ recruit_character = FRA_maurice_pujo
 recruit_character = FRA_tixier_vignancour_1947
 recruit_character = FRA_pierre_costantini
 recruit_character = FRA_raoul_salan
+recruit_character = FRA_maxime_weygand
+promote_character = FRA_pierre_laval
 # ★ 1947：LAO 独立，不再作为法国监管国
 #set_autonomy = {
 #	target = LAO

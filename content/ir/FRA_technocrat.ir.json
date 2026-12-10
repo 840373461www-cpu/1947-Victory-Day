@@ -1,0 +1,1827 @@
+{
+  "mod_prefix": "FRA_tech",
+  "localisation_lang": "simp_chinese",
+  "ideas": [
+    {
+      "id": "fra_tech_laval_isolated",
+      "name": "赖伐尔的最后围城",
+      "desc": "【说明待撰写】",
+      "picture": "unknown",
+      "removal_cost": -1,
+      "modifier": {
+        "stability_weekly": -0.007,
+        "consumer_goods_factor": 0.15,
+        "command_power_gain": -0.5,
+        "corporatism_drift": -0.1,
+        "political_power_gain": -1
+      }
+    },
+    {
+      "id": "fra_tech_emergency_decree",
+      "name": "紧急戒严令续期",
+      "desc": "【说明待撰写】",
+      "picture": "unknown",
+      "removal_cost": -1,
+      "modifier": {
+        "corporatism_drift": 0.04
+      }
+    },
+    {
+      "id": "fra_tech_versailles_paralysis",
+      "name": "凡尔赛政治瘫痪",
+      "desc": "【说明待撰写】",
+      "picture": "unknown",
+      "removal_cost": -1,
+      "modifier": {
+        "political_power_gain": -0.2,
+        "stability_factor": -0.05
+      }
+    },
+    {
+      "id": "fra_tech_fragile_majority",
+      "name": "脆弱的多数",
+      "desc": "【说明待撰写】",
+      "picture": "unknown",
+      "removal_cost": -1,
+      "modifier": {
+        "political_power_gain": -0.15,
+        "stability_factor": -0.05
+      }
+    },
+    {
+      "id": "fra_tech_western_rail_strike",
+      "name": "西部铁路罢工",
+      "desc": "【说明待撰写】",
+      "picture": "unknown",
+      "removal_cost": -1,
+      "modifier": {
+        "supply_consumption_factor": 0.05,
+        "production_speed_buildings_factor": -0.05
+      }
+    },
+    {
+      "id": "fra_tech_degen_plan",
+      "name": "国家装备十年计划",
+      "desc": "【说明待撰写】",
+      "picture": "unknown",
+      "removal_cost": -1,
+      "modifier": {
+        "production_speed_buildings_factor": 0.05
+      }
+    },
+    {
+      "id": "fra_tech_modern_corporatism",
+      "name": "现代技术法团",
+      "desc": "【说明待撰写】",
+      "picture": "unknown",
+      "removal_cost": -1,
+      "modifier": {
+        "political_power_gain": 0.35,
+        "production_speed_buildings_factor": 0.08,
+        "conscription_factor": 0.1,
+        "production_factory_max_efficiency_factor": 0.08,
+        "industrial_capacity_factory": 0.08,
+        "army_core_defence_factor": 0.1
+      }
+    },
+    {
+      "id": "fra_tech_rhone_power",
+      "name": "罗讷河谷电力",
+      "desc": "【说明待撰写】",
+      "picture": "unknown",
+      "removal_cost": -1,
+      "modifier": {
+        "industrial_capacity_factory": 0.03
+      }
+    },
+    {
+      "id": "fra_tech_electrified_rail",
+      "name": "电气化干线",
+      "desc": "【说明待撰写】",
+      "picture": "unknown",
+      "removal_cost": -1,
+      "modifier": {
+        "production_speed_buildings_factor": 0.03,
+        "supply_consumption_factor": -0.03
+      }
+    },
+    {
+      "id": "fra_tech_atlantic_yards",
+      "name": "大西洋造船厂",
+      "desc": "【说明待撰写】",
+      "picture": "unknown",
+      "removal_cost": -1,
+      "modifier": {
+        "industrial_capacity_dockyard": 0.1
+      }
+    },
+    {
+      "id": "fra_tech_rural_mechanization",
+      "name": "农业机械化",
+      "desc": "【说明待撰写】",
+      "picture": "unknown",
+      "removal_cost": -1,
+      "modifier": {
+        "monthly_population": 0.05,
+        "consumer_goods_factor": -0.03
+      }
+    },
+    {
+      "id": "fra_tech_tax_strike",
+      "name": "小商户抗税",
+      "desc": "【说明待撰写】",
+      "picture": "unknown",
+      "removal_cost": -1,
+      "modifier": {
+        "consumer_goods_factor": 0.04,
+        "political_power_gain": -0.2
+      }
+    },
+    {
+      "id": "fra_tech_civil_service",
+      "name": "技官行政体系",
+      "desc": "【说明待撰写】",
+      "picture": "unknown",
+      "removal_cost": -1,
+      "modifier": {
+        "political_power_gain": 0.15
+      }
+    },
+    {
+      "id": "fra_tech_versailles_order",
+      "name": "冷峻的凡尔赛秩序",
+      "desc": "【说明待撰写】",
+      "picture": "unknown",
+      "removal_cost": -1,
+      "modifier": {
+        "political_power_gain": 0.2,
+        "stability_factor": 0.05
+      }
+    },
+    {
+      "id": "fra_tech_grey_rearmament",
+      "name": "预备役扩编",
+      "desc": "【说明待撰写】",
+      "picture": "unknown",
+      "removal_cost": -1,
+      "modifier": {
+        "conscription_factor": 0.1
+      }
+    },
+    {
+      "id": "fra_tech_american_contacts",
+      "name": "跨大西洋采购渠道",
+      "desc": "【说明待撰写】",
+      "picture": "unknown",
+      "removal_cost": -1,
+      "modifier": {
+        "license_purchase_cost": -0.1
+      }
+    },
+    {
+      "id": "fra_tech_local_armistice",
+      "name": "塞纳河局部停火",
+      "desc": "【说明待撰写】",
+      "picture": "unknown",
+      "removal_cost": -1,
+      "modifier": {
+        "war_support_factor": -0.05
+      }
+    }
+  ],
+  "focus_trees": [
+    {
+      "id": "FRA_technocrat_tree",
+      "country_tag": "FRA",
+      "default": false,
+      "continuous_focus_position": [
+        50,
+        2400
+      ],
+      "focuses": [
+        {
+          "id": "FRA_tech_a01",
+          "name": "凡尔赛新年广播",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 1.0,
+          "x": 6,
+          "y": 0,
+          "completion_reward": "add_political_power = 35\nset_country_flag = fra_tech_algeria_decisions\ncountry_event = { id = fra_tech.1 }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nNOT = { has_global_flag = fra_tech_cw_active }"
+        },
+        {
+          "id": "FRA_tech_a02",
+          "name": "马赛港与黑脚安置局",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 3.0,
+          "x": 6,
+          "y": 1,
+          "completion_reward": "add_political_power = -20\nadd_stability = 0.03\nif = { limit = { owns_state = 21\nhas_full_control_of_state = 21 } 21 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes }\nadd_extra_state_shared_building_slots = 1\nadd_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }\nfra_tech_algeria_stage_2 = yes\ncountry_event = { id = fra_tech.2 }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_a01"
+          ],
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nowns_state = 21\nhas_full_control_of_state = 21\nNOT = { has_global_flag = fra_tech_cw_active }"
+        },
+        {
+          "id": "FRA_tech_a03",
+          "name": "整编北非驻军",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 4.0,
+          "x": 6,
+          "y": 2,
+          "completion_reward": "add_manpower = 18000\nfra_tech_algeria_stage_3 = yes\ncountry_event = { id = fra_tech.3 }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_a02"
+          ],
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nowns_state = 1086\nhas_full_control_of_state = 1086\nNOT = { has_global_flag = fra_tech_cw_active }"
+        },
+        {
+          "id": "FRA_tech_a04",
+          "name": "肃清卡斯巴地下网",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 3.0,
+          "x": 6,
+          "y": 3,
+          "completion_reward": "add_popularity = { ideology = paternal_autocrat popularity = 0.02 }\nfra_tech_algeria_stage_4 = yes\nif = { limit = { owns_state = 459\nhas_full_control_of_state = 459 } 459 = { if = { limit = { has_resistance = yes } add_dynamic_modifier = { modifier = fra_tech_casbah_security days = 120 } } } }\nif = { limit = { owns_state = 460\nhas_full_control_of_state = 460 } 460 = { if = { limit = { has_resistance = yes } add_dynamic_modifier = { modifier = fra_tech_casbah_security days = 120 } } } }\nif = { limit = { owns_state = 513\nhas_full_control_of_state = 513 } 513 = { if = { limit = { has_resistance = yes } add_dynamic_modifier = { modifier = fra_tech_casbah_security days = 120 } } } }\nif = { limit = { owns_state = 514\nhas_full_control_of_state = 514 } 514 = { if = { limit = { has_resistance = yes } add_dynamic_modifier = { modifier = fra_tech_casbah_security days = 120 } } } }\nif = { limit = { owns_state = 1086\nhas_full_control_of_state = 1086 } 1086 = { if = { limit = { has_resistance = yes } add_dynamic_modifier = { modifier = fra_tech_casbah_security days = 120 } } } }\nif = { limit = { owns_state = 1087\nhas_full_control_of_state = 1087 } 1087 = { if = { limit = { has_resistance = yes } add_dynamic_modifier = { modifier = fra_tech_casbah_security days = 120 } } } }\nif = { limit = { owns_state = 1088\nhas_full_control_of_state = 1088 } 1088 = { if = { limit = { has_resistance = yes } add_dynamic_modifier = { modifier = fra_tech_casbah_security days = 120 } } } }\ncountry_event = { id = fra_tech.4 }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_a03"
+          ],
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nowns_state = 1087\nhas_full_control_of_state = 1087\nNOT = { has_global_flag = fra_tech_cw_active }"
+        },
+        {
+          "id": "FRA_tech_a05",
+          "name": "阿尔及尔市政法团化",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 3.0,
+          "x": 6,
+          "y": 4,
+          "completion_reward": "country_event = { id = fra_tech.5 }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_a04"
+          ],
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nowns_state = 1087\nhas_full_control_of_state = 1087\nNOT = { has_global_flag = fra_tech_cw_active }"
+        },
+        {
+          "id": "FRA_tech_h01",
+          "name": "元帅的漫长告别",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 1.0,
+          "x": 14,
+          "y": 0,
+          "completion_reward": "fra_tech_farewell_reward = yes",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "allow_branch": "has_country_flag = fra_tech_petain_dead",
+          "available": "always = no"
+        },
+        {
+          "id": "FRA_tech_h02",
+          "name": "续期《紧急戒严令》",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 3.0,
+          "x": 14,
+          "y": 1,
+          "completion_reward": "country_event = { id = fra_tech.11 }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_h01"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_petain_dead",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active"
+        },
+        {
+          "id": "FRA_tech_h03",
+          "name": "抛出《教权学校津贴法》",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 3.0,
+          "x": 14,
+          "y": 2,
+          "completion_reward": "country_event = { id = fra_tech.12 }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_h02"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_petain_dead",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\ndate > 1951.9.27"
+        },
+        {
+          "id": "FRA_tech_h04",
+          "name": "调动陆军清场",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 5.0,
+          "x": 12,
+          "y": 3,
+          "completion_reward": {},
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_h03"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_petain_dead",
+          "mutually_exclusive": [
+            "FRA_tech_h05"
+          ],
+          "select_effect": "fra_tech_arm_attempt_1 = yes",
+          "cancel_if_invalid": true,
+          "continue_if_invalid": false,
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nNOT = { has_country_flag = fra_tech_interrupted_1 }\nOR = { NOT = { has_country_flag = fra_tech_armed_1 } check_variable = { var = fra_tech_attempt_1 value = 1 compare = equals } }"
+        },
+        {
+          "id": "FRA_tech_h05",
+          "name": "向白宫乞援",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 5.0,
+          "x": 16,
+          "y": 3,
+          "completion_reward": {},
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_h03"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_petain_dead",
+          "mutually_exclusive": [
+            "FRA_tech_h04"
+          ],
+          "select_effect": "fra_tech_arm_attempt_2 = yes",
+          "cancel_if_invalid": true,
+          "continue_if_invalid": false,
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nNOT = { has_country_flag = fra_tech_interrupted_1 }\nOR = { NOT = { has_country_flag = fra_tech_armed_1 } check_variable = { var = fra_tech_attempt_1 value = 2 compare = equals } }"
+        },
+        {
+          "id": "FRA_tech_h06",
+          "name": "别无选择",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 1.0,
+          "x": 19,
+          "y": 3,
+          "completion_reward": "fra_tech_begin_election_timer = yes",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "allow_branch": "has_country_flag = fra_tech_interrupted_1",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\ndate > 1951.11.30\nhas_country_flag = fra_tech_interrupted_1"
+        },
+        {
+          "id": "FRA_tech_b01",
+          "name": "凡尔赛新内阁就职",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 1.0,
+          "x": 14,
+          "y": 5,
+          "completion_reward": "country_event = { id = fra_tech.20 }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "allow_branch": "has_country_flag = fra_tech_election_settled",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nhas_country_flag = fra_tech_election_settled\nNOT = { has_country_flag = fra_tech_interrupted_2 }"
+        },
+        {
+          "id": "FRA_tech_b02",
+          "name": "与各地代表紧急密谈",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 2.0,
+          "x": 14,
+          "y": 6,
+          "completion_reward": "country_event = { id = fra_tech.22 }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_b01"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_election_settled",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nhas_country_flag = fra_tech_election_settled\nNOT = { has_country_flag = fra_tech_interrupted_2 }\nhas_country_flag = fra_tech_event_21_settled"
+        },
+        {
+          "id": "FRA_tech_b03",
+          "name": "颁布《地方分权与语言特许令》",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 2.0,
+          "x": 14,
+          "y": 7,
+          "completion_reward": "country_event = { id = fra_tech.23 }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_b02"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_election_settled",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nhas_country_flag = fra_tech_election_settled\nNOT = { has_country_flag = fra_tech_interrupted_2 }"
+        },
+        {
+          "id": "FRA_tech_b04",
+          "name": "全面恢复全国秩序",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 5.0,
+          "x": 14,
+          "y": 8,
+          "completion_reward": {},
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_b03"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_election_settled",
+          "select_effect": "fra_tech_arm_civil_war = yes",
+          "cancel_if_invalid": true,
+          "continue_if_invalid": false,
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nhas_country_flag = fra_tech_election_settled\nNOT = { has_country_flag = fra_tech_interrupted_2 }\ncustom_trigger_tooltip = {\n tooltip = fra_tech_crisis_ge_6_tt\n check_variable = { var = fra_tech_crisis value = 6 compare = greater_than_or_equals }\n}"
+        },
+        {
+          "id": "FRA_tech_b05",
+          "name": "固守中部与卢瓦尔防线",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 2.0,
+          "x": 18,
+          "y": 8,
+          "parent": [
+            "FRA_tech_b03"
+          ],
+          "completion_reward": "army_experience = 10\nif = { limit = { owns_state = 30\nhas_full_control_of_state = 30 } 30 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 11465 } } }\nif = { limit = { owns_state = 24\nhas_full_control_of_state = 24 } 24 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 512 } } }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "allow_branch": "has_country_flag = fra_tech_interrupted_2",
+          "cancel_if_invalid": true,
+          "continue_if_invalid": false,
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nowns_state = 30\nhas_full_control_of_state = 30\nowns_state = 24\nhas_full_control_of_state = 24\nhas_global_flag = fra_tech_cw_active\nNOT = { has_global_flag = fra_tech_cw_settled }\nhas_war = yes"
+        },
+        {
+          "id": "FRA_tech_b06",
+          "name": "调回北非老兵精锐",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 2.0,
+          "x": 21,
+          "y": 8,
+          "parent": [
+            "FRA_tech_b03"
+          ],
+          "completion_reward": "add_manpower = 10000\nadd_equipment_to_stockpile = { type = infantry_equipment_2 amount = 800 }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "allow_branch": "has_country_flag = fra_tech_interrupted_2",
+          "cancel_if_invalid": true,
+          "continue_if_invalid": false,
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nhas_global_flag = fra_tech_cw_active\nNOT = { has_global_flag = fra_tech_cw_settled }\nhas_war = yes\nOR = { AND = { owns_state = 459\nhas_full_control_of_state = 459 } AND = { owns_state = 460\nhas_full_control_of_state = 460 } AND = { owns_state = 513\nhas_full_control_of_state = 513 } AND = { owns_state = 514\nhas_full_control_of_state = 514 } AND = { owns_state = 1086\nhas_full_control_of_state = 1086 } AND = { owns_state = 1087\nhas_full_control_of_state = 1087 } AND = { owns_state = 1088\nhas_full_control_of_state = 1088 } }"
+        },
+        {
+          "id": "FRA_tech_b07",
+          "name": "战时接管中部铁路网",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 3.0,
+          "x": 24,
+          "y": 8,
+          "parent": [
+            "FRA_tech_b03"
+          ],
+          "completion_reward": "remove_ideas = fra_tech_western_rail_strike\nif = { limit = { owns_state = 30\nhas_full_control_of_state = 30 } 30 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "allow_branch": "has_country_flag = fra_tech_interrupted_2",
+          "cancel_if_invalid": true,
+          "continue_if_invalid": false,
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nowns_state = 30\nhas_full_control_of_state = 30\nhas_global_flag = fra_tech_cw_active\nNOT = { has_global_flag = fra_tech_cw_settled }\nhas_war = yes"
+        },
+        {
+          "id": "FRA_tech_b08",
+          "name": "紧急征调后方民团与军需",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 2.0,
+          "x": 27,
+          "y": 8,
+          "parent": [
+            "FRA_tech_b03"
+          ],
+          "completion_reward": "add_political_power = -15\nadd_stability = 0.04\nadd_equipment_to_stockpile = { type = train_equipment_1 amount = 10 }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "allow_branch": "has_country_flag = fra_tech_interrupted_2",
+          "cancel_if_invalid": true,
+          "continue_if_invalid": false,
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nowns_state = 26\nhas_full_control_of_state = 26\nhas_global_flag = fra_tech_cw_active\nNOT = { has_global_flag = fra_tech_cw_settled }\nhas_war = yes"
+        },
+        {
+          "id": "FRA_tech_b09",
+          "name": "凡尔赛重光与战后善后",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 2.0,
+          "x": 16,
+          "y": 9,
+          "parent": [
+            "FRA_tech_b03"
+          ],
+          "completion_reward": "set_capital = { state = 16 }\ncountry_event = { id = fra_tech.26 }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "allow_branch": "has_country_flag = fra_tech_interrupted_2",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nowns_state = 1\nhas_full_control_of_state = 1\nowns_state = 14\nhas_full_control_of_state = 14\nowns_state = 15\nhas_full_control_of_state = 15\nowns_state = 16\nhas_full_control_of_state = 16\nowns_state = 19\nhas_full_control_of_state = 19\nowns_state = 20\nhas_full_control_of_state = 20\nowns_state = 21\nhas_full_control_of_state = 21\nowns_state = 22\nhas_full_control_of_state = 22\nowns_state = 23\nhas_full_control_of_state = 23\nowns_state = 24\nhas_full_control_of_state = 24\nowns_state = 25\nhas_full_control_of_state = 25\nowns_state = 26\nhas_full_control_of_state = 26\nowns_state = 27\nhas_full_control_of_state = 27\nowns_state = 30\nhas_full_control_of_state = 30\nowns_state = 31\nhas_full_control_of_state = 31\nowns_state = 32\nhas_full_control_of_state = 32\nowns_state = 735\nhas_full_control_of_state = 735\nowns_state = 806\nhas_full_control_of_state = 806\nowns_state = 851\nhas_full_control_of_state = 851\nhas_country_flag = fra_tech_technocrat_victory"
+        },
+        {
+          "id": "FRA_tech_e01",
+          "name": "重启国家装备总署与十年计划",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 4.0,
+          "x": 6,
+          "y": 11,
+          "completion_reward": "add_political_power = 25\nadd_ideas = fra_tech_degen_plan",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_b09"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_e02",
+          "name": "改造行业组织委员会",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 4.0,
+          "x": 6,
+          "y": 12,
+          "completion_reward": "remove_ideas = linstitutionnalisation_de_la_revolution_nationale\nadd_ideas = fra_tech_modern_corporatism",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_e01"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_e03",
+          "name": "顿泽尔–蒙德拉贡大坝通电",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 5.0,
+          "x": 3,
+          "y": 12,
+          "completion_reward": "if = { limit = { owns_state = 20\nhas_full_control_of_state = 20 } 20 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }\nif = { limit = { owns_state = 21\nhas_full_control_of_state = 21 } 21 = { add_extra_state_shared_building_slots = 1\nadd_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }\nadd_ideas = fra_tech_rhone_power",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_e01"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nowns_state = 20\nhas_full_control_of_state = 20\nowns_state = 21\nhas_full_control_of_state = 21\ndate > 1952.8.31\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_e04",
+          "name": "拉克天然气与油田大会战",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 4.0,
+          "x": 0,
+          "y": 12,
+          "completion_reward": "if = { limit = { owns_state = 806\nhas_full_control_of_state = 806 } 806 = { add_resource = { type = oil amount = 6 }\nadd_extra_state_shared_building_slots = 1\nadd_building_construction = { type = industrial_complex level = 1 instant_build = yes }\nadd_extra_state_shared_building_slots = 1\nadd_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } } }\ncountry_event = { id = fra_tech.30 }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_e01"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nowns_state = 806\nhas_full_control_of_state = 806\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_e05",
+          "name": "巴黎—里昂—波尔多铁路电气化",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 5.0,
+          "x": 3,
+          "y": 13,
+          "completion_reward": "fra_tech_electrify_rail = yes\nadd_ideas = fra_tech_electrified_rail",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_e03"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nowns_state = 16\nhas_full_control_of_state = 16\nowns_state = 19\nhas_full_control_of_state = 19\nowns_state = 20\nhas_full_control_of_state = 20\nowns_state = 23\nhas_full_control_of_state = 23\nowns_state = 24\nhas_full_control_of_state = 24\nowns_state = 26\nhas_full_control_of_state = 26\nowns_state = 27\nhas_full_control_of_state = 27\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_e06",
+          "name": "西南航空与精密工业走廊",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 4.0,
+          "x": 0,
+          "y": 13,
+          "completion_reward": "if = { limit = { owns_state = 19\nhas_full_control_of_state = 19 } 19 = { add_extra_state_shared_building_slots = 1\nadd_building_construction = { type = arms_factory level = 1 instant_build = yes } } }\nif = { limit = { owns_state = 31\nhas_full_control_of_state = 31 } 31 = { add_extra_state_shared_building_slots = 1\nadd_building_construction = { type = arms_factory level = 1 instant_build = yes } } }\nadd_tech_bonus = { name = FRA_tech_e06 bonus = 1 uses = 1 category = light_air }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_e04"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nowns_state = 19\nhas_full_control_of_state = 19\nowns_state = 31\nhas_full_control_of_state = 31\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_e07",
+          "name": "组建大西洋造船厂",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 5.0,
+          "x": 3,
+          "y": 14,
+          "completion_reward": "if = { limit = { owns_state = 30\nhas_full_control_of_state = 30 } 30 = { add_extra_state_shared_building_slots = 2\nadd_building_construction = { type = dockyard level = 2 instant_build = yes } } }\nadd_ideas = fra_tech_atlantic_yards",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_e05"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nowns_state = 30\nhas_full_control_of_state = 30\ndate > 1954.12.31\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_e08",
+          "name": "农业法团机械化",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 3.0,
+          "x": 6,
+          "y": 13,
+          "completion_reward": "add_ideas = fra_tech_rural_mechanization\nadd_popularity = { ideology = social_conservative popularity = 0.03 }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_e02"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nowns_state = 24\nhas_full_control_of_state = 24\nowns_state = 25\nhas_full_control_of_state = 25\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_e09",
+          "name": "马尔库尔 G1 反应堆",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 5.0,
+          "x": 6,
+          "y": 14,
+          "completion_reward": "if = { limit = { owns_state = 22\nhas_full_control_of_state = 22 } 22 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }\nif = { limit = { has_dlc = \"Gotterdammerung\" } add_breakthrough_points = { specialization = specialization_nuclear value = 1 } }\nelse = { add_tech_bonus = { name = FRA_tech_e09 bonus = 1 uses = 1 category = nuclear } }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_e02",
+            "FRA_tech_e03"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nowns_state = 22\nhas_full_control_of_state = 22\ndate > 1954.6.30\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_p01",
+          "name": "创办国家行政干部学院",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 3.0,
+          "x": 11,
+          "y": 11,
+          "completion_reward": "add_political_power = 30\nadd_ideas = fra_tech_civil_service",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_b09"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_p02",
+          "name": "改组内政部宪兵",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 4.0,
+          "x": 11,
+          "y": 12,
+          "completion_reward": "add_stability = 0.04\nadd_popularity = { ideology = fascism popularity = -0.03 }\nremove_ideas = fra_tech_emergency_decree",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_p01"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_p03",
+          "name": "凡尔赛经济与社会议会",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 4.0,
+          "x": 11,
+          "y": 13,
+          "completion_reward": "add_stability = 0.05\nadd_popularity = { ideology = social_conservative popularity = 0.02 }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_p02"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_p04",
+          "name": "驯服动物园",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 4.0,
+          "x": 11,
+          "y": 14,
+          "completion_reward": "remove_ideas = la_menagerie_de_versailles\nadd_ideas = fra_tech_versailles_order",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_p03"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_m01",
+          "name": "塞纳河—卢瓦尔河防线",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 4.0,
+          "x": 16,
+          "y": 11,
+          "completion_reward": "army_experience = 15\nif = { limit = { owns_state = 16\nhas_full_control_of_state = 16 } 16 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 6547 } } }\nif = { limit = { owns_state = 16\nhas_full_control_of_state = 16 } 16 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 9523 } } }\nif = { limit = { owns_state = 24\nhas_full_control_of_state = 24 } 24 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 512 } } }\nif = { limit = { owns_state = 30\nhas_full_control_of_state = 30 } 30 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 11465 } } }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_b09"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nowns_state = 16\nhas_full_control_of_state = 16\nowns_state = 24\nhas_full_control_of_state = 24\nowns_state = 30\nhas_full_control_of_state = 30\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_m02",
+          "name": "灰色扩军",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 4.0,
+          "x": 16,
+          "y": 12,
+          "completion_reward": "add_manpower = 25000\nadd_ideas = fra_tech_grey_rearmament",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_m01"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_m03",
+          "name": "AMX-13 轻坦计划",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 4.0,
+          "x": 14,
+          "y": 13,
+          "completion_reward": "if = { limit = { owns_state = 24\nhas_full_control_of_state = 24 } 24 = { add_extra_state_shared_building_slots = 1\nadd_building_construction = { type = arms_factory level = 1 instant_build = yes } } }\nadd_tech_bonus = { name = FRA_tech_m03 bonus = 1 uses = 1 category = cat_light_armor }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_m02"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nowns_state = 16\nhas_full_control_of_state = 16\nowns_state = 24\nhas_full_control_of_state = 24\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_m04",
+          "name": "“暴风”与“神秘”喷气机",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 5.0,
+          "x": 18,
+          "y": 13,
+          "completion_reward": "air_experience = 25\nadd_tech_bonus = { name = FRA_tech_m04 bonus = 1 uses = 1 category = jet_technology }\nset_country_flag = fra_tech_air_limit_broken",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_m02",
+            "FRA_tech_e06"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\ndate > 1953.12.31\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_m05",
+          "name": "宣告《巴黎协定》失效",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 4.0,
+          "x": 16,
+          "y": 14,
+          "completion_reward": "remove_ideas = les_fers_des_accords_de_paris\nadd_war_support = 0.05\nif = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = FRA modifier = fra_tech_american_protest days = 365 } } }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_m03",
+            "FRA_tech_m04"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\ndate > 1954.12.31\nhas_country_flag = fra_tech_postwar_unlocked"
+        },
+        {
+          "id": "FRA_tech_d01",
+          "name": "比利牛斯铁矿与电力协定",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 3.0,
+          "x": 23,
+          "y": 11,
+          "completion_reward": "fra_tech_sign_spr = yes",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_b09"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "bypass": "has_country_flag = fra_tech_postwar_unlocked\nhas_completed_focus = FRA_tech_b09\nNOT = { fra_tech_partner_spr_valid = yes }",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nhas_country_flag = fra_tech_postwar_unlocked\nfra_tech_partner_spr_valid = yes"
+        },
+        {
+          "id": "FRA_tech_d02",
+          "name": "大西洋航路与里斯本照会",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 3.0,
+          "x": 26,
+          "y": 11,
+          "completion_reward": "fra_tech_sign_por = yes",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_b09"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "bypass": "has_country_flag = fra_tech_postwar_unlocked\nhas_completed_focus = FRA_tech_b09\nNOT = { fra_tech_partner_por_valid = yes }",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nhas_country_flag = fra_tech_postwar_unlocked\nfra_tech_partner_por_valid = yes"
+        },
+        {
+          "id": "FRA_tech_d03",
+          "name": "地中海拉丁轴心",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 3.0,
+          "x": 29,
+          "y": 11,
+          "completion_reward": "fra_tech_sign_ita = yes",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_b09"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "bypass": "has_country_flag = fra_tech_postwar_unlocked\nhas_completed_focus = FRA_tech_b09\nNOT = { fra_tech_partner_ita_valid = yes }",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nhas_country_flag = fra_tech_postwar_unlocked\nfra_tech_partner_ita_valid = yes"
+        },
+        {
+          "id": "FRA_tech_d04",
+          "name": "巴黎独立宣言",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 4.0,
+          "x": 26,
+          "y": 12,
+          "completion_reward": "fra_tech_leave_western_faction = yes\nadd_political_power = 25\nadd_ideas = fra_tech_american_contacts\ncountry_event = { id = fra_tech.43 }",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_d01",
+            "FRA_tech_d02",
+            "FRA_tech_d03"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nhas_country_flag = fra_tech_postwar_unlocked\nhas_war = no"
+        },
+        {
+          "id": "FRA_tech_d05",
+          "name": "成立拉丁国民同盟",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 5.0,
+          "x": 26,
+          "y": 13,
+          "completion_reward": "fra_tech_form_latin_faction = yes",
+          "ai_will_do": {
+            "factor": 1
+          },
+          "parent": [
+            "FRA_tech_d04"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\nhas_country_flag = fra_tech_postwar_unlocked\nis_in_faction = no\nfra_tech_has_latin_partner = yes"
+        },
+        {
+          "id": "FRA_tech_d06",
+          "name": "跨过塞纳河的契机",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 3.0,
+          "x": 24,
+          "y": 14,
+          "completion_reward": "country_event = { id = fra_tech.45 }",
+          "ai_will_do": {
+            "factor": 0
+          },
+          "parent": [
+            "FRA_tech_d04",
+            "FRA_tech_m05"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "mutually_exclusive": [
+            "FRA_tech_d07"
+          ],
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\ndate > 1955.6.30\nhas_country_flag = fra_tech_postwar_unlocked\nis_ai = no\nfra_tech_unity_start_valid = yes"
+        },
+        {
+          "id": "FRA_tech_d07",
+          "name": "塞纳河武装试探",
+          "desc": "【简介待撰写】",
+          "icon": "GFX_goal_unknown",
+          "cost": 3.0,
+          "x": 28,
+          "y": 14,
+          "completion_reward": "country_event = { id = fra_tech.46 }",
+          "ai_will_do": {
+            "factor": 100
+          },
+          "parent": [
+            "FRA_tech_d04",
+            "FRA_tech_m05"
+          ],
+          "allow_branch": "has_country_flag = fra_tech_postwar_unlocked",
+          "mutually_exclusive": [
+            "FRA_tech_d06"
+          ],
+          "available": "tag = FRA\nhas_country_flag = fra_tech_active\ndate > 1955.6.30\nhas_country_flag = fra_tech_postwar_unlocked\nis_ai = yes\nfra_tech_unity_start_valid = yes"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "fra_tech.1",
+      "title": "赖伐尔1951新年讲演",
+      "desc": "【事件 1 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.2",
+      "title": "拥挤的马赛码头",
+      "desc": "【事件 2 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.3",
+      "title": "华盛顿军事观察团备忘录",
+      "desc": "【事件 3 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.4",
+      "title": "卡斯巴案卷",
+      "desc": "【事件 4 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.5",
+      "title": "总督府的妥协账本",
+      "desc": "【事件 5 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "授权萨兰戒严。",
+          "effect": "if = {\n limit = { NOT = { has_country_flag = fra_tech_algeria_choice_settled } }\n set_country_flag = fra_tech_algeria_choice_settled\n add_war_support = 0.03\nadd_stability = -0.02\nadd_popularity = { ideology = paternal_autocrat popularity = 0.03 }\nfra_tech_algeria_stage_5 = yes\n}"
+        },
+        {
+          "name": "吸收地方温和派。",
+          "effect": "if = {\n limit = { NOT = { has_country_flag = fra_tech_algeria_choice_settled } }\n set_country_flag = fra_tech_algeria_choice_settled\n add_political_power = -25\nadd_stability = 0.04\nadd_popularity = { ideology = paternal_autocrat popularity = -0.01 }\nfra_tech_algeria_stage_6 = yes\n}"
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.9",
+      "title": "宪法四周年阅兵",
+      "desc": "【事件 9 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.10",
+      "title": "贝当逝世",
+      "desc": "【事件 10 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_event_FRA_petaindeath",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_10_settled } }\n set_country_flag = fra_tech_event_10_settled\n fra_tech_petain_death = yes\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": "effect_tooltip = {\n add_political_power = -60\n add_stability = -0.10\n add_war_support = -0.05\n add_popularity = { ideology = corporatism popularity = -0.05 }\n add_ideas = fra_tech_laval_isolated\n retire_character = FRA_philippe_petain\n}\ncustom_effect_tooltip = fra_tech_crisis_add_1_tt"
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.11",
+      "title": "午夜敲门声",
+      "desc": "【事件 11 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_11_settled } }\n set_country_flag = fra_tech_event_11_settled\n add_political_power = -15\nadd_stability = -0.03\nadd_to_variable = { fra_tech_crisis = 1 }\nadd_timed_idea = { idea = fra_tech_emergency_decree days = 60 }\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": "effect_tooltip = {\n add_political_power = -15\n add_stability = -0.03\n add_timed_idea = { idea = fra_tech_emergency_decree days = 60 }\n}\ncustom_effect_tooltip = fra_tech_crisis_add_1_tt"
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.12",
+      "title": "联合抗议书",
+      "desc": "【事件 12 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_12_settled } }\n set_country_flag = fra_tech_event_12_settled\n add_stability = -0.04\nadd_to_variable = { fra_tech_crisis = 1 }\nadd_ideas = fra_tech_versailles_paralysis\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": "effect_tooltip = {\n add_stability = -0.04\n add_ideas = fra_tech_versailles_paralysis\n}\ncustom_effect_tooltip = fra_tech_crisis_add_1_tt"
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.13",
+      "title": "镇纸下的调兵令",
+      "desc": "【事件 13 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_13_settled } }\n set_country_flag = fra_tech_event_13_settled\n if = {\n limit = { NOT = { has_country_flag = fra_tech_interrupted_1 } }\n set_country_flag = fra_tech_interrupted_1\n add_political_power = -30\nadd_stability = -0.03\nset_variable = { fra_tech_phase = 30 }\nmark_focus_tree_layout_dirty = yes\n}\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": "effect_tooltip = {\n add_political_power = -30\n add_stability = -0.03\n}"
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.14",
+      "title": "美国大使的最后通牒",
+      "desc": "【事件 14 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_14_settled } }\n set_country_flag = fra_tech_event_14_settled\n if = {\n limit = { NOT = { has_country_flag = fra_tech_interrupted_1 } }\n set_country_flag = fra_tech_interrupted_1\n add_political_power = -25\nadd_stability = -0.02\nset_variable = { fra_tech_phase = 30 }\nmark_focus_tree_layout_dirty = yes\nif = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = FRA modifier = fra_tech_american_protest days = 365 } } }\n}\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": "effect_tooltip = {\n add_political_power = -25\n add_stability = -0.02\n if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = FRA modifier = fra_tech_american_protest days = 365 } } }\n}"
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.15",
+      "title": "赖伐尔辞职",
+      "desc": "【事件 15 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_15_settled } }\n set_country_flag = fra_tech_event_15_settled\n remove_ideas = { fra_tech_laval_isolated letat_de_siege_de_laval fra_tech_versailles_paralysis }\nadd_stability = 0.03\nset_variable = { fra_tech_phase = 40 }\ncountry_event = { id = fra_tech.16 days = 1 }\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": "effect_tooltip = {\n remove_ideas = { fra_tech_laval_isolated fra_tech_versailles_paralysis }\n add_stability = 0.03\n}"
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.16",
+      "title": "魏刚出任看守元首",
+      "desc": "【事件 16 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_16_settled } }\n set_country_flag = fra_tech_event_16_settled\npromote_character = { character = FRA_maxime_weygand ideology = corporatism_subtype }\nretire_character = FRA_pierre_laval\nadd_political_power = 20\nset_country_flag = fra_tech_caretaker\nset_variable = { fra_tech_phase = 50 }\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": "effect_tooltip = {\n promote_character = { character = FRA_maxime_weygand ideology = corporatism_subtype }\n retire_character = FRA_pierre_laval\n add_political_power = 20\n}"
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.17",
+      "title": "1952年大选：凡尔赛的暗箱",
+      "desc": "【事件 17 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_17_settled } }\n set_country_flag = fra_tech_event_17_settled\n set_country_flag = fra_tech_election_settled\nclr_country_flag = fra_tech_vote_pending\nadd_popularity = { ideology = corporatism popularity = 0.08 }\nadd_political_power = 20\nadd_stability = -0.05\nset_variable = { fra_tech_phase = 60 }\nif = { limit = { check_variable = { var = fra_tech_crisis value = 3 compare = less_than } } set_variable = { fra_tech_crisis = 3 } }\nmark_focus_tree_layout_dirty = yes\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": "effect_tooltip = {\n add_popularity = { ideology = corporatism popularity = 0.08 }\n add_political_power = 20\n add_stability = -0.05\n}"
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.20",
+      "title": "暗箱之后的技术内阁",
+      "desc": "【事件 20 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_20_settled } }\n set_country_flag = fra_tech_event_20_settled\n add_political_power = 15\nadd_ideas = fra_tech_fragile_majority\ncountry_event = { id = fra_tech.21 days = 1 }\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": "effect_tooltip = {\n add_political_power = 15\n add_ideas = fra_tech_fragile_majority\n}"
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.21",
+      "title": "各派拒绝承认大选结果",
+      "desc": "【事件 21 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_21_settled } }\n set_country_flag = fra_tech_event_21_settled\n add_to_variable = { fra_tech_crisis = 1 }\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": "custom_effect_tooltip = fra_tech_crisis_add_1_tt"
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.22",
+      "title": "谈判桌上的决裂",
+      "desc": "【事件 22 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_22_settled } }\n set_country_flag = fra_tech_event_22_settled\n add_political_power = -15\nadd_to_variable = { fra_tech_crisis = 1 }\nadd_ideas = fra_tech_western_rail_strike\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": "effect_tooltip = {\n add_political_power = -15\n add_ideas = fra_tech_western_rail_strike\n}\ncustom_effect_tooltip = fra_tech_crisis_add_1_tt"
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.23",
+      "title": "两头不讨好的妥协",
+      "desc": "【事件 23 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_23_settled } }\n set_country_flag = fra_tech_event_23_settled\n add_stability = -0.04\nadd_to_variable = { fra_tech_crisis = 1 }\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": "effect_tooltip = {\n add_stability = -0.04\n}\ncustom_effect_tooltip = fra_tech_crisis_add_1_tt"
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.24",
+      "title": "凡尔赛的崩裂：西法大内战",
+      "desc": "【事件 24 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_24_settled } }\n set_country_flag = fra_tech_event_24_settled\n fra_tech_start_civil_war = yes\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "留在民族共和党与技官法团。",
+          "ai_chance": {
+            "factor": 100
+          },
+          "effect": "if = {\n limit = { NOT = { has_country_flag = fra_tech_cw_choice_settled } }\n set_country_flag = fra_tech_cw_choice_settled\n \n}"
+        },
+        {
+          "name": "投身布列塔尼民族独立派。",
+          "ai_chance": {
+            "factor": 0
+          },
+          "effect": "if = {\n limit = { NOT = { has_country_flag = fra_tech_cw_choice_settled } }\n set_country_flag = fra_tech_cw_choice_settled\n event_target:fra_cw_brittany = { change_tag_from = FRA }\n}"
+        },
+        {
+          "name": "投身北方法西斯派。",
+          "ai_chance": {
+            "factor": 0
+          },
+          "effect": "if = {\n limit = { NOT = { has_country_flag = fra_tech_cw_choice_settled } }\n set_country_flag = fra_tech_cw_choice_settled\n event_target:fra_cw_fascist = { change_tag_from = FRA }\n}"
+        },
+        {
+          "name": "投身保守自由派。",
+          "ai_chance": {
+            "factor": 0
+          },
+          "effect": "if = {\n limit = { NOT = { has_country_flag = fra_tech_cw_choice_settled } }\n set_country_flag = fra_tech_cw_choice_settled\n event_target:fra_cw_liberal = { change_tag_from = FRA }\n}"
+        },
+        {
+          "name": "投身亲戴高乐派。",
+          "ai_chance": {
+            "factor": 0
+          },
+          "effect": "if = {\n limit = { NOT = { has_country_flag = fra_tech_cw_choice_settled } }\n set_country_flag = fra_tech_cw_choice_settled\n event_target:fra_cw_gaullist = { change_tag_from = FRA }\n}"
+        },
+        {
+          "name": "投身保皇党。",
+          "ai_chance": {
+            "factor": 0
+          },
+          "effect": "if = {\n limit = { NOT = { has_country_flag = fra_tech_cw_choice_settled } }\n set_country_flag = fra_tech_cw_choice_settled\n event_target:fra_cw_royalist = { change_tag_from = FRA }\n}"
+        }
+      ],
+      "trigger": "tag = FRA"
+    },
+    {
+      "id": "fra_tech.26",
+      "title": "法兰西重归秩序",
+      "desc": "【事件 26 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "有条件大赦。",
+          "effect": "if = {\n limit = { NOT = { has_country_flag = fra_tech_postwar_choice_settled } }\n set_country_flag = fra_tech_postwar_choice_settled\n add_stability = 0.07\nadd_political_power = -15\nfra_tech_unlock_postwar = yes\n}"
+        },
+        {
+          "name": "军事法庭清算。",
+          "effect": "if = {\n limit = { NOT = { has_country_flag = fra_tech_postwar_choice_settled } }\n set_country_flag = fra_tech_postwar_choice_settled\n add_stability = 0.03\nadd_political_power = 25\nadd_war_support = 0.02\nfra_tech_unlock_postwar = yes\n}"
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.30",
+      "title": "拉克的电报",
+      "desc": "【事件 30 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.31",
+      "title": "1953圣塞雷抗税风潮",
+      "desc": "【事件 31 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_31_settled } }\n set_country_flag = fra_tech_event_31_settled\n add_ideas = fra_tech_tax_strike\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "设立小商户免税额。",
+          "effect": "if = {\n limit = { NOT = { has_country_flag = fra_tech_tax_choice_settled } }\n set_country_flag = fra_tech_tax_choice_settled\n add_political_power = -40\nadd_stability = 0.03\nremove_ideas = fra_tech_tax_strike\nadd_timed_idea = { idea = fra_tech_tax_strike days = 60 }\n}"
+        },
+        {
+          "name": "坚持强硬审计。",
+          "effect": "if = {\n limit = { NOT = { has_country_flag = fra_tech_tax_choice_settled } }\n set_country_flag = fra_tech_tax_choice_settled\n add_stability = -0.05\nremove_ideas = fra_tech_tax_strike\nadd_timed_idea = { idea = fra_tech_tax_strike days = 180 }\n}"
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.40",
+      "title": "比利牛斯铁矿与电力协定",
+      "desc": "【事件 40 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.41",
+      "title": "大西洋航路与里斯本照会",
+      "desc": "【事件 41 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.42",
+      "title": "地中海拉丁轴心",
+      "desc": "【事件 42 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.43",
+      "title": "巴黎独立宣言",
+      "desc": "【事件 43 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.44",
+      "title": "拉丁国民同盟成立",
+      "desc": "【事件 44 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.45",
+      "title": "跨过塞纳河的契机",
+      "desc": "【事件 45 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_45_settled } }\n set_country_flag = fra_tech_event_45_settled\n fra_tech_begin_unity_war = yes\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.46",
+      "title": "塞纳河武装试探",
+      "desc": "【事件 46 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_46_settled } }\n set_country_flag = fra_tech_event_46_settled\n fra_tech_begin_border_conflict = yes\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.47",
+      "title": "边境冲突回调",
+      "desc": "【事件 47 正文待撰写】",
+      "is_triggered_only": true,
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_47_settled } }\n set_country_flag = fra_tech_event_47_settled\n FRA = { fra_tech_border_win = yes }\n}",
+      "hidden": true
+    },
+    {
+      "id": "fra_tech.48",
+      "title": "边境冲突回调",
+      "desc": "【事件 48 正文待撰写】",
+      "is_triggered_only": true,
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_48_settled } }\n set_country_flag = fra_tech_event_48_settled\n FRA = { fra_tech_border_loss = yes }\n}",
+      "hidden": true
+    },
+    {
+      "id": "fra_tech.49",
+      "title": "边境冲突回调",
+      "desc": "【事件 49 正文待撰写】",
+      "is_triggered_only": true,
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_49_settled } }\n set_country_flag = fra_tech_event_49_settled\n FRA = { fra_tech_border_cancel = yes }\n}",
+      "hidden": true
+    },
+    {
+      "id": "fra_tech.147",
+      "title": "塞纳河试探：局部胜利",
+      "desc": "【事件 147 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.148",
+      "title": "塞纳河试探：攻势受阻",
+      "desc": "【事件 148 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.149",
+      "title": "塞纳河试探：中止行动",
+      "desc": "【事件 149 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.50",
+      "title": "西法完成法国统一",
+      "desc": "【事件 50 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_50_settled } }\n set_country_flag = fra_tech_event_50_settled\n add_stability = 0.10\nadd_war_support = 0.05\nset_country_flag = fra_tech_france_reunified\nset_variable = { fra_tech_phase = 110 }\nfra_tech_restore_unity_diplomacy = yes\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": "effect_tooltip = {\n add_stability = 0.10\n add_war_support = 0.05\n}"
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.51",
+      "title": "塞纳河局部停火",
+      "desc": "【事件 51 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_51_settled } }\n set_country_flag = fra_tech_event_51_settled\n add_stability = -0.05\nadd_timed_idea = { idea = fra_tech_local_armistice days = 180 }\nset_variable = { fra_tech_phase = 110 }\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": "effect_tooltip = {\n add_stability = -0.05\n add_timed_idea = { idea = fra_tech_local_armistice days = 180 }\n}"
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.52",
+      "title": "维持塞纳河现状",
+      "desc": "【事件 52 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_52_settled } }\n set_country_flag = fra_tech_event_52_settled\n set_variable = { fra_tech_phase = 110 }\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.57",
+      "title": "美国装备援助回执",
+      "desc": "【事件 57 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = { limit = { NOT = { has_country_flag = fra_tech_aid_usa } }\n    set_country_flag = fra_tech_aid_usa\n    if = { limit = { USA = { exists = yes has_capitulated = no NOT = { has_war_with = FRA } } }\n        add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 1000 }\n        add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 }\n    }\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.58",
+      "title": "苏联装备援助回执",
+      "desc": "【事件 58 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = { limit = { NOT = { has_country_flag = fra_tech_aid_sov } }\n    set_country_flag = fra_tech_aid_sov\n    if = { limit = { SOV = { exists = yes has_capitulated = no NOT = { has_war_with = FCM } } }\n        add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 1000 }\n        add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 }\n    }\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.60",
+      "title": "技官法团派取得西法内战胜利",
+      "desc": "【事件 60 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_60_settled } }\n set_country_flag = fra_tech_event_60_settled\n set_variable = { fra_tech_phase = 80 }\nset_country_flag = fra_tech_technocrat_victory\nmark_focus_tree_layout_dirty = yes\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.61",
+      "title": "布列塔尼民族独立派取得西法内战胜利",
+      "desc": "【事件 61 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_61_settled } }\n set_country_flag = fra_tech_event_61_settled\n set_variable = { fra_tech_phase = 80 }\n\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.62",
+      "title": "法西斯派取得西法内战胜利",
+      "desc": "【事件 62 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_62_settled } }\n set_country_flag = fra_tech_event_62_settled\n set_variable = { fra_tech_phase = 80 }\n\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.63",
+      "title": "保守自由派取得西法内战胜利",
+      "desc": "【事件 63 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_63_settled } }\n set_country_flag = fra_tech_event_63_settled\n set_variable = { fra_tech_phase = 80 }\n\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.64",
+      "title": "亲戴高乐派取得西法内战胜利",
+      "desc": "【事件 64 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_64_settled } }\n set_country_flag = fra_tech_event_64_settled\n set_variable = { fra_tech_phase = 80 }\n\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.65",
+      "title": "保皇党取得西法内战胜利",
+      "desc": "【事件 65 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": "if = {\n limit = { NOT = { has_country_flag = fra_tech_event_65_settled } }\n set_country_flag = fra_tech_event_65_settled\n set_variable = { fra_tech_phase = 80 }\n\n}",
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.70",
+      "title": "东法完成法国统一",
+      "desc": "【事件 70 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    },
+    {
+      "id": "fra_tech.71",
+      "title": "自由法国完成法国统一",
+      "desc": "【事件 71 正文待撰写】",
+      "is_triggered_only": true,
+      "picture": "GFX_report_event_generic_sign_treaty1",
+      "immediate": {},
+      "hidden": false,
+      "options": [
+        {
+          "name": "知悉。",
+          "effect": {}
+        }
+      ]
+    }
+  ],
+  "decisions": {
+    "categories": [
+      {
+        "id": "fra_tech_algeria_category",
+        "name": "北非善后",
+        "desc": "安置撤回侨民，联合监察北非驻军。",
+        "icon": "GFX_decision_category_generic",
+        "allowed": "original_tag = FRA",
+        "visible": "has_country_flag = fra_tech_algeria_decisions"
+      }
+    ],
+    "items": [
+      {
+        "id": "fra_tech_rehousing_grants",
+        "name": "安置周转金",
+        "desc": "【说明待撰写】",
+        "category": "fra_tech_algeria_category",
+        "cost": 35,
+        "icon": "GFX_decision_generic_political_discourse",
+        "fire_only_once": true,
+        "allowed": "original_tag = FRA",
+        "available": "has_completed_focus = FRA_tech_a01",
+        "complete_effect": "add_stability = 0.02\nadd_manpower = 4000"
+      },
+      {
+        "id": "fra_tech_garrison_inspection",
+        "name": "驻军联合监察",
+        "desc": "【说明待撰写】",
+        "category": "fra_tech_algeria_category",
+        "cost": 25,
+        "icon": "GFX_decision_generic_political_discourse",
+        "fire_only_once": true,
+        "allowed": "original_tag = FRA",
+        "available": "has_completed_focus = FRA_tech_a03",
+        "complete_effect": "army_experience = 10\nadd_war_support = 0.02"
+      }
+    ]
+  }
+}

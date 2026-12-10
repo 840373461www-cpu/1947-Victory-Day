@@ -1,0 +1,156 @@
+ideas = {
+	country = {
+		fra_tech_laval_isolated = {
+			picture = unknown
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				stability_weekly = -0.007
+				consumer_goods_factor = 0.15
+				command_power_gain = -0.5
+				corporatism_drift = -0.1
+				political_power_gain = -1
+			}
+		}
+		fra_tech_emergency_decree = {
+			picture = unknown
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				corporatism_drift = 0.04
+			}
+		}
+		fra_tech_versailles_paralysis = {
+			picture = unknown
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				political_power_gain = -0.2
+				stability_factor = -0.05
+			}
+		}
+		fra_tech_fragile_majority = {
+			picture = unknown
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				political_power_gain = -0.15
+				stability_factor = -0.05
+			}
+		}
+		fra_tech_western_rail_strike = {
+			picture = unknown
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				supply_consumption_factor = 0.05
+				production_speed_buildings_factor = -0.05
+			}
+		}
+		fra_tech_degen_plan = {
+			picture = unknown
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		fra_tech_modern_corporatism = {
+			picture = unknown
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				political_power_gain = 0.35
+				production_speed_buildings_factor = 0.08
+				conscription_factor = 0.1
+				production_factory_max_efficiency_factor = 0.08
+				industrial_capacity_factory = 0.08
+				army_core_defence_factor = 0.1
+			}
+		}
+		fra_tech_rhone_power = {
+			picture = unknown
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				industrial_capacity_factory = 0.03
+			}
+		}
+		fra_tech_electrified_rail = {
+			picture = unknown
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				production_speed_buildings_factor = 0.03
+				supply_consumption_factor = -0.03
+			}
+		}
+		fra_tech_atlantic_yards = {
+			picture = unknown
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				industrial_capacity_dockyard = 0.1
+			}
+		}
+		fra_tech_rural_mechanization = {
+			picture = unknown
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				monthly_population = 0.05
+				consumer_goods_factor = -0.03
+			}
+		}
+		fra_tech_tax_strike = {
+			picture = unknown
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				consumer_goods_factor = 0.04
+				political_power_gain = -0.2
+			}
+		}
+		fra_tech_civil_service = {
+			picture = unknown
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				political_power_gain = 0.15
+			}
+		}
+		fra_tech_versailles_order = {
+			picture = unknown
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				political_power_gain = 0.2
+				stability_factor = 0.05
+			}
+		}
+		fra_tech_grey_rearmament = {
+			picture = unknown
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				conscription_factor = 0.1
+			}
+		}
+		fra_tech_american_contacts = {
+			picture = unknown
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				license_purchase_cost = -0.1
+			}
+		}
+		fra_tech_local_armistice = {
+			picture = unknown
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				war_support_factor = -0.05
+			}
+		}
+	}
+}

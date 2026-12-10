@@ -1,0 +1,15 @@
+fra_tech_algeria_aftermath_dm = {
+ enable = { always = yes }
+ icon = GFX_idea_unknown
+ army_org_regain = fra_alg_org_regain
+ war_support_factor = fra_alg_war_support
+ non_core_manpower = fra_alg_non_core_mp
+ required_garrison_factor = fra_alg_garrison
+ resistance_growth_on_our_occupied_states = fra_alg_res_growth
+ paternal_autocrat_drift = fra_alg_paternal_drift
+}
+
+fra_tech_casbah_security = {
+ enable = { always = yes }
+ resistance_growth = -0.15
+}

@@ -1,0 +1,10 @@
+defined_text = {
+ name = FRA_algeria_stage_name
+ text = { trigger = { check_variable = { var = fra_tech_algeria_stage value = 1 compare = equals } } localization_key = fra_tech_algeria_stage_1_name }
+ text = { trigger = { check_variable = { var = fra_tech_algeria_stage value = 2 compare = equals } } localization_key = fra_tech_algeria_stage_2_name }
+ text = { trigger = { check_variable = { var = fra_tech_algeria_stage value = 3 compare = equals } } localization_key = fra_tech_algeria_stage_3_name }
+ text = { trigger = { check_variable = { var = fra_tech_algeria_stage value = 4 compare = equals } } localization_key = fra_tech_algeria_stage_4_name }
+ text = { trigger = { check_variable = { var = fra_tech_algeria_stage value = 5 compare = equals } } localization_key = fra_tech_algeria_stage_5_name }
+ text = { trigger = { check_variable = { var = fra_tech_algeria_stage value = 6 compare = equals } } localization_key = fra_tech_algeria_stage_6_name }
+ text = { localization_key = fra_tech_algeria_stage_1_name }
+}

@@ -1,0 +1,147 @@
+fra_tech_partner_spr_valid = {
+country_exists = SPR
+SPR = { has_government = corporatism }
+}
+
+fra_tech_partner_spr_eligible = {
+has_country_flag = fra_tech_pact_spr
+fra_tech_partner_spr_valid = yes
+SPR = { is_in_faction = no }
+}
+
+fra_tech_partner_por_valid = {
+country_exists = POR
+POR = { has_government = corporatism }
+}
+
+fra_tech_partner_por_eligible = {
+has_country_flag = fra_tech_pact_por
+fra_tech_partner_por_valid = yes
+POR = { is_in_faction = no }
+}
+
+fra_tech_partner_ita_valid = {
+country_exists = ITA
+ITA = { has_government = monarchism }
+}
+
+fra_tech_partner_ita_eligible = {
+has_country_flag = fra_tech_pact_ita
+fra_tech_partner_ita_valid = yes
+ITA = { is_in_faction = no }
+}
+
+fra_tech_has_latin_partner = {
+OR = { fra_tech_partner_spr_eligible = yes fra_tech_partner_por_eligible = yes fra_tech_partner_ita_eligible = yes }
+}
+
+fra_tech_unity_start_valid = {
+country_exists = FRA
+country_exists = FCM
+has_capitulated = no
+is_subject = no
+NOT = { has_war_with = FCM }
+owns_state = 16
+has_full_control_of_state = 16
+FCM = { has_capitulated = no is_subject = no owns_state = 785
+has_full_control_of_state = 785 }
+NOT = { has_global_flag = fra_tech_unity_active }
+}
+
+fra_tech_controls_west = {
+owns_state = 1
+has_full_control_of_state = 1
+owns_state = 14
+has_full_control_of_state = 14
+owns_state = 15
+has_full_control_of_state = 15
+owns_state = 16
+has_full_control_of_state = 16
+owns_state = 19
+has_full_control_of_state = 19
+owns_state = 20
+has_full_control_of_state = 20
+owns_state = 21
+has_full_control_of_state = 21
+owns_state = 22
+has_full_control_of_state = 22
+owns_state = 23
+has_full_control_of_state = 23
+owns_state = 24
+has_full_control_of_state = 24
+owns_state = 25
+has_full_control_of_state = 25
+owns_state = 26
+has_full_control_of_state = 26
+owns_state = 27
+has_full_control_of_state = 27
+owns_state = 30
+has_full_control_of_state = 30
+owns_state = 31
+has_full_control_of_state = 31
+owns_state = 32
+has_full_control_of_state = 32
+owns_state = 735
+has_full_control_of_state = 735
+owns_state = 806
+has_full_control_of_state = 806
+owns_state = 851
+has_full_control_of_state = 851
+}
+
+fra_tech_controls_france = {
+owns_state = 1
+has_full_control_of_state = 1
+owns_state = 14
+has_full_control_of_state = 14
+owns_state = 15
+has_full_control_of_state = 15
+owns_state = 16
+has_full_control_of_state = 16
+owns_state = 19
+has_full_control_of_state = 19
+owns_state = 20
+has_full_control_of_state = 20
+owns_state = 21
+has_full_control_of_state = 21
+owns_state = 22
+has_full_control_of_state = 22
+owns_state = 23
+has_full_control_of_state = 23
+owns_state = 24
+has_full_control_of_state = 24
+owns_state = 25
+has_full_control_of_state = 25
+owns_state = 26
+has_full_control_of_state = 26
+owns_state = 27
+has_full_control_of_state = 27
+owns_state = 30
+has_full_control_of_state = 30
+owns_state = 31
+has_full_control_of_state = 31
+owns_state = 32
+has_full_control_of_state = 32
+owns_state = 735
+has_full_control_of_state = 735
+owns_state = 806
+has_full_control_of_state = 806
+owns_state = 851
+has_full_control_of_state = 851
+owns_state = 17
+has_full_control_of_state = 17
+owns_state = 18
+has_full_control_of_state = 18
+owns_state = 28
+has_full_control_of_state = 28
+owns_state = 29
+has_full_control_of_state = 29
+owns_state = 785
+has_full_control_of_state = 785
+owns_state = 1138
+has_full_control_of_state = 1138
+owns_state = 1140
+has_full_control_of_state = 1140
+owns_state = 1165
+has_full_control_of_state = 1165
+}

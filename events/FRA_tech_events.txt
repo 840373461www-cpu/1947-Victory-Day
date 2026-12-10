@@ -1,0 +1,1006 @@
+add_namespace = fra_tech
+
+country_event = {
+	id = fra_tech.1
+	title = fra_tech.1.t
+	desc = fra_tech.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.1.a
+	}
+}
+country_event = {
+	id = fra_tech.2
+	title = fra_tech.2.t
+	desc = fra_tech.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.2.a
+	}
+}
+country_event = {
+	id = fra_tech.3
+	title = fra_tech.3.t
+	desc = fra_tech.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.3.a
+	}
+}
+country_event = {
+	id = fra_tech.4
+	title = fra_tech.4.t
+	desc = fra_tech.4.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.4.a
+	}
+}
+country_event = {
+	id = fra_tech.5
+	title = fra_tech.5.t
+	desc = fra_tech.5.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.5.a
+			if = {
+			 limit = { NOT = { has_country_flag = fra_tech_algeria_choice_settled } }
+			 set_country_flag = fra_tech_algeria_choice_settled
+			 add_war_support = 0.03
+			add_stability = -0.02
+			add_popularity = { ideology = paternal_autocrat popularity = 0.03 }
+			fra_tech_algeria_stage_5 = yes
+			}
+	}
+	option = {
+		name = fra_tech.5.b
+			if = {
+			 limit = { NOT = { has_country_flag = fra_tech_algeria_choice_settled } }
+			 set_country_flag = fra_tech_algeria_choice_settled
+			 add_political_power = -25
+			add_stability = 0.04
+			add_popularity = { ideology = paternal_autocrat popularity = -0.01 }
+			fra_tech_algeria_stage_6 = yes
+			}
+	}
+}
+country_event = {
+	id = fra_tech.9
+	title = fra_tech.9.t
+	desc = fra_tech.9.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.9.a
+	}
+}
+country_event = {
+	id = fra_tech.10
+	title = fra_tech.10.t
+	desc = fra_tech.10.d
+	picture = GFX_event_FRA_petaindeath
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_10_settled } }
+		 set_country_flag = fra_tech_event_10_settled
+		 fra_tech_petain_death = yes
+		}
+	}
+	option = {
+		name = fra_tech.10.a
+			effect_tooltip = {
+			 add_political_power = -60
+			 add_stability = -0.10
+			 add_war_support = -0.05
+			 add_popularity = { ideology = corporatism popularity = -0.05 }
+			 add_ideas = fra_tech_laval_isolated
+			 retire_character = FRA_philippe_petain
+			}
+			custom_effect_tooltip = fra_tech_crisis_add_1_tt
+	}
+}
+country_event = {
+	id = fra_tech.11
+	title = fra_tech.11.t
+	desc = fra_tech.11.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_11_settled } }
+		 set_country_flag = fra_tech_event_11_settled
+		 add_political_power = -15
+		add_stability = -0.03
+		add_to_variable = { fra_tech_crisis = 1 }
+		add_timed_idea = { idea = fra_tech_emergency_decree days = 60 }
+		}
+	}
+	option = {
+		name = fra_tech.11.a
+			effect_tooltip = {
+			 add_political_power = -15
+			 add_stability = -0.03
+			 add_timed_idea = { idea = fra_tech_emergency_decree days = 60 }
+			}
+			custom_effect_tooltip = fra_tech_crisis_add_1_tt
+	}
+}
+country_event = {
+	id = fra_tech.12
+	title = fra_tech.12.t
+	desc = fra_tech.12.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_12_settled } }
+		 set_country_flag = fra_tech_event_12_settled
+		 add_stability = -0.04
+		add_to_variable = { fra_tech_crisis = 1 }
+		add_ideas = fra_tech_versailles_paralysis
+		}
+	}
+	option = {
+		name = fra_tech.12.a
+			effect_tooltip = {
+			 add_stability = -0.04
+			 add_ideas = fra_tech_versailles_paralysis
+			}
+			custom_effect_tooltip = fra_tech_crisis_add_1_tt
+	}
+}
+country_event = {
+	id = fra_tech.13
+	title = fra_tech.13.t
+	desc = fra_tech.13.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_13_settled } }
+		 set_country_flag = fra_tech_event_13_settled
+		 if = {
+		 limit = { NOT = { has_country_flag = fra_tech_interrupted_1 } }
+		 set_country_flag = fra_tech_interrupted_1
+		 add_political_power = -30
+		add_stability = -0.03
+		set_variable = { fra_tech_phase = 30 }
+		mark_focus_tree_layout_dirty = yes
+		}
+		}
+	}
+	option = {
+		name = fra_tech.13.a
+			effect_tooltip = {
+			 add_political_power = -30
+			 add_stability = -0.03
+			}
+	}
+}
+country_event = {
+	id = fra_tech.14
+	title = fra_tech.14.t
+	desc = fra_tech.14.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_14_settled } }
+		 set_country_flag = fra_tech_event_14_settled
+		 if = {
+		 limit = { NOT = { has_country_flag = fra_tech_interrupted_1 } }
+		 set_country_flag = fra_tech_interrupted_1
+		 add_political_power = -25
+		add_stability = -0.02
+		set_variable = { fra_tech_phase = 30 }
+		mark_focus_tree_layout_dirty = yes
+		if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = FRA modifier = fra_tech_american_protest days = 365 } } }
+		}
+		}
+	}
+	option = {
+		name = fra_tech.14.a
+			effect_tooltip = {
+			 add_political_power = -25
+			 add_stability = -0.02
+			 if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = FRA modifier = fra_tech_american_protest days = 365 } } }
+			}
+	}
+}
+country_event = {
+	id = fra_tech.15
+	title = fra_tech.15.t
+	desc = fra_tech.15.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_15_settled } }
+		 set_country_flag = fra_tech_event_15_settled
+		 remove_ideas = { fra_tech_laval_isolated letat_de_siege_de_laval fra_tech_versailles_paralysis }
+		add_stability = 0.03
+		set_variable = { fra_tech_phase = 40 }
+		country_event = { id = fra_tech.16 days = 1 }
+		}
+	}
+	option = {
+		name = fra_tech.15.a
+			effect_tooltip = {
+			 remove_ideas = { fra_tech_laval_isolated fra_tech_versailles_paralysis }
+			 add_stability = 0.03
+			}
+	}
+}
+country_event = {
+	id = fra_tech.16
+	title = fra_tech.16.t
+	desc = fra_tech.16.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_16_settled } }
+		 set_country_flag = fra_tech_event_16_settled
+		promote_character = { character = FRA_maxime_weygand ideology = corporatism_subtype }
+		retire_character = FRA_pierre_laval
+		add_political_power = 20
+		set_country_flag = fra_tech_caretaker
+		set_variable = { fra_tech_phase = 50 }
+		}
+	}
+	option = {
+		name = fra_tech.16.a
+			effect_tooltip = {
+			 promote_character = { character = FRA_maxime_weygand ideology = corporatism_subtype }
+			 retire_character = FRA_pierre_laval
+			 add_political_power = 20
+			}
+	}
+}
+country_event = {
+	id = fra_tech.17
+	title = fra_tech.17.t
+	desc = fra_tech.17.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_17_settled } }
+		 set_country_flag = fra_tech_event_17_settled
+		 set_country_flag = fra_tech_election_settled
+		clr_country_flag = fra_tech_vote_pending
+		add_popularity = { ideology = corporatism popularity = 0.08 }
+		add_political_power = 20
+		add_stability = -0.05
+		set_variable = { fra_tech_phase = 60 }
+		if = { limit = { check_variable = { var = fra_tech_crisis value = 3 compare = less_than } } set_variable = { fra_tech_crisis = 3 } }
+		mark_focus_tree_layout_dirty = yes
+		}
+	}
+	option = {
+		name = fra_tech.17.a
+			effect_tooltip = {
+			 add_popularity = { ideology = corporatism popularity = 0.08 }
+			 add_political_power = 20
+			 add_stability = -0.05
+			}
+	}
+}
+country_event = {
+	id = fra_tech.20
+	title = fra_tech.20.t
+	desc = fra_tech.20.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_20_settled } }
+		 set_country_flag = fra_tech_event_20_settled
+		 add_political_power = 15
+		add_ideas = fra_tech_fragile_majority
+		country_event = { id = fra_tech.21 days = 1 }
+		}
+	}
+	option = {
+		name = fra_tech.20.a
+			effect_tooltip = {
+			 add_political_power = 15
+			 add_ideas = fra_tech_fragile_majority
+			}
+	}
+}
+country_event = {
+	id = fra_tech.21
+	title = fra_tech.21.t
+	desc = fra_tech.21.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_21_settled } }
+		 set_country_flag = fra_tech_event_21_settled
+		 add_to_variable = { fra_tech_crisis = 1 }
+		}
+	}
+	option = {
+		name = fra_tech.21.a
+			custom_effect_tooltip = fra_tech_crisis_add_1_tt
+	}
+}
+country_event = {
+	id = fra_tech.22
+	title = fra_tech.22.t
+	desc = fra_tech.22.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_22_settled } }
+		 set_country_flag = fra_tech_event_22_settled
+		 add_political_power = -15
+		add_to_variable = { fra_tech_crisis = 1 }
+		add_ideas = fra_tech_western_rail_strike
+		}
+	}
+	option = {
+		name = fra_tech.22.a
+			effect_tooltip = {
+			 add_political_power = -15
+			 add_ideas = fra_tech_western_rail_strike
+			}
+			custom_effect_tooltip = fra_tech_crisis_add_1_tt
+	}
+}
+country_event = {
+	id = fra_tech.23
+	title = fra_tech.23.t
+	desc = fra_tech.23.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_23_settled } }
+		 set_country_flag = fra_tech_event_23_settled
+		 add_stability = -0.04
+		add_to_variable = { fra_tech_crisis = 1 }
+		}
+	}
+	option = {
+		name = fra_tech.23.a
+			effect_tooltip = {
+			 add_stability = -0.04
+			}
+			custom_effect_tooltip = fra_tech_crisis_add_1_tt
+	}
+}
+country_event = {
+	id = fra_tech.24
+	title = fra_tech.24.t
+	desc = fra_tech.24.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	trigger = {
+		tag = FRA
+	}
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_24_settled } }
+		 set_country_flag = fra_tech_event_24_settled
+		 fra_tech_start_civil_war = yes
+		}
+	}
+	option = {
+		name = fra_tech.24.a
+		ai_chance = {
+			factor = 100
+		}
+			if = {
+			 limit = { NOT = { has_country_flag = fra_tech_cw_choice_settled } }
+			 set_country_flag = fra_tech_cw_choice_settled
+			 
+			}
+	}
+	option = {
+		name = fra_tech.24.b
+		ai_chance = {
+			factor = 0
+		}
+			if = {
+			 limit = { NOT = { has_country_flag = fra_tech_cw_choice_settled } }
+			 set_country_flag = fra_tech_cw_choice_settled
+			 event_target:fra_cw_brittany = { change_tag_from = FRA }
+			}
+	}
+	option = {
+		name = fra_tech.24.c
+		ai_chance = {
+			factor = 0
+		}
+			if = {
+			 limit = { NOT = { has_country_flag = fra_tech_cw_choice_settled } }
+			 set_country_flag = fra_tech_cw_choice_settled
+			 event_target:fra_cw_fascist = { change_tag_from = FRA }
+			}
+	}
+	option = {
+		name = fra_tech.24.option_d
+		ai_chance = {
+			factor = 0
+		}
+			if = {
+			 limit = { NOT = { has_country_flag = fra_tech_cw_choice_settled } }
+			 set_country_flag = fra_tech_cw_choice_settled
+			 event_target:fra_cw_liberal = { change_tag_from = FRA }
+			}
+	}
+	option = {
+		name = fra_tech.24.e
+		ai_chance = {
+			factor = 0
+		}
+			if = {
+			 limit = { NOT = { has_country_flag = fra_tech_cw_choice_settled } }
+			 set_country_flag = fra_tech_cw_choice_settled
+			 event_target:fra_cw_gaullist = { change_tag_from = FRA }
+			}
+	}
+	option = {
+		name = fra_tech.24.f
+		ai_chance = {
+			factor = 0
+		}
+			if = {
+			 limit = { NOT = { has_country_flag = fra_tech_cw_choice_settled } }
+			 set_country_flag = fra_tech_cw_choice_settled
+			 event_target:fra_cw_royalist = { change_tag_from = FRA }
+			}
+	}
+}
+country_event = {
+	id = fra_tech.26
+	title = fra_tech.26.t
+	desc = fra_tech.26.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.26.a
+			if = {
+			 limit = { NOT = { has_country_flag = fra_tech_postwar_choice_settled } }
+			 set_country_flag = fra_tech_postwar_choice_settled
+			 add_stability = 0.07
+			add_political_power = -15
+			fra_tech_unlock_postwar = yes
+			}
+	}
+	option = {
+		name = fra_tech.26.b
+			if = {
+			 limit = { NOT = { has_country_flag = fra_tech_postwar_choice_settled } }
+			 set_country_flag = fra_tech_postwar_choice_settled
+			 add_stability = 0.03
+			add_political_power = 25
+			add_war_support = 0.02
+			fra_tech_unlock_postwar = yes
+			}
+	}
+}
+country_event = {
+	id = fra_tech.30
+	title = fra_tech.30.t
+	desc = fra_tech.30.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.30.a
+	}
+}
+country_event = {
+	id = fra_tech.31
+	title = fra_tech.31.t
+	desc = fra_tech.31.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_31_settled } }
+		 set_country_flag = fra_tech_event_31_settled
+		 add_ideas = fra_tech_tax_strike
+		}
+	}
+	option = {
+		name = fra_tech.31.a
+			if = {
+			 limit = { NOT = { has_country_flag = fra_tech_tax_choice_settled } }
+			 set_country_flag = fra_tech_tax_choice_settled
+			 add_political_power = -40
+			add_stability = 0.03
+			remove_ideas = fra_tech_tax_strike
+			add_timed_idea = { idea = fra_tech_tax_strike days = 60 }
+			}
+	}
+	option = {
+		name = fra_tech.31.b
+			if = {
+			 limit = { NOT = { has_country_flag = fra_tech_tax_choice_settled } }
+			 set_country_flag = fra_tech_tax_choice_settled
+			 add_stability = -0.05
+			remove_ideas = fra_tech_tax_strike
+			add_timed_idea = { idea = fra_tech_tax_strike days = 180 }
+			}
+	}
+}
+country_event = {
+	id = fra_tech.40
+	title = fra_tech.40.t
+	desc = fra_tech.40.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.40.a
+	}
+}
+country_event = {
+	id = fra_tech.41
+	title = fra_tech.41.t
+	desc = fra_tech.41.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.41.a
+	}
+}
+country_event = {
+	id = fra_tech.42
+	title = fra_tech.42.t
+	desc = fra_tech.42.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.42.a
+	}
+}
+country_event = {
+	id = fra_tech.43
+	title = fra_tech.43.t
+	desc = fra_tech.43.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.43.a
+	}
+}
+country_event = {
+	id = fra_tech.44
+	title = fra_tech.44.t
+	desc = fra_tech.44.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.44.a
+	}
+}
+country_event = {
+	id = fra_tech.45
+	title = fra_tech.45.t
+	desc = fra_tech.45.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_45_settled } }
+		 set_country_flag = fra_tech_event_45_settled
+		 fra_tech_begin_unity_war = yes
+		}
+	}
+	option = {
+		name = fra_tech.45.a
+	}
+}
+country_event = {
+	id = fra_tech.46
+	title = fra_tech.46.t
+	desc = fra_tech.46.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_46_settled } }
+		 set_country_flag = fra_tech_event_46_settled
+		 fra_tech_begin_border_conflict = yes
+		}
+	}
+	option = {
+		name = fra_tech.46.a
+	}
+}
+country_event = {
+	id = fra_tech.47
+	title = fra_tech.47.t
+	desc = fra_tech.47.d
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_47_settled } }
+		 set_country_flag = fra_tech_event_47_settled
+		 FRA = { fra_tech_border_win = yes }
+		}
+	}
+}
+country_event = {
+	id = fra_tech.48
+	title = fra_tech.48.t
+	desc = fra_tech.48.d
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_48_settled } }
+		 set_country_flag = fra_tech_event_48_settled
+		 FRA = { fra_tech_border_loss = yes }
+		}
+	}
+}
+country_event = {
+	id = fra_tech.49
+	title = fra_tech.49.t
+	desc = fra_tech.49.d
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_49_settled } }
+		 set_country_flag = fra_tech_event_49_settled
+		 FRA = { fra_tech_border_cancel = yes }
+		}
+	}
+}
+country_event = {
+	id = fra_tech.147
+	title = fra_tech.147.t
+	desc = fra_tech.147.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.147.a
+	}
+}
+country_event = {
+	id = fra_tech.148
+	title = fra_tech.148.t
+	desc = fra_tech.148.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.148.a
+	}
+}
+country_event = {
+	id = fra_tech.149
+	title = fra_tech.149.t
+	desc = fra_tech.149.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.149.a
+	}
+}
+country_event = {
+	id = fra_tech.50
+	title = fra_tech.50.t
+	desc = fra_tech.50.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_50_settled } }
+		 set_country_flag = fra_tech_event_50_settled
+		 add_stability = 0.10
+		add_war_support = 0.05
+		set_country_flag = fra_tech_france_reunified
+		set_variable = { fra_tech_phase = 110 }
+		fra_tech_restore_unity_diplomacy = yes
+		}
+	}
+	option = {
+		name = fra_tech.50.a
+			effect_tooltip = {
+			 add_stability = 0.10
+			 add_war_support = 0.05
+			}
+	}
+}
+country_event = {
+	id = fra_tech.51
+	title = fra_tech.51.t
+	desc = fra_tech.51.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_51_settled } }
+		 set_country_flag = fra_tech_event_51_settled
+		 add_stability = -0.05
+		add_timed_idea = { idea = fra_tech_local_armistice days = 180 }
+		set_variable = { fra_tech_phase = 110 }
+		}
+	}
+	option = {
+		name = fra_tech.51.a
+			effect_tooltip = {
+			 add_stability = -0.05
+			 add_timed_idea = { idea = fra_tech_local_armistice days = 180 }
+			}
+	}
+}
+country_event = {
+	id = fra_tech.52
+	title = fra_tech.52.t
+	desc = fra_tech.52.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_52_settled } }
+		 set_country_flag = fra_tech_event_52_settled
+		 set_variable = { fra_tech_phase = 110 }
+		}
+	}
+	option = {
+		name = fra_tech.52.a
+	}
+}
+country_event = {
+	id = fra_tech.57
+	title = fra_tech.57.t
+	desc = fra_tech.57.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = { limit = { NOT = { has_country_flag = fra_tech_aid_usa } }
+		    set_country_flag = fra_tech_aid_usa
+		    if = { limit = { USA = { exists = yes has_capitulated = no NOT = { has_war_with = FRA } } }
+		        add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 1000 }
+		        add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 }
+		    }
+		}
+	}
+	option = {
+		name = fra_tech.57.a
+	}
+}
+country_event = {
+	id = fra_tech.58
+	title = fra_tech.58.t
+	desc = fra_tech.58.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = { limit = { NOT = { has_country_flag = fra_tech_aid_sov } }
+		    set_country_flag = fra_tech_aid_sov
+		    if = { limit = { SOV = { exists = yes has_capitulated = no NOT = { has_war_with = FCM } } }
+		        add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 1000 }
+		        add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 }
+		    }
+		}
+	}
+	option = {
+		name = fra_tech.58.a
+	}
+}
+country_event = {
+	id = fra_tech.60
+	title = fra_tech.60.t
+	desc = fra_tech.60.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_60_settled } }
+		 set_country_flag = fra_tech_event_60_settled
+		 set_variable = { fra_tech_phase = 80 }
+		set_country_flag = fra_tech_technocrat_victory
+		mark_focus_tree_layout_dirty = yes
+		}
+	}
+	option = {
+		name = fra_tech.60.a
+	}
+}
+country_event = {
+	id = fra_tech.61
+	title = fra_tech.61.t
+	desc = fra_tech.61.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_61_settled } }
+		 set_country_flag = fra_tech_event_61_settled
+		 set_variable = { fra_tech_phase = 80 }
+		
+		}
+	}
+	option = {
+		name = fra_tech.61.a
+	}
+}
+country_event = {
+	id = fra_tech.62
+	title = fra_tech.62.t
+	desc = fra_tech.62.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_62_settled } }
+		 set_country_flag = fra_tech_event_62_settled
+		 set_variable = { fra_tech_phase = 80 }
+		
+		}
+	}
+	option = {
+		name = fra_tech.62.a
+	}
+}
+country_event = {
+	id = fra_tech.63
+	title = fra_tech.63.t
+	desc = fra_tech.63.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_63_settled } }
+		 set_country_flag = fra_tech_event_63_settled
+		 set_variable = { fra_tech_phase = 80 }
+		
+		}
+	}
+	option = {
+		name = fra_tech.63.a
+	}
+}
+country_event = {
+	id = fra_tech.64
+	title = fra_tech.64.t
+	desc = fra_tech.64.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_64_settled } }
+		 set_country_flag = fra_tech_event_64_settled
+		 set_variable = { fra_tech_phase = 80 }
+		
+		}
+	}
+	option = {
+		name = fra_tech.64.a
+	}
+}
+country_event = {
+	id = fra_tech.65
+	title = fra_tech.65.t
+	desc = fra_tech.65.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+		if = {
+		 limit = { NOT = { has_country_flag = fra_tech_event_65_settled } }
+		 set_country_flag = fra_tech_event_65_settled
+		 set_variable = { fra_tech_phase = 80 }
+		
+		}
+	}
+	option = {
+		name = fra_tech.65.a
+	}
+}
+country_event = {
+	id = fra_tech.70
+	title = fra_tech.70.t
+	desc = fra_tech.70.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.70.a
+	}
+}
+country_event = {
+	id = fra_tech.71
+	title = fra_tech.71.t
+	desc = fra_tech.71.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = no
+	immediate = {
+	}
+	option = {
+		name = fra_tech.71.a
+	}
+}

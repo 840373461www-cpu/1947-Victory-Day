@@ -1,0 +1,286 @@
+# Six-way territorial transaction. Spawn configuration remains a separate design input.
+# The designer has intentionally left spawn provinces, templates and force sizes open.
+fra_tech_prepare_civil_war_map = {
+    if = {
+        limit = { NOT = { has_global_flag = fra_tech_cw_map_prepared } }
+        set_global_flag = fra_tech_cw_map_prepared
+        clear_array = global.fra_tech_cw_countries
+        save_global_event_target_as = fra_cw_technocrat
+        add_to_array = { array = global.fra_tech_cw_countries }
+        set_country_flag = fra_tech_cw_technocrat
+        set_capital = { state = 26 }
+        create_dynamic_country = {
+            original_tag = FRA
+            copy_tag = FRA
+            save_global_event_target_as = fra_cw_brittany
+            add_to_array = { array = global.fra_tech_cw_countries }
+            set_country_flag = fra_tech_cw_brittany
+            set_country_flag = fra_tech_cw_participant
+            set_cosmetic_tag = FRA_CW_brittany
+            set_politics = { ruling_party = social_liberal elections_allowed = no }
+            set_popularities = { social_liberal = 100 }
+            load_focus_tree = { tree = fra_tech_rebel_tree }
+            transfer_state = 14
+            14 = { add_core_of = PREV }
+            set_capital = { state = 14 }
+        }
+        create_dynamic_country = {
+            original_tag = FRA
+            copy_tag = FRA
+            save_global_event_target_as = fra_cw_fascist
+            add_to_array = { array = global.fra_tech_cw_countries }
+            set_country_flag = fra_tech_cw_fascist
+            set_country_flag = fra_tech_cw_participant
+            set_cosmetic_tag = FRA_CW_fascist
+            set_politics = { ruling_party = fascism elections_allowed = no }
+            set_popularities = { fascism = 100 }
+            load_focus_tree = { tree = fra_tech_rebel_tree }
+            transfer_state = 15
+            transfer_state = 16
+            transfer_state = 27
+            1 = { add_core_of = PREV }
+            14 = { add_core_of = PREV }
+            15 = { add_core_of = PREV }
+            16 = { add_core_of = PREV }
+            19 = { add_core_of = PREV }
+            20 = { add_core_of = PREV }
+            21 = { add_core_of = PREV }
+            22 = { add_core_of = PREV }
+            23 = { add_core_of = PREV }
+            24 = { add_core_of = PREV }
+            25 = { add_core_of = PREV }
+            26 = { add_core_of = PREV }
+            27 = { add_core_of = PREV }
+            30 = { add_core_of = PREV }
+            31 = { add_core_of = PREV }
+            32 = { add_core_of = PREV }
+            735 = { add_core_of = PREV }
+            806 = { add_core_of = PREV }
+            851 = { add_core_of = PREV }
+            set_capital = { state = 15 }
+        }
+        create_dynamic_country = {
+            original_tag = FRA
+            copy_tag = FRA
+            save_global_event_target_as = fra_cw_liberal
+            add_to_array = { array = global.fra_tech_cw_countries }
+            set_country_flag = fra_tech_cw_liberal
+            set_country_flag = fra_tech_cw_participant
+            set_cosmetic_tag = FRA_CW_liberal
+            set_politics = { ruling_party = market_liberal elections_allowed = no }
+            set_popularities = { market_liberal = 100 }
+            load_focus_tree = { tree = fra_tech_rebel_tree }
+            transfer_state = 19
+            transfer_state = 806
+            1 = { add_core_of = PREV }
+            14 = { add_core_of = PREV }
+            15 = { add_core_of = PREV }
+            16 = { add_core_of = PREV }
+            19 = { add_core_of = PREV }
+            20 = { add_core_of = PREV }
+            21 = { add_core_of = PREV }
+            22 = { add_core_of = PREV }
+            23 = { add_core_of = PREV }
+            24 = { add_core_of = PREV }
+            25 = { add_core_of = PREV }
+            26 = { add_core_of = PREV }
+            27 = { add_core_of = PREV }
+            30 = { add_core_of = PREV }
+            31 = { add_core_of = PREV }
+            32 = { add_core_of = PREV }
+            735 = { add_core_of = PREV }
+            806 = { add_core_of = PREV }
+            851 = { add_core_of = PREV }
+            set_capital = { state = 19 }
+        }
+        create_dynamic_country = {
+            original_tag = FRA
+            copy_tag = FRA
+            save_global_event_target_as = fra_cw_gaullist
+            add_to_array = { array = global.fra_tech_cw_countries }
+            set_country_flag = fra_tech_cw_gaullist
+            set_country_flag = fra_tech_cw_participant
+            set_cosmetic_tag = FRA_CW_gaullist
+            set_politics = { ruling_party = democratic elections_allowed = no }
+            set_popularities = { democratic = 100 }
+            load_focus_tree = { tree = fra_tech_rebel_tree }
+            transfer_state = 21
+            transfer_state = 851
+            1 = { add_core_of = PREV }
+            14 = { add_core_of = PREV }
+            15 = { add_core_of = PREV }
+            16 = { add_core_of = PREV }
+            19 = { add_core_of = PREV }
+            20 = { add_core_of = PREV }
+            21 = { add_core_of = PREV }
+            22 = { add_core_of = PREV }
+            23 = { add_core_of = PREV }
+            24 = { add_core_of = PREV }
+            25 = { add_core_of = PREV }
+            26 = { add_core_of = PREV }
+            27 = { add_core_of = PREV }
+            30 = { add_core_of = PREV }
+            31 = { add_core_of = PREV }
+            32 = { add_core_of = PREV }
+            735 = { add_core_of = PREV }
+            806 = { add_core_of = PREV }
+            851 = { add_core_of = PREV }
+            set_capital = { state = 21 }
+        }
+        create_dynamic_country = {
+            original_tag = FRA
+            copy_tag = FRA
+            save_global_event_target_as = fra_cw_royalist
+            add_to_array = { array = global.fra_tech_cw_countries }
+            set_country_flag = fra_tech_cw_royalist
+            set_country_flag = fra_tech_cw_participant
+            set_cosmetic_tag = FRA_CW_royalist
+            set_politics = { ruling_party = monarchism elections_allowed = no }
+            set_popularities = { monarchism = 100 }
+            load_focus_tree = { tree = fra_tech_rebel_tree }
+            transfer_state = 20
+            transfer_state = 32
+            transfer_state = 735
+            1 = { add_core_of = PREV }
+            14 = { add_core_of = PREV }
+            15 = { add_core_of = PREV }
+            16 = { add_core_of = PREV }
+            19 = { add_core_of = PREV }
+            20 = { add_core_of = PREV }
+            21 = { add_core_of = PREV }
+            22 = { add_core_of = PREV }
+            23 = { add_core_of = PREV }
+            24 = { add_core_of = PREV }
+            25 = { add_core_of = PREV }
+            26 = { add_core_of = PREV }
+            27 = { add_core_of = PREV }
+            30 = { add_core_of = PREV }
+            31 = { add_core_of = PREV }
+            32 = { add_core_of = PREV }
+            735 = { add_core_of = PREV }
+            806 = { add_core_of = PREV }
+            851 = { add_core_of = PREV }
+            set_capital = { state = 20 }
+        }
+    }
+}
+
+# Step 3 hook: left empty until six-way OOB templates, provinces and force sizes are finalized.
+fra_tech_spawn_civil_war_forces = {
+}
+
+# Army installation is a separate, idempotent hook once its design is supplied.
+fra_tech_start_civil_war = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = fra_tech_cw_started }
+        }
+        set_global_flag = fra_tech_cw_started
+        set_global_flag = fra_tech_cw_active
+        set_country_flag = fra_tech_interrupted_2
+        set_variable = { fra_tech_phase = 70 }
+        add_stability = -0.05
+        add_war_support = 0.08
+        if = { limit = { has_rule = can_call_allies } set_country_flag = fra_tech_restore_call_allies }
+        if = { limit = { has_rule = can_join_factions } set_country_flag = fra_tech_restore_join_factions }
+        if = {
+            limit = { is_in_faction = yes }
+            if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+            else = { leave_faction = yes }
+        }
+        set_rule = { can_call_allies = no can_join_factions = no }
+        mark_focus_tree_layout_dirty = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_global_flag = fra_tech_cw_units_cleared }
+        }
+        set_global_flag = fra_tech_cw_units_cleared
+        delete_unit = { disband = no }
+        if = {
+            limit = { owns_state = 1 }
+            create_dynamic_country = { original_tag = FRA transfer_state = 1 save_global_event_target_as = fra_tech_unit_sink }
+        }
+        else_if = {
+            limit = { owns_state = 26 }
+            create_dynamic_country = { original_tag = FRA transfer_state = 26 save_global_event_target_as = fra_tech_unit_sink }
+        }
+        if = {
+            limit = { event_target:fra_tech_unit_sink = { exists = yes } }
+            transfer_units_fraction = {
+                target = event_target:fra_tech_unit_sink
+                size = 1
+                stockpile_ratio = 1
+                army_ratio = 1
+                navy_ratio = 1
+                air_ratio = 1
+                keep_unit_leaders_trigger = { always = yes }
+            }
+            annex_country = { target = event_target:fra_tech_unit_sink transfer_troops = no }
+        }
+        set_equipment_fraction = 0
+        add_equipment_to_stockpile = { type = convoy_1 amount = -100000 }
+    }
+    fra_tech_prepare_civil_war_map = yes
+    if = {
+        limit = {
+            NOT = { has_global_flag = fra_tech_cw_forces_spawned }
+        }
+        set_global_flag = fra_tech_cw_forces_spawned
+        fra_tech_spawn_civil_war_forces = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_global_flag = fra_tech_cw_stockpile_seeded }
+        }
+        set_global_flag = fra_tech_cw_stockpile_seeded
+        for_each_scope_loop = {
+            array = global.fra_tech_cw_countries
+            delete_unit = { disband = no }
+            set_equipment_fraction = 0
+            add_equipment_to_stockpile = { type = convoy_1 amount = -100000 }
+            add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 1000 }
+            add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { has_global_flag = fra_tech_cw_wars_declared }
+        }
+        set_global_flag = fra_tech_cw_wars_declared
+        event_target:fra_cw_brittany = { declare_war_on = { target = FRA type = annex_everything } }
+        event_target:fra_cw_fascist = { declare_war_on = { target = FRA type = annex_everything } }
+        event_target:fra_cw_liberal = { declare_war_on = { target = FRA type = annex_everything } }
+        event_target:fra_cw_gaullist = { declare_war_on = { target = FRA type = annex_everything } }
+        event_target:fra_cw_royalist = { declare_war_on = { target = FRA type = annex_everything } }
+        event_target:fra_cw_fascist = { declare_war_on = { target = event_target:fra_cw_brittany type = annex_everything } }
+        event_target:fra_cw_fascist = { declare_war_on = { target = event_target:fra_cw_liberal type = annex_everything } }
+        event_target:fra_cw_fascist = { declare_war_on = { target = event_target:fra_cw_royalist type = annex_everything } }
+        event_target:fra_cw_royalist = { declare_war_on = { target = event_target:fra_cw_gaullist type = annex_everything } }
+    }
+}
+
+fra_tech_check_civil_war_result = {
+    if = {
+        limit = { has_global_flag = fra_tech_cw_active NOT = { has_global_flag = fra_tech_cw_finished } }
+        for_each_scope_loop = {
+            array = global.fra_tech_cw_countries
+            if = {
+                limit = { exists = yes fra_tech_controls_west = yes NOT = { has_global_flag = fra_tech_cw_finished } }
+                set_global_flag = fra_tech_cw_finished
+                clr_global_flag = fra_tech_cw_active
+                save_global_event_target_as = fra_tech_cw_winner
+                FRA = {
+                    if = { limit = { has_country_flag = fra_tech_restore_call_allies } set_rule = { can_call_allies = yes } }
+                    if = { limit = { has_country_flag = fra_tech_restore_join_factions } set_rule = { can_join_factions = yes } }
+                }
+                if = { limit = { has_country_flag = fra_tech_cw_technocrat } country_event = { id = fra_tech.60 } }
+                if = { limit = { has_country_flag = fra_tech_cw_brittany } country_event = { id = fra_tech.61 } }
+                if = { limit = { has_country_flag = fra_tech_cw_fascist } country_event = { id = fra_tech.62 } }
+                if = { limit = { has_country_flag = fra_tech_cw_liberal } country_event = { id = fra_tech.63 } }
+                if = { limit = { has_country_flag = fra_tech_cw_gaullist } country_event = { id = fra_tech.64 } }
+                if = { limit = { has_country_flag = fra_tech_cw_royalist } country_event = { id = fra_tech.65 } }
+            }
+        }
+    }
+}
